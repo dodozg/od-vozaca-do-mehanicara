@@ -278,7 +278,7 @@ Ako baza odbije, a podešeni model odgovori, zaustavi isporuku dok ne doznaš za
 
 ## Razina 3: pravi trening `najam GPU-a`
 
-Na ovoj razini ništa nije pokrenuto. Stanje alata je 5. 11. 2026., prema dokumentaciji i izvornom kodu: Axolotl v0.21.1 (27. 10. 2026.), Unsloth 2026.11.2 (4. 11. 2026.). Prije plaćanja provjeri ključeve za svoju inačicu.
+Axolotl i Unsloth na ovoj razini nisu pokrenuti. Izmjeren je samo QLoRA trening kroz PEFT na unajmljenoj kartici u Google Colabu (poglavlje 15), a njegove brojke za memoriju i vrijeme stoje ispod. Stanje alata je 5. 11. 2026., prema dokumentaciji i izvornom kodu: Axolotl v0.21.1 (27. 10. 2026.), Unsloth 2026.11.2 (4. 11. 2026.). Prije plaćanja provjeri ključeve za svoju inačicu.
 
 ### Izbor alata
 
@@ -293,7 +293,9 @@ Prvi put uzmi Unsloth ako radiš u bilježnici, a Axolotl ako želiš jednu dato
 
 ### Što unajmiti i koliko plaćaš
 
-**VRAM:** računica iz poglavlja 15 za 8B uz r = 16 daje oko 4,5 GB bez aktivacija, pa je polazište kartica od 8 do 12 GB. Tablica u dokumentaciji Unslotha (stanje 5. 11. 2026.) za 8B navodi 6 GB uz QLoRA i 22 GB uz 16-bitni LoRA, a sama upozorava da može trebati i više. Autor to nije izmjerio. Tijekom prvih koraka gledaj vršnu potrošnju i zapiši je.
+**VRAM:** računica iz poglavlja 15 za 8B uz r = 16 daje oko 4,5 GB bez aktivacija, ali je mjerenje u istom poglavlju pokazalo više. Qwen3-8B kroz PEFT, s batchom 2 i primjerima do 345 tokena, na vrhu treninga zauzeo je 13 439 MiB prema `nvidia-smi`. Polazište je zato kartica od 16 GB, a 12 GB tek uz uštede iz poglavlja 15, koje nisu izmjerene. Tablica u dokumentaciji Unslotha (stanje 5. 11. 2026.) za 8B navodi 6 GB uz QLoRA i 22 GB uz 16-bitni LoRA, a sama upozorava da može trebati i više. Unsloth i Axolotl autor nije mjerio. Tijekom prvih koraka gledaj vršnu potrošnju i zapiši je.
+
+**Vrijeme:** u istom mjerenju na kartici T4 jedan je korak od 8 primjera trajao prosječno 65,7 s, pa je 20 koraka trajalo 22 minute. Gubitak je pao s 0,63 na 0,02, a validacijski s 0,746 na 0,009. Sintetički skup iz 12 predložaka lako je naučiti, pa to ne govori koliko bi model bio dobar na stvarnim zapisnicima. Na drugoj kartici vrijeme će biti drukčije, pa izmjeri svoje.
 
 **Disk i RAM:** računaj bazu dva puta (preuzimanje i spojeni model), međutočke i GGUF datoteke. Spajanje drži punu bazu u memoriji, za 8B oko 16 GB, što smije biti običan RAM.
 

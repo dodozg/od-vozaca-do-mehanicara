@@ -6,6 +6,16 @@ Broj izdanja upisuje se samo ovdje: naslovnica i objava uzimaju najgornji zapis.
 - **Ispravak** (`2026.11.1`, treći broj): ispravljene greške, a inačice i mjerenja ostaju isti. Datum stanja nasljeđuje se od prethodnog zapisa.
 - Novo izdanje u mjesecu koji već ima izdanje dobiva treći broj (`2026.12.1`) i vlastiti redak `Stanje alata i mjerenja`.
 
+## 2026.12.2
+
+Novo mjerenje: QLoRA trening kroz PEFT na grafičkoj kartici (Tesla T4 u Google Colabu), s Qwen3-8B. Stanje alata i mjerenja: 5. 12. 2026. Alati za trening su transformers 5.22.1 i peft 0.21.2 kao na laptopu, uz bitsandbytes 0.50.2 i Colabov torch 2.14.1; Axolotl i Unsloth i dalje su prema dokumentaciji od 5. 11. 2026.
+
+- Poglavlje 15: umjesto okvira „Nije pokrenuto” uz `BitsAndBytesConfig` mjerenje (kod radi, `load_in_4bit` u `from_pretrained` javlja `TypeError`).
+- Poglavlje 15, „Što staje na 8–12 GB” postaje „Koliko memorije treba”: uz račun izmjerena memorija po fazama (baza u NF4 6,1 GB jer embeddingi i izlazni sloj ostaju u BF16, nakon `prepare_model_for_kbit_training` 8,6 GB, vrh treninga 12,2 GB prema PyTorchu i 14,1 GB prema `nvidia-smi`, bez gradient checkpointinga OOM). Zaključak je ispravljen: s ovim receptom 8B ne staje na 12 GB.
+- Poglavlje 16: VRAM za najam polazi od izmjerenih 13 439 MiB i kartice od 16 GB; novi odlomak o vremenu (65,7 s po koraku na T4) i gubitku; uvod razine 3 kaže što je pokrenuto.
+- `mjerenja.md`: dopuna od 5. 12. 2026. sa strojem, receptom, memorijom po fazama, sastavom baze i OOM-om.
+- Nova Colab bilježnica `prilozi/vjezbe_gpu/g2_qlora_peft.ipynb` (generator `tools/colab/napravi_g2.py`); sirovi logovi u `tools/sirovo/logovi/g2_colab_t4/`.
+
 ## 2026.12.1
 
 Novo mjerenje: llama-server i djelomično prebacivanje na grafičkoj kartici (Tesla T4 u Google Colabu). Stanje alata i mjerenja: 5. 12. 2026. Alati su isti (llama.cpp b12110, ovdje izgrađen s CUDA-om), a mjerenja na laptopu su od 4. i 26. 11. 2026.
