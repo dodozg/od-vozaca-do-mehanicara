@@ -1,0 +1,42 @@
+[
+ {
+  "pokretanje": "A_zadano",
+  "upit": 1,
+  "slojeva_na_kartici": "?",
+  "VRAM": "1803 MiB, 15360 MiB",
+  "prompt_tok": 36,
+  "prefill_tok_s": 244.27,
+  "generirano_tok": 82,
+  "generiranje_tok_s": 83.44
+ },
+ {
+  "pokretanje": "A_zadano",
+  "upit": 2,
+  "slojeva_na_kartici": "?",
+  "VRAM": "1803 MiB, 15360 MiB",
+  "prompt_tok": 5,
+  "prefill_tok_s": 176.4,
+  "generirano_tok": 73,
+  "generiranje_tok_s": 91.97
+ },
+ {
+  "pokretanje": "B_knjiga",
+  "upit": 1,
+  "slojeva_na_kartici": "?",
+  "VRAM": "1831 MiB, 15360 MiB",
+  "prompt_tok": 43,
+  "prefill_tok_s": 207.02,
+  "generirano_tok": 128,
+  "generiranje_tok_s": 84.41
+ },
+ {
+  "pokretanje": "B_knjiga",
+  "upit": 2,
+  "slojeva_na_kartici": "?",
+  "VRAM": "1831 MiB, 15360 MiB",
+  "prompt_tok": 5,
+  "prefill_tok_s": 146.94,
+  "generirano_tok": 128,
+  "generiranje_tok_s": 91.93
+ }
+]

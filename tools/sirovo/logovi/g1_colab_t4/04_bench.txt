@@ -1,0 +1,18 @@
+slojeva M=36, -ngl 0,18,27,32,36
+### naredba: llama-bench -m models/gemma-4-E2B-it-Q4_K_M.gguf -p 128 -n 48 -r 2 -ngl 0,18,27,32,36 -o md
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 14912 MiB):
+  Device 0: Tesla T4, compute capability 7.5, VMM: yes, VRAM: 14912 MiB
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |   0 |           pp128 |       365.76 ± 10.70 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |   0 |            tg48 |          3.77 ± 0.00 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  18 |           pp128 |       678.86 ± 29.35 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  18 |            tg48 |          9.42 ± 0.73 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  27 |           pp128 |     1136.42 ± 112.86 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  27 |            tg48 |         17.78 ± 1.53 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  32 |           pp128 |     1418.94 ± 117.87 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  32 |            tg48 |         31.07 ± 0.16 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  36 |           pp128 |     3815.63 ± 226.59 |
+| gemma4 E2B Q4_K - Medium       |   2.88 GiB |     4.65 B | CUDA       |  36 |            tg48 |         98.43 ± 0.67 |
+
+build: cd959ba (1)
