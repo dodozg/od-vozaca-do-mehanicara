@@ -110,6 +110,18 @@ pip install "axolotl==0.21.1" > logovi/01_pip.txt 2>&1
 rc=$?
 echo "### pip izlazni kod $rc, trajanje $(( $(date +%s) - t0 )) s" | tee -a logovi/01_pip.txt logovi/00_nalazi.txt
 tail -5 logovi/01_pip.txt
+if [ $rc -ne 0 ]; then
+  # Nalaz 5. 12. 2026. (Colab, Python 3.13): axolotl 0.21.1 prikvačuje zstandard==0.22.0, a ta inačica
+  # na PyPI-ju nema wheel za Python 3.13, pa je pip gradi iz izvora i gradnja pada. Prva inačica s
+  # wheelom za 3.13 je 0.23.0. Drugi pokušaj: uv, koji smije pregaziti tu jednu prikvačenu inačicu.
+  echo "zstandard==0.23.0" > zamjena.txt
+  pip install -q uv > /dev/null 2>&1
+  t0=$(date +%s)
+  uv pip install --system --break-system-packages "axolotl==0.21.1" --override zamjena.txt > logovi/01_pip_uv.txt 2>&1
+  rc=$?
+  echo "### drugi pokušaj: uv uz zstandard==0.23.0 umjesto 0.22.0, izlazni kod $rc, trajanje $(( $(date +%s) - t0 )) s" | tee -a logovi/01_pip_uv.txt logovi/00_nalazi.txt
+  tail -25 logovi/01_pip_uv.txt
+fi
 pip freeze > logovi/inacice.txt
 python3 - <<'PY' 2>&1 | tee logovi/01_inacice.txt
 import importlib
