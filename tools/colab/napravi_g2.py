@@ -231,7 +231,10 @@ CILJEVI = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down
 R = 16
 formula = sum(R * (m.in_features + m.out_features) for i, m in model.named_modules()
               if type(m).__name__ == "Linear4bit" and i.split(".")[-1] in CILJEVI)
-model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+# use_reentrant=True je ono što PyTorch ionako bira kad se ništa ne kaže; ovdje se kaže
+# izričito samo da ne bi ispisivao isto upozorenje desetke puta po koraku.
+model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
+                                        gradient_checkpointing_kwargs={"use_reentrant": True})
 SAZETAK["nakon_prepare"] = vram("nakon prepare_model_for_kbit_training")
 tipovi = {}
 for i, p in model.named_parameters():
