@@ -1563,3 +1563,84 @@ isti argmax na 1214 od 1214 polozaja
 - Poglavlje 12, PPL na cijelim tekstovima i zlatni skup SmolLM3/Gemma po razinama: predugo za proračun (više od 30 min).
 - Poglavlje 13, reranker: nema preuzetog modela.
 - Poglavlje 14, krivulja učenja (`--train-n 60, 120, 240`): tri treninga po 10 do 35 min.
+
+
+---
+
+## Dopuna (5. 12. 2026.): GPU u Colabu (poglavlje 8)
+
+**Status: IZVEDENO, u drugom obliku.** Naredba iz poglavlja 8 (`-ngl all`) i djelomično prebacivanje izmjereni su na unajmljenoj kartici u Google Colabu, ne na mjernom laptopu. Ova dopuna nadilazi stavku "Poglavlje 8, `-ngl` na kartici" iz D13.
+
+Bilježnica: `prilozi/vjezbe_gpu/g1_llama_server_gpu.ipynb`. Logovi: `tools/sirovo/logovi/g1_colab_t4/` (bilježnica ih je spakirala u `g1_logovi.zip`).
+
+| Stavka | Vrijednost | Izvor |
+|---|---|---|
+| Kartica | Tesla T4, 15360 MiB, compute capability 7.5, upravljački program 580.82.07 | `00_okruzenje.txt` |
+| CUDA | 13.0 (nvcc V13.0.88) | `00_okruzenje.txt` |
+| Procesor | Intel Xeon @ 2.00GHz, 2 vCPU (1 jezgra, 2 dretve) | `00_okruzenje.txt` |
+| RAM | 12975 MB, bez swapa | `00_okruzenje.txt` |
+| llama.cpp | b12110, commit `cd959ba`, gradnja s `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=native`, 4784 s | `01_verzija.txt` |
+| Model | Gemma 4 E2B Q4_K_M, ista revizija i SHA256 kao u L1, 3106738272 B | `02_model.txt` |
+
+Ispis verzije kaže "build 1" jer je izvorni kod preuzet plitkim klonom (`--depth 1`); commit je isti kao kod oznake b12110. Zbog plitkog klona gradnja je u prvom pokušaju pala: cmake je tražio web-sučelje "b1", kojeg nema, pa uzeo "latest", kojemu nedostaju datoteke koje b12110 traži. Bilježnica zato zadaje `HF_UI_VERSION=b12110`.
+
+### llama-server: zadano i naredba iz knjige
+
+Upit je isti kao u L1 (`z_upit.json`, `max_tokens 128`, `seed 1`), poslan dvaput. Prvi pokušaj s `--port 8080` nije uspio ni za A ni za B ("couldn't bind HTTP server socket", `03_nalazi.txt`): u Colabu port 8080 drži Colabov poslužitelj. Ponovljeno na portu 8090 (`03_port.txt`).
+
+| Pokretanje | Naredba (uz `-m` i `--port 8090`) | VRAM nakon učitavanja / prvog upita |
+|---|---|---|
+| A, zadano | `-c 4096 --host 127.0.0.1 --reasoning off` | 1735 / 1803 MiB |
+| B, knjiga | `-c 8192 -ngl all` | 1763 / 1831 MiB |
+
+| Pokretanje | Upit | Prefill | Generiranje | Kraj |
+|---|---|---|---|---|
+| A | 1 | 36 tokena, 244.27 tok/s | 82 tokena, 83.44 tok/s | `stop` |
+| A | 2 (31 token iz cachea) | 5 tokena, 176.40 tok/s | 73 tokena, 91.97 tok/s | `stop` |
+| B | 1 | 43 tokena, 207.02 tok/s | 128 tokena, 84.41 tok/s | `length` |
+| B | 2 (cache) | 5 tokena, 146.94 tok/s | 128 tokena, 91.93 tok/s | `length` |
+
+Izvor: `03_*_posluzitelj.txt`, `03_*_odgovori.txt`, `05_sazetak.json`. B je bez `--reasoning off`, pa je u oba odgovora svih 128 tokena potrošeno na razmišljanje, a `content` je prazan (isto kao L1 na laptopu). Za usporedbu, laptop: `llama-server` 11.09 tok/s (`l1_server2.txt`), `llama-bench` tg48 12.06 tok/s uz 4 dretve (`l5_bench.txt`).
+
+Log poslužitelja na zadanoj razini (`verbosity = 3`) nema redak `offloaded N/M layers to GPU` ni veličine međuspremnika. Isto vrijedi za laptop: redak `offloaded` postoji samo u logovima pokrenutim s `-v` (`tmp_v.txt`, `l5_raw.txt.tmp`).
+
+### Smještaj težina (`-v`)
+
+Dodatno pokretanje s postavkama A i `-v` (`03_C_verbose_izvadak.txt`, izvadak retka; cijeli log ostao je u Colabu). Prvi blok u logu (sve 0.00 MiB) je probni prolaz prilagodbe (`--fit`), a ovo je drugi, stvarno učitavanje:
+
+```text
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 34 repeating layers to GPU
+load_tensors: offloaded 36/36 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =  1540.00 MiB
+load_tensors:   CPU_Mapped model buffer size =   216.00 MiB
+load_tensors:        CUDA0 model buffer size =  1407.73 MiB
+llama_kv_cache:      CUDA0 KV buffer size =    24.00 MiB
+llama_kv_cache:      CUDA0 KV buffer size =    30.00 MiB
+sched_reserve:      CUDA0 compute buffer size =   143.13 MiB
+sched_reserve:  CUDA_Host compute buffer size =    36.13 MiB
+```
+
+Veličine tenzora iz GGUF zaglavlja iste datoteke (izračun: razlika pomaka susjednih tenzora): `per_layer_token_embd.weight` 1540.0 MiB, `token_embd.weight` 216.0 MiB, svi `blk.*` 1165.5 MiB, `per_layer_model_proj.weight` 26.2 MiB, ostalo manje od 0.1 MiB; ukupno 2947.7 MiB.
+
+- U RAM-u su dakle obje tablice embeddinga (1540 + 216 = 1756 MiB, 59 % težina), iako log kaže 36/36.
+- Izračun: 1165.5 + 26.2 + 216.0 = 1407.7 MiB, što je `CUDA0 model buffer`. `token_embd` je i u RAM-u i na kartici; Gemma ga koristi i kao izlazni sloj ("offloading output layer to GPU").
+- Izračun: na kartici prema logu 1407.73 + 54 + 143.13 = 1604.9 MiB, a `nvidia-smi` je pokazao 1735 MiB. Razliku od oko 130 MiB log ne navodi (vjerojatno CUDA kontekst; pretpostavka).
+- Pokretanje A je bez `-ngl`, pa zadani `-ngl auto` uz `--fit` za ovaj model stavlja sve slojeve na karticu.
+
+### llama-bench: djelomično prebacivanje
+
+Naredba: `llama-bench -m models/gemma-4-E2B-it-Q4_K_M.gguf -p 128 -n 48 -r 2 -ngl 0,18,27,32,36 -o md` (`04_bench.txt`). Broj slojeva 36 je `block_count` (35) iz GGUF zaglavlja plus izlazni sloj, kao u retku `offloaded 36/36`. Broj dretvi ispis ne navodi (zadana vrijednost).
+
+| `-ngl` | Slojeva u RAM-u (izračun) | pp128 tok/s | tg48 tok/s | tg prema 36 (izračun) |
+|---:|---:|---:|---:|---:|
+| 36 | 0 % | 3815.63 ± 226.59 | 98.43 ± 0.67 | 1.00 |
+| 32 | 11 % | 1418.94 ± 117.87 | 31.07 ± 0.16 | 0.32 |
+| 27 | 25 % | 1136.42 ± 112.86 | 17.78 ± 1.53 | 0.18 |
+| 18 | 50 % | 678.86 ± 29.35 | 9.42 ± 0.73 | 0.096 |
+| 0 | 100 % | 365.76 ± 10.70 | 3.77 ± 0.00 | 0.038 |
+
+- Tablice embeddinga su u RAM-u u svim redcima; "slojeva u RAM-u" broji samo slojeve.
+- Pad je strmiji od računa u poglavlju 8 (RTX 4090 i DDR5: 10 % slojeva u RAM-u daje 95 od 206 tok/s, 0.46). Slojeve u RAM-u ovdje računa procesor s 2 vCPU. Sa svim slojevima u RAM-u (3.77 tok/s) sporiji je od laptopa bez kartice (tg48 12.06 uz 4 dretve, 6.88 uz 1), pa je dio pada vjerojatno njegova slabost; log to ne razlučuje.
+- pp128 uz `-ngl 0` (365.76) veći je nego na laptopu bez kartice (149.87 uz 4 dretve), iako su svi slojevi u RAM-u. Razlog nije u logu (vjerojatno llama.cpp za veće skupine tokena računa na kartici i kad su težine u RAM-u; pretpostavka).
+- `-r 2`: samo dva ponavljanja.

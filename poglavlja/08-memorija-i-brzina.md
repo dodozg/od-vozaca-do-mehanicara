@@ -59,7 +59,7 @@ Umnožak ostaje između 11 i 13,6 GiB/s. Mjeri `llama-bench` uz 4 dretve i dva p
 
 ### Tri ograde
 
-**Formula broji ono što se stvarno pročita.** Gemma 4 E2B ima datoteku od 2,88 GiB i 12,06 tok/s, što daje oko 35 GiB/s, gotovo tri puta više nego SmolLM3 na istom stroju. Kartica modela (model card) navodi 2,3 milijarde efektivnih parametara i 5,1 milijarde s embeddingom. Iz tablice embeddinga svaki token čita samo svoj redak, pa je vjerojatno objašnjenje da veći dio te datoteke nije dio posla po tokenu. To je zaključak iz brojki, a nismo ga izravno izmjerili. Za model s velikim embeddingom veličina datoteke dakle podcjenjuje granicu.
+**Formula broji ono što se stvarno pročita.** Gemma 4 E2B ima datoteku od 2,88 GiB i 12,06 tok/s, što daje oko 35 GiB/s, gotovo tri puta više nego SmolLM3 na istom stroju. Kartica modela (model card) navodi 2,3 milijarde efektivnih parametara i 5,1 milijarde s embeddingom. Iz tablice embeddinga svaki token čita samo svoj redak, pa je vjerojatno objašnjenje da veći dio te datoteke nije dio posla po tokenu. Mjerenje na grafičkoj kartici (odjeljak "NVIDIA i VRAM") to podupire: tablice embeddinga zauzimaju više od pola datoteke, llama.cpp ih ostavlja u RAM-u, a model na kartici ipak generira 98 tok/s. Koliko se točno pročita po tokenu, nismo izravno izmjerili. Za model s velikim embeddingom veličina datoteke dakle podcjenjuje granicu.
 
 **MoE čita samo aktivne težine.** Računski primjer iz poglavlja 6, 3 stručnjaka na Llami 3 8B u BF16, zauzima 38,6 GB, a po tokenu čita 16 GB. Za brzinu uzmi aktivni dio: na M4 Max 546 / 16 daje 34 tok/s, a ne 14. Za memoriju uzmi ukupni dio jer svi stručnjaci moraju biti pri ruci. Na RTX 4090 s 24 GB memorije taj model ne stane, koliko god aktivni dio izgledao skromno.
 
@@ -226,9 +226,11 @@ Zastavica `-ngl` zadaje koliko se slojeva modela stavlja na karticu:
 llama-server -m model.gguf -c 8192 -ngl all --port 8080
 ```
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer traži GPU. Zadane vrijednosti `-ngl auto` i `--fit on` navodi README llama-servera u studenom 2026. Provjeri inačicu alata.
+::: {.drugacije}
+Na kartici Tesla T4 (16 GB VRAM-a) u Google Colabu, s Gemmom 4 E2B Q4_K_M i llama.cppom b12110 izgrađenim s CUDA-om, 5. 12. 2026. Port je bio 8090 jer 8080 u Colabu zauzima Colabov poslužitelj. Bilježnica je `prilozi/vjezbe_gpu/g1_llama_server_gpu.ipynb`.
 :::
+
+Na toj kartici Gemma kroz `llama-server` generira 84 do 92 tok/s, a kroz `llama-bench` 98 tok/s. Na procesoru mjernog laptopa ista je Gemma davala 11 i 12 tok/s. README llama-servera u studenom 2026. navodi da je za `-ngl` zadano `auto`, a `--fit` uključen. Poslužitelj pokrenut bez `-ngl` zato je dao istu brzinu i gotovo isto zauzeće kartice (1735 prema 1763 MiB, a razlika je veći kontekst): alat je sam stavio sve slojeve na karticu.
 
 Ako model ne stane, ostali slojevi rade na procesoru, u RAM-u. To se zove djelomično prebacivanje (partial offload) i tu brzina naglo pada jer svaki token mora proći sve slojeve, pa memorija sporijeg dijela određuje ukupno vrijeme. Za model od 4,9 GB, s RTX 4090 i DDR5 iz tablice, gornja je granica:
 
@@ -240,9 +242,21 @@ Ako model ne stane, ostali slojevi rade na procesoru, u RAM-u. To se zove djelom
 | 50 % | 30 tok/s |
 | 100 % | 16 tok/s |
 
-To je račun, a ne mjerenje. Desetina slojeva u RAM-u više nego prepolovi granicu. Zato je manji model koji cijeli stane u VRAM često brži od većeg koji ne stane.
+To je račun. Na T4 je izmjereno isto s Gemmom, a `-ngl` je na karticu stavljao sve manje od njezinih 36 slojeva (`llama-bench`, generiranje):
 
-Pazi i na zadano ponašanje. README navodi da je za `-ngl` zadano `auto`, a `--fit` uključen, pa alat sam prilagođava ono što nisi zadao. Model se može tiho naći djelomično na kartici. U logu potraži redak `offloaded N/M layers to GPU`: N mora biti jednak M.
+| Slojeva u RAM-u | `-ngl` | Generiranje |
+|---:|---:|---:|
+| 0 % | 36 | 98,4 tok/s |
+| 11 % | 32 | 31,1 tok/s |
+| 25 % | 27 | 17,8 tok/s |
+| 50 % | 18 | 9,4 tok/s |
+| 100 % | 0 | 3,8 tok/s |
+
+Izmjereni pad strmiji je od računa: četiri sloja u RAM-u spuštaju brzinu na trećinu. Slojeve u RAM-u ondje računa procesor s dvije dretve, pa je dio pada vjerojatno njegova slabost. Smjer je ipak isti, pa je manji model koji cijeli stane u VRAM često brži od većeg koji ne stane.
+
+Pazi i na zadano ponašanje. Uz `-ngl auto` i `--fit on` alat sam prilagođava ono što nisi zadao, pa se veći model može tiho naći djelomično na kartici. Koliko je slojeva na kartici, llama.cpp b12110 piše tek kad poslužitelj pokreneš s `-v`. Tada u logu potraži redak `offloaded N/M layers to GPU`: N mora biti jednak M.
+
+Ni N jednak M ne znači da je cijela datoteka na kartici. Za Gemmu log s T4 kaže `offloaded 36/36 layers to GPU`, a retci `model buffer size` pokazuju 1408 MiB težina na kartici (`CUDA0`) i 1756 MiB u RAM-u (`CPU_Mapped`). U RAM-u su tablice embeddinga, iz kojih svaki token čita samo svoj redak. Kartica je s težinama, KV cacheom i radnim međuspremnikom zauzela 1735 MiB, manje od same datoteke (2,88 GiB).
 
 ### Apple
 
@@ -334,7 +348,7 @@ Usporedi s tablicom dretvi. Na svom stroju dobit ćeš druge brojke, važnije od
 
 - Prvi token dugo kasni, a zatim tekst teče → prefill. Skrati prompt ili daj više računske snage.
 - Prvi token stiže brzo, a tekst puže → generiranje. Uzmi manji model ili brži hardver i provjeri jesu li svi slojevi na kartici.
-- Imaš GPU, a brzina je blizu procesorske → dio slojeva je u RAM-u ili je preuzet CPU paket. Provjeri `offloaded N/M`.
+- Imaš GPU, a brzina je blizu procesorske → dio slojeva je u RAM-u ili je preuzet CPU paket. Pokreni s `-v` i provjeri `offloaded N/M` i `model buffer size`.
 - Model se učita, a sruši se kad povećaš `-c` → KV cache raste s kontekstom i rezervira se odmah. Izračunaj ga i smanji `-c`.
 - Uz `-np 4` poruke prelaze kontekst iako je `-c` velik → `-c` se dijeli na slotove.
 - KV u logu ne odgovara formuli → klizni prozor ili različiti slojevi. Vjeruj logu.
@@ -343,4 +357,4 @@ Usporedi s tablicom dretvi. Na svom stroju dobit ćeš druge brojke, važnije od
 
 ## Sažetak
 
-Prefill ograničava računska snaga, a generiranje propusnost memorije, pa je gornja granica brzine približno propusnost podijeljena s onim što se po tokenu stvarno pročita, kod MoE-a samo aktivne težine. Memorija je zbroj težina, KV cachea i sustava, a KV cache za modele s jednakim slojevima računaš kao `2·c·L·h·d·b/8`. Ta formula točno pogađa SmolLM3 i Qwen, a Gemma je zaobilazi kliznim prozorom, što je glavni razlog zašto joj pri dugom kontekstu treba mnogo manje RAM-a. Djelomično prebacivanje na karticu naglo ruši brzinu, pa pri kupnji najprije gledaš memoriju, a zatim propusnost. Sve brojke s jednog stroja provjeri na svom, jer ih alat i stanje stroja mijenjaju i do dva puta.
+Prefill ograničava računska snaga, a generiranje propusnost memorije, pa je gornja granica brzine približno propusnost podijeljena s onim što se po tokenu stvarno pročita, kod MoE-a samo aktivne težine. Memorija je zbroj težina, KV cachea i sustava, a KV cache za modele s jednakim slojevima računaš kao `2·c·L·h·d·b/8`. Ta formula točno pogađa SmolLM3 i Qwen, a Gemma je zaobilazi kliznim prozorom, što je glavni razlog zašto joj pri dugom kontekstu treba mnogo manje RAM-a. Djelomično prebacivanje naglo ruši brzinu (na T4 već četiri od 36 slojeva u RAM-u spuštaju Gemmu s 98 na 31 tok/s), pa pri kupnji najprije gledaš memoriju, a zatim propusnost. Sve brojke s jednog stroja provjeri na svom, jer ih alat i stanje stroja mijenjaju i do dva puta.

@@ -4,6 +4,16 @@ Broj izdanja upisuje se samo ovdje: naslovnica i objava uzimaju najgornji zapis.
 
 - **Novo izdanje** (`2026.11`, godina i mjesec): podignute inačice alata, nova mjerenja ili novi sadržaj. Zapis mora sadržavati redak `Stanje alata i mjerenja: D. M. GGGG.`
 - **Ispravak** (`2026.11.1`, treći broj): ispravljene greške, a inačice i mjerenja ostaju isti. Datum stanja nasljeđuje se od prethodnog zapisa.
+- Novo izdanje u mjesecu koji već ima izdanje dobiva treći broj (`2026.12.1`) i vlastiti redak `Stanje alata i mjerenja`.
+
+## 2026.12.1
+
+Novo mjerenje: llama-server i djelomično prebacivanje na grafičkoj kartici (Tesla T4 u Google Colabu). Stanje alata i mjerenja: 5. 12. 2026. Alati su isti (llama.cpp b12110, ovdje izgrađen s CUDA-om), a mjerenja na laptopu su od 4. i 26. 11. 2026.
+
+- Poglavlje 8, „NVIDIA i VRAM”: umjesto okvira „Nije pokrenuto” mjerenje naredbe `-ngl all` (84 do 92 tok/s kroz `llama-server`, 98 tok/s kroz `llama-bench`) i zadanog `-ngl auto` (svi slojevi na kartici), te izmjerena tablica djelomičnog prebacivanja uz izračunatu.
+- Poglavlje 8: redak `offloaded N/M layers to GPU` llama.cpp b12110 ispisuje samo uz `-v`; ni N jednak M ne znači da je cijela datoteka na kartici (Gemmine tablice embeddinga, 1756 MiB, ostaju u RAM-u). Ograda o embeddingu i okvir „Simptom → uzrok” to sad navode; isto i tablica u poglavlju 19.
+- `mjerenja.md`: dopuna od 5. 12. 2026. sa strojem, naredbama, ispisima i neuspjelim prvim pokušajima (port 8080, web-sučelje kod plitkog klona).
+- Nova Colab bilježnica `prilozi/vjezbe_gpu/g1_llama_server_gpu.ipynb`; sirovi logovi u `tools/sirovo/logovi/g1_colab_t4/`.
 
 ## 2026.12
 
