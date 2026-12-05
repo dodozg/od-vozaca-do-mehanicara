@@ -1,0 +1,8 @@
+repo unsloth/gemma-4-E2B-it-GGUF
+datoteka gemma-4-E2B-it-Q4_K_M.gguf
+revizija 0314792d7f1f7e229411f620751375812bb9faf2
+put /content/g1/models/gemma-4-E2B-it-Q4_K_M.gguf
+velicina 3106738272 B
+sha256 740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8
+sha256 odgovara: True
+preuzimanje 16 s

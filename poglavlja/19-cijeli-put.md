@@ -134,7 +134,7 @@ Kreni od simptoma, pogledaj navedeno mjesto, a u poglavlju su popravak i izmjere
 | Puca kad povećaš `-c` | KV cache, račun memorije | 8 |
 | Uz `-np` poruke prelaze kontekst | `-c` se dijeli na slotove | 8 |
 | Prvi token kasni | prefill, red čekanja | 8, 18 |
-| Tekst puže, a GPU postoji | `offloaded N/M`, CPU paket | 8 |
+| Tekst puže, a GPU postoji | `-v` i `offloaded N/M`, CPU paket | 8 |
 | Valjan JSON, niska točnost | točnost po polju, čitanje odgovora | 9, 12, 13 |
 | Odlična validacija, slab zlatni skup | podaci ne liče na stvarnost | 14, 16 |
 | Nizak gubitak treninga, ravan i visok val | prenaučenost, ranija spremljena točka | 15, 16 |

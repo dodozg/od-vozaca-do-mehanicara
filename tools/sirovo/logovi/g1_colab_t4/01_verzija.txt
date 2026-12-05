@@ -1,0 +1,4 @@
+commit: cd959bae99ff4bed22bef2604f45241c09bbb8c8
+trajanje gradnje: 4784 s
+version: 0.9.0-dev (build 1, commit cd959ba)
+built with GNU 13.3.0 for Linux x86_64
