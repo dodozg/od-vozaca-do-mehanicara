@@ -1,0 +1,22 @@
+preuzimanje 47 s, mapa /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218
+total 16013212
+drwxr-xr-x 2 root root       4096 Dec  5 17:31 .
+drwxr-xr-x 3 root root       4096 Dec  5 17:30 ..
+-rw-r--r-- 1 root root        728 Dec  5 17:30 config.json
+-rw-r--r-- 1 root root        239 Dec  5 17:30 generation_config.json
+-rw-r--r-- 1 root root       1570 Dec  5 17:30 .gitattributes
+-rw-r--r-- 1 root root      11343 Dec  5 17:30 LICENSE
+-rw-r--r-- 1 root root    1671853 Dec  5 17:30 merges.txt
+-r--r--r-- 1 root root 3996250744 Dec  5 17:31 model-00001-of-00005.safetensors
+-r--r--r-- 1 root root 3993160032 Dec  5 17:31 model-00002-of-00005.safetensors
+-r--r--r-- 1 root root 3959604768 Dec  5 17:31 model-00003-of-00005.safetensors
+-r--r--r-- 1 root root 3187841392 Dec  5 17:31 model-00004-of-00005.safetensors
+-r--r--r-- 1 root root 1244659840 Dec  5 17:30 model-00005-of-00005.safetensors
+-rw-r--r-- 1 root root      32878 Dec  5 17:30 model.safetensors.index.json
+-rw-r--r-- 1 root root      16660 Dec  5 17:30 README.md
+-rw-r--r-- 1 root root       9732 Dec  5 17:30 tokenizer_config.json
+-r--r--r-- 1 root root   11422654 Dec  5 17:30 tokenizer.json
+-rw-r--r-- 1 root root    2776833 Dec  5 17:30 vocab.json
+16G	/root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         236G   17G  220G   7% /

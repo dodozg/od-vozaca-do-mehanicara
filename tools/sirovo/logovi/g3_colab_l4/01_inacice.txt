@@ -1,0 +1,18 @@
+torch 2.14.1+cu130
+transformers 5.20.1
+/usr/local/lib/python3.13/dist-packages/torchao/quantization/quant_api.py:1558: SyntaxWarning: invalid escape sequence '\.'
+  * regex for parameter names, must start with `re:`, e.g. `re:language\.layers\..+\.q_proj.weight`.
+W1205 17:30:25.676000 3304 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 17:30:25.787000 3304 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+peft 0.21.2
+trl 1.14.1
+accelerate 1.15.0
+bitsandbytes 0.50.2
+datasets 5.0.1
+xformers 0.0.36
+triton 3.8.0
+axolotl 0.21.1
+CUDA 13.0 dostupna: True
+kartica NVIDIA L4 compute capability (8, 9)
+bf16 izvorno: True uz emulaciju: True
+/usr/local/bin/axolotl

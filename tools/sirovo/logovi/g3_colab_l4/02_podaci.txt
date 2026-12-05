@@ -1,0 +1,5 @@
+podaci/train.jsonl: OK
+podaci/val.jsonl: OK
+   240 podaci/train.jsonl
+    60 podaci/val.jsonl
+   300 total

@@ -1,0 +1,49 @@
+base_model: Qwen/Qwen3-8B
+revision_of_model: b968826d9c46dd6066d109eabc6255188de91218
+chat_template: tokenizer_default
+
+load_in_4bit: true
+adapter: qlora
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:   # imena provjeri u popisu tenzora
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+datasets:
+  - path: podaci/train.jsonl
+    ds_type: json
+    type: chat_template
+    field_messages: messages
+val_set_size: 0
+test_datasets:
+  - path: podaci/val.jsonl
+    ds_type: json
+    type: chat_template
+    field_messages: messages
+    split: train
+dataset_prepared_path: izlaz/pripremljeno
+
+sequence_len: 1024
+micro_batch_size: 2
+gradient_accumulation_steps: 4
+num_epochs: 3
+optimizer: adamw_bnb_8bit
+lr_scheduler: cosine
+learning_rate: 0.0002
+warmup_ratio: 0.1
+bf16: auto
+gradient_checkpointing: true
+
+logging_steps: 1
+evals_per_epoch: 4
+saves_per_epoch: 2
+seed: 42
+output_dir: izlaz/kvaka-qlora
+merge_method: legacy

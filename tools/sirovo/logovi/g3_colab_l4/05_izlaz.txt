@@ -1,0 +1,15 @@
+total 181868
+drwxr-xr-x 6 root root      4096 Dec  5 17:47 .
+drwxr-xr-x 5 root root      4096 Dec  5 17:32 ..
+-rw-r--r-- 1 root root      1166 Dec  5 17:47 adapter_config.json
+-rw------- 1 root root 174655536 Dec  5 17:47 adapter_model.safetensors
+-rw-r--r-- 1 root root      4168 Dec  5 17:47 chat_template.jinja
+drwxr-xr-x 2 root root      4096 Dec  5 17:42 checkpoint-45
+drwxr-xr-x 2 root root      4096 Dec  5 17:43 checkpoint-60
+drwxr-xr-x 2 root root      4096 Dec  5 17:45 checkpoint-75
+drwxr-xr-x 2 root root      4096 Dec  5 17:47 checkpoint-90
+-rw-r--r-- 1 root root      2078 Dec  5 17:37 config.json
+-rw-r--r-- 1 root root     92532 Dec  5 17:47 debug.log
+-rw-r--r-- 1 root root      4495 Dec  5 17:47 README.md
+-rw-r--r-- 1 root root       694 Dec  5 17:47 tokenizer_config.json
+-rw-r--r-- 1 root root  11422650 Dec  5 17:47 tokenizer.json

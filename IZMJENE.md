@@ -6,6 +6,17 @@ Broj izdanja upisuje se samo ovdje: naslovnica i objava uzimaju najgornji zapis.
 - **Ispravak** (`2026.11.1`, treći broj): ispravljene greške, a inačice i mjerenja ostaju isti. Datum stanja nasljeđuje se od prethodnog zapisa.
 - Novo izdanje u mjesecu koji već ima izdanje dobiva treći broj (`2026.12.1`) i vlastiti redak `Stanje alata i mjerenja`.
 
+## 2026.12.3
+
+Novo mjerenje: Axolotl i Unsloth iz poglavlja 16 pokrenuti na grafičkoj kartici (NVIDIA L4 u Google Colabu), s Qwen3-8B. Stanje alata i mjerenja: 5. 12. 2026. Alati: axolotl 0.21.1 (uz transformers 5.20.1, peft 0.21.2, trl 1.14.1) i unsloth 2026.11.2 (uz transformers 5.17.0, trl 1.15.0), oba uz bitsandbytes 0.50.2 i Colabov torch 2.14.1; ostala mjerenja nisu mijenjana.
+
+- Poglavlje 16, Axolotl: umjesto dva okvira „Nije pokrenuto” mjerenje. YAML radi doslovno; `pip install "axolotl==0.21.1"` na Pythonu 3.13 pada na `zstandard==0.22.0`, a prolazi kroz `uv` uz `zstandard==0.23.0`. Trening 90 koraka za 589 s uz vrh 8344 MiB; `merge-lora` drži bazu na kartici, uz vrh 16 482 MiB, i daje BF16 model bez kvantizacije. Probni `max_steps: 20` uz `evals_per_epoch: 4` evaluira svaka 2 koraka.
+- Poglavlje 16, Unsloth: umjesto okvira „Nije pokrenuto” mjerenje. Skripta radi doslovno: trening 420 s uz vrh 7000 MiB, uključujući spajanje; `merged_16bit` daje BF16 model iste veličine kao baza. Gubitak se računa na cijelom tekstu, a ne samo na odgovoru, pa nije usporediv s Axolotlovim.
+- Poglavlje 16, „Što unajmiti”: tablica vrha VRAM-a za PEFT, Axolotl i Unsloth, vrijeme na L4, zaseban odlomak o gubitku; uvod razine 3 kaže što je pokrenuto.
+- Poglavlje 15: rečenica o izmjerenom vrhu Axolotla i Unslotha (ispod 12 GB) uz neizmjerene uštede.
+- `mjerenja.md`: dopuna od 5. 12. 2026. za Axolotl i Unsloth.
+- Nove Colab bilježnice `prilozi/vjezbe_gpu/g3_axolotl.ipynb` i `g4_unsloth.ipynb` (generatori `tools/colab/napravi_g3.py` i `napravi_g4.py` čitaju YAML i skriptu iz poglavlja); sirovi logovi u `tools/sirovo/logovi/g3_colab_l4/` i `g4_colab_l4/`.
+
 ## 2026.12.2
 
 Novo mjerenje: QLoRA trening kroz PEFT na grafičkoj kartici (Tesla T4 u Google Colabu), s Qwen3-8B. Stanje alata i mjerenja: 5. 12. 2026. Alati za trening su transformers 5.22.1 i peft 0.21.2 kao na laptopu, uz bitsandbytes 0.50.2 i Colabov torch 2.14.1; Axolotl i Unsloth i dalje su prema dokumentaciji od 5. 11. 2026.

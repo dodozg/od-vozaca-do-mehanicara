@@ -1,0 +1,168 @@
+{
+ "03_probni": {
+  "koraka_s_gubitkom": 20,
+  "gubitak_prvi_zadnji": [
+   "2.631",
+   "0.5021"
+  ],
+  "eval": [
+   {
+    "eval_loss": "0.6356",
+    "eval_runtime": "7.602",
+    "epoch": "0.5"
+   },
+   {
+    "eval_loss": "0.5045",
+    "eval_runtime": "7.62",
+    "epoch": "0.6667"
+   }
+  ],
+  "kraj": {
+   "train_runtime": "104",
+   "train_samples_per_second": "1.538",
+   "train_steps_per_second": "0.192",
+   "train_loss": "1.45",
+   "epoch": "0.6667"
+  },
+  "parametri": [
+   "\"-____-\"     Trainable parameters = 43,646,976 of 8,234,382,336 (0.53% trained)"
+  ],
+  "unsloth": [
+   "0%|          | 0/20 [00:00<?, ?it/s]Unsloth: Will smartly offload gradients to save VRAM!",
+   "==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1",
+   "==((====))==  Unsloth 2026.11.2: Fast Qwen3 patching. Transformers: 5.17.0.",
+   "Read more on gradient accumulation issues here: https://unsloth.ai/blog/gradient",
+   "Unsloth 2026.11.2 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.",
+   "Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!",
+   "🦥 Unsloth Zoo will now patch everything to make training faster!",
+   "🦥 Unsloth: Padding-free auto-enabled, enabling faster training.",
+   "🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning."
+  ],
+  "greske": [],
+  "nalaz": [
+   "### 03_probni: izlazni kod 0, trajanje 157 s, najveći VRAM (nvidia-smi -l 5) 6880 MiB"
+  ]
+ },
+ "04_trening": {
+  "koraka_s_gubitkom": 90,
+  "gubitak_prvi_zadnji": [
+   "2.631",
+   "0.1383"
+  ],
+  "eval": [
+   {
+    "eval_loss": "0.5658",
+    "eval_runtime": "7.573",
+    "epoch": "0.5"
+   },
+   {
+    "eval_loss": "0.3052",
+    "eval_runtime": "7.631",
+    "epoch": "1"
+   },
+   {
+    "eval_loss": "0.211",
+    "eval_runtime": "7.569",
+    "epoch": "1.5"
+   },
+   {
+    "eval_loss": "0.1663",
+    "eval_runtime": "7.624",
+    "epoch": "2"
+   },
+   {
+    "eval_loss": "0.1511",
+    "eval_runtime": "7.591",
+    "epoch": "2.5"
+   },
+   {
+    "eval_loss": "0.1452",
+    "eval_runtime": "7.564",
+    "epoch": "3"
+   }
+  ],
+  "kraj": {
+   "train_runtime": "419.8",
+   "train_samples_per_second": "1.715",
+   "train_steps_per_second": "0.214",
+   "train_loss": "0.47",
+   "epoch": "3"
+  },
+  "parametri": [
+   "\"-____-\"     Trainable parameters = 43,646,976 of 8,234,382,336 (0.53% trained)"
+  ],
+  "unsloth": [
+   "0%|          | 0/90 [00:00<?, ?it/s]Unsloth: Will smartly offload gradients to save VRAM!",
+   "==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1",
+   "==((====))==  Unsloth 2026.11.2: Fast Qwen3 patching. Transformers: 5.17.0.",
+   "Read more on gradient accumulation issues here: https://unsloth.ai/blog/gradient",
+   "Unsloth 2026.11.2 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.",
+   "Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!",
+   "🦥 Unsloth Zoo will now patch everything to make training faster!",
+   "🦥 Unsloth: Padding-free auto-enabled, enabling faster training.",
+   "🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning."
+  ],
+  "greske": [],
+  "nalaz": [
+   "### 04_trening: izlazni kod 0, trajanje 517 s, najveći VRAM (nvidia-smi -l 5) 7000 MiB"
+  ]
+ },
+ "adapter": {
+  "datoteka": 1,
+  "tenzora": 504,
+  "po_tipu": {
+   "F32": 504
+  },
+  "bajtova": 174655536
+ },
+ "spojeno": {
+  "datoteka": 5,
+  "tenzora": 399,
+  "po_tipu": {
+   "BF16": 399
+  },
+  "bajtova": 16381516776
+ },
+ "spojeno_config": {
+  "dtype": null,
+  "torch_dtype": "bfloat16",
+  "quantization_config": null,
+  "architectures": [
+   "Qwen3ForCausalLM"
+  ]
+ },
+ "izlaz": {
+  "izlaz/probni": [
+   "README.md",
+   "checkpoint-15",
+   "checkpoint-20"
+  ],
+  "izlaz/kvaka": [
+   "README.md",
+   "checkpoint-60",
+   "checkpoint-75",
+   "checkpoint-90"
+  ],
+  "izlaz/spojeno": [
+   "chat_template.jinja",
+   "config.json",
+   "generation_config.json",
+   "model-00001-of-00005.safetensors",
+   "model-00002-of-00005.safetensors",
+   "model-00003-of-00005.safetensors",
+   "model-00004-of-00005.safetensors",
+   "model-00005-of-00005.safetensors",
+   "model.safetensors.index.json",
+   "tokenizer.json",
+   "tokenizer_config.json"
+  ],
+  "izlaz/adapter": [
+   "README.md",
+   "adapter_config.json",
+   "adapter_model.safetensors",
+   "chat_template.jinja",
+   "tokenizer.json",
+   "tokenizer_config.json"
+  ]
+ }
+}

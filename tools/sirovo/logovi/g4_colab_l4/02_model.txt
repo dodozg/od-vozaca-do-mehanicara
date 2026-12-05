@@ -1,0 +1,23 @@
+Qwen/Qwen3-8B revizija b968826d9c46dd6066d109eabc6255188de91218, preuzimanje 45 s
+total 16013216
+drwxr-xr-x 3 root root       4096 Dec  5 17:59 .
+drwxr-xr-x 3 root root       4096 Dec  5 17:58 ..
+drwxr-xr-x 3 root root       4096 Dec  5 17:58 .cache
+-rw-r--r-- 1 root root        728 Dec  5 17:58 config.json
+-rw-r--r-- 1 root root        239 Dec  5 17:58 generation_config.json
+-rw-r--r-- 1 root root       1570 Dec  5 17:58 .gitattributes
+-rw-r--r-- 1 root root      11343 Dec  5 17:58 LICENSE
+-rw-r--r-- 1 root root    1671853 Dec  5 17:58 merges.txt
+-rw-r--r-- 1 root root 3996250744 Dec  5 17:59 model-00001-of-00005.safetensors
+-rw-r--r-- 1 root root 3993160032 Dec  5 17:59 model-00002-of-00005.safetensors
+-rw-r--r-- 1 root root 3959604768 Dec  5 17:59 model-00003-of-00005.safetensors
+-rw-r--r-- 1 root root 3187841392 Dec  5 17:59 model-00004-of-00005.safetensors
+-rw-r--r-- 1 root root 1244659840 Dec  5 17:58 model-00005-of-00005.safetensors
+-rw-r--r-- 1 root root      32878 Dec  5 17:58 model.safetensors.index.json
+-rw-r--r-- 1 root root      16660 Dec  5 17:58 README.md
+-rw-r--r-- 1 root root       9732 Dec  5 17:58 tokenizer_config.json
+-rw-r--r-- 1 root root   11422654 Dec  5 17:58 tokenizer.json
+-rw-r--r-- 1 root root    2776833 Dec  5 17:58 vocab.json
+16G	modeli/baza
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         236G   16G  220G   7% /

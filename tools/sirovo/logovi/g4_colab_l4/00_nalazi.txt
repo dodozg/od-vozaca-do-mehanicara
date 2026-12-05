@@ -1,0 +1,3 @@
+### pip izlazni kod 0, trajanje 31 s
+### 03_probni: izlazni kod 0, trajanje 157 s, najveći VRAM (nvidia-smi -l 5) 6880 MiB
+### 04_trening: izlazni kod 0, trajanje 517 s, najveći VRAM (nvidia-smi -l 5) 7000 MiB
