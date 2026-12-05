@@ -1,0 +1,109 @@
+### naredba: python3 kvaka_unsloth_probni.py
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1205 17:59:27.942000 1352 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 17:59:27.979000 1352 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Unsloth: xformers is installed but cannot load with torch 2.14.1+cu130, so PyTorch attention is used instead.
+To install a matching xformers, run `unsloth install-kernels xformers`, or `pip uninstall xformers` to hide this. UNSLOTH_ENABLE_LOGGING=1 shows the full error.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.11.2: Fast Qwen3 patching. Transformers: 5.17.0.
+   \\   /|    NVIDIA L4. Num GPUs = 1. Max memory: 22.034 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.14.1+cu130. CUDA: 8.9. CUDA Toolkit: 13.0. Triton: 3.8.0
+\        /    Bfloat16 = TRUE. FA [Xformers = None. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:03,  3.22it/s]Loading weights:   1%|          | 2/399 [00:00<02:03,  3.22it/s]Loading weights:   1%|          | 4/399 [00:00<01:04,  6.14it/s]Loading weights:   4%|▍         | 15/399 [00:00<00:13, 28.09it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:08, 46.48it/s]Loading weights:   9%|▉         | 37/399 [00:01<00:05, 61.07it/s]Loading weights:  12%|█▏        | 48/399 [00:01<00:04, 72.55it/s]Loading weights:  15%|█▍        | 59/399 [00:01<00:04, 81.20it/s]Loading weights:  18%|█▊        | 70/399 [00:01<00:03, 87.48it/s]Loading weights:  20%|██        | 81/399 [00:01<00:03, 92.26it/s]Loading weights:  23%|██▎       | 92/399 [00:01<00:03, 95.75it/s]Loading weights:  26%|██▌       | 103/399 [00:01<00:03, 98.12it/s]Loading weights:  29%|██▊       | 114/399 [00:01<00:02, 99.94it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:02, 101.24it/s]Loading weights:  34%|███▍      | 136/399 [00:02<00:02, 101.90it/s]Loading weights:  37%|███▋      | 147/399 [00:02<00:02, 102.41it/s]Loading weights:  40%|███▉      | 158/399 [00:02<00:02, 102.94it/s]Loading weights:  42%|████▏     | 169/399 [00:02<00:02, 103.32it/s]Loading weights:  45%|████▌     | 180/399 [00:02<00:02, 103.46it/s]Loading weights:  48%|████▊     | 191/399 [00:02<00:02, 103.54it/s]Loading weights:  51%|█████     | 202/399 [00:02<00:01, 103.81it/s]Loading weights:  53%|█████▎    | 213/399 [00:02<00:01, 103.82it/s]Loading weights:  56%|█████▌    | 224/399 [00:02<00:01, 103.88it/s]Loading weights:  59%|█████▉    | 235/399 [00:02<00:01, 103.76it/s]Loading weights:  62%|██████▏   | 246/399 [00:03<00:01, 103.64it/s]Loading weights:  64%|██████▍   | 257/399 [00:03<00:01, 103.74it/s]Loading weights:  67%|██████▋   | 268/399 [00:03<00:01, 103.69it/s]Loading weights:  70%|██████▉   | 279/399 [00:03<00:01, 103.52it/s]Loading weights:  73%|███████▎  | 290/399 [00:03<00:01, 103.56it/s]Loading weights:  75%|███████▌  | 301/399 [00:03<00:00, 103.56it/s]Loading weights:  78%|███████▊  | 312/399 [00:03<00:00, 102.85it/s]Loading weights:  81%|████████  | 323/399 [00:03<00:00, 102.76it/s]Loading weights:  84%|████████▎ | 334/399 [00:03<00:00, 101.95it/s]Loading weights:  86%|████████▋ | 345/399 [00:04<00:00, 101.10it/s]Loading weights:  89%|████████▉ | 356/399 [00:04<00:00, 101.18it/s]Loading weights:  92%|█████████▏| 367/399 [00:04<00:00, 101.85it/s]Loading weights:  95%|█████████▍| 378/399 [00:04<00:00, 102.39it/s]Loading weights:  97%|█████████▋| 389/399 [00:04<00:00, 102.60it/s]Loading weights: 100%|██████████| 399/399 [00:04<00:00, 87.14it/s] 
+Unsloth 2026.11.2 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+Unsloth: compiling each transformer block as one region (Qwen3DecoderLayer).
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 240 examples [00:00, 15294.89 examples/s]
+Generating val split: 0 examples [00:00, ? examples/s]Generating val split: 60 examples [00:00, 34155.57 examples/s]
+Map:   0%|          | 0/240 [00:00<?, ? examples/s]Map: 100%|██████████| 240/240 [00:00<00:00, 3621.85 examples/s]
+Map:   0%|          | 0/60 [00:00<?, ? examples/s]Map: 100%|██████████| 60/60 [00:00<00:00, 3269.90 examples/s]
+<|im_start|>system
+Ti si pomoćnik servisa Kvaka d.o.o. Iz zapisnika tehničara izvuci podatke i vrati samo JSON s poljima uredaj, kvar, dio, hitnost. Dopuštene vrijednosti. uredaj: perilica rublja, perilica posuđa, sušilica rublja, hladnjak, zamrzivač, pećnica, mikrovalna pećnica, bojler, napa. kvar: ne izbacuje vodu, curi voda, ne grije, ne hladi, ne pali se, bučan rad, ne centrifugira, ne puni vodu, ne suši. dio: pumpa, grijač, termostat, remen, brtva, kompresor, elektronika, motor, ventil, ventilator, magnetron, senzor, nepoznato. hitnost: niska, srednja, visoka.<|im_end|>
+<|im_start|>user
+Kolega javlja s terena, perilica suđa voda stoji unutra, uzrok pumpa za izbacivanje. stranka nije u žurbi. SN 13A4582<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"uredaj": "perilica posuđa", "kvar": "ne izbacuje vodu", "dio": "pumpa", "hitnost": "niska"}<|im_end|>
+
+Unsloth: Tokenizing ["text"]:   0%|          | 0/240 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 240/240 [00:00<00:00, 1505.72 examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 240/240 [00:00<00:00, 1481.44 examples/s]
+Unsloth: Tokenizing ["text"]:   0%|          | 0/60 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 60/60 [00:00<00:00, 1391.75 examples/s]
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 240 | Num Epochs = 1 | Total steps = 20
+O^O/ \_/ \    Batch size per device = 2 | Gradient accumulation steps = 4
+\        /    Data Parallel GPUs = 1 | Total batch size (2 x 4 x 1) = 8
+ "-____-"     Trainable parameters = 43,646,976 of 8,234,382,336 (0.53% trained)
+  0%|          | 0/20 [00:00<?, ?it/s]Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: packed / padding-free rows run each transformer block uncompiled; only unpacked batches use the compiled blocks.
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+  5%|▌         | 1/20 [00:09<02:59,  9.45s/it]                                              {'loss': '2.631', 'grad_norm': '1.784', 'learning_rate': '0', 'epoch': '0.03333'}
+  5%|▌         | 1/20 [00:09<02:59,  9.45s/it] 10%|█         | 2/20 [00:13<01:49,  6.11s/it]                                              {'loss': '2.657', 'grad_norm': '1.844', 'learning_rate': '2.222e-05', 'epoch': '0.06667'}
+ 10%|█         | 2/20 [00:13<01:49,  6.11s/it] 15%|█▌        | 3/20 [00:17<01:26,  5.10s/it]                                              {'loss': '2.582', 'grad_norm': '1.808', 'learning_rate': '4.444e-05', 'epoch': '0.1'}
+ 15%|█▌        | 3/20 [00:17<01:26,  5.10s/it] 20%|██        | 4/20 [00:21<01:14,  4.63s/it]                                              {'loss': '2.613', 'grad_norm': '1.841', 'learning_rate': '6.667e-05', 'epoch': '0.1333'}
+ 20%|██        | 4/20 [00:21<01:14,  4.63s/it] 25%|██▌       | 5/20 [00:24<01:05,  4.38s/it]                                              {'loss': '2.505', 'grad_norm': '1.924', 'learning_rate': '8.889e-05', 'epoch': '0.1667'}
+ 25%|██▌       | 5/20 [00:25<01:05,  4.38s/it] 30%|███       | 6/20 [00:28<00:59,  4.24s/it]                                              {'loss': '2.252', 'grad_norm': '1.904', 'learning_rate': '0.0001111', 'epoch': '0.2'}
+ 30%|███       | 6/20 [00:28<00:59,  4.24s/it] 35%|███▌      | 7/20 [00:32<00:53,  4.14s/it]                                              {'loss': '1.926', 'grad_norm': '1.275', 'learning_rate': '0.0001333', 'epoch': '0.2333'}
+ 35%|███▌      | 7/20 [00:32<00:53,  4.14s/it] 40%|████      | 8/20 [00:36<00:49,  4.09s/it]                                              {'loss': '1.647', 'grad_norm': '1.043', 'learning_rate': '0.0001556', 'epoch': '0.2667'}
+ 40%|████      | 8/20 [00:36<00:49,  4.09s/it] 45%|████▌     | 9/20 [00:40<00:44,  4.07s/it]                                              {'loss': '1.519', 'grad_norm': '1.001', 'learning_rate': '0.0001778', 'epoch': '0.3'}
+ 45%|████▌     | 9/20 [00:40<00:44,  4.07s/it] 50%|█████     | 10/20 [00:44<00:40,  4.08s/it]                                               {'loss': '1.348', 'grad_norm': '0.8828', 'learning_rate': '0.0002', 'epoch': '0.3333'}
+ 50%|█████     | 10/20 [00:45<00:40,  4.08s/it] 55%|█████▌    | 11/20 [00:49<00:36,  4.08s/it]                                               {'loss': '1.2', 'grad_norm': '0.8346', 'learning_rate': '0.0001818', 'epoch': '0.3667'}
+ 55%|█████▌    | 11/20 [00:49<00:36,  4.08s/it] 60%|██████    | 12/20 [00:53<00:32,  4.07s/it]                                               {'loss': '1.026', 'grad_norm': '0.9303', 'learning_rate': '0.0001636', 'epoch': '0.4'}
+ 60%|██████    | 12/20 [00:53<00:32,  4.07s/it] 65%|██████▌   | 13/20 [00:57<00:28,  4.07s/it]                                               {'loss': '0.9166', 'grad_norm': '0.8303', 'learning_rate': '0.0001455', 'epoch': '0.4333'}
+ 65%|██████▌   | 13/20 [00:57<00:28,  4.07s/it] 70%|███████   | 14/20 [01:01<00:24,  4.09s/it]                                               {'loss': '0.765', 'grad_norm': '0.8373', 'learning_rate': '0.0001273', 'epoch': '0.4667'}
+ 70%|███████   | 14/20 [01:01<00:24,  4.09s/it] 75%|███████▌  | 15/20 [01:05<00:20,  4.08s/it]                                               {'loss': '0.6989', 'grad_norm': '0.8759', 'learning_rate': '0.0001091', 'epoch': '0.5'}
+ 75%|███████▌  | 15/20 [01:05<00:20,  4.08s/it]Unsloth: Not an error, but `num_items_in_batch` could not be counted for Qwen3ForCausalLM's labels, so each micro-batch loss is a mean.
+Using gradient accumulation will be very slightly less accurate.
+Read more on gradient accumulation issues here: https://unsloth.ai/blog/gradient
+
+  0%|          | 0/15 [00:00<?, ?it/s][A
+ 13%|█▎        | 2/15 [00:00<00:03,  4.15it/s][A
+ 20%|██        | 3/15 [00:01<00:04,  2.76it/s][A
+ 27%|██▋       | 4/15 [00:01<00:04,  2.38it/s][A
+ 33%|███▎      | 5/15 [00:02<00:04,  2.27it/s][A
+ 40%|████      | 6/15 [00:02<00:04,  2.14it/s][A
+ 47%|████▋     | 7/15 [00:03<00:03,  2.06it/s][A
+ 53%|█████▎    | 8/15 [00:03<00:03,  2.01it/s][A
+ 60%|██████    | 9/15 [00:04<00:02,  2.03it/s][A
+ 67%|██████▋   | 10/15 [00:04<00:02,  2.01it/s][A
+ 73%|███████▎  | 11/15 [00:05<00:01,  2.03it/s][A
+ 80%|████████  | 12/15 [00:05<00:01,  2.05it/s][A
+ 87%|████████▋ | 13/15 [00:06<00:00,  2.01it/s][A
+ 93%|█████████▎| 14/15 [00:06<00:00,  1.99it/s][A
+100%|██████████| 15/15 [00:07<00:00,  1.97it/s][A                                               
+                                               [A{'eval_loss': '0.6356', 'eval_runtime': '7.602', 'eval_samples_per_second': '7.893', 'eval_steps_per_second': '1.973', 'epoch': '0.5'}
+ 75%|███████▌  | 15/20 [01:13<00:20,  4.08s/it]
+100%|██████████| 15/15 [00:07<00:00,  1.97it/s][A
+                                               [AUnsloth: Restored added_tokens_decoder metadata in izlaz/probni/checkpoint-15/tokenizer_config.json.
+ 80%|████████  | 16/20 [01:18<00:27,  6.89s/it]                                               {'loss': '0.6426', 'grad_norm': '0.8488', 'learning_rate': '9.091e-05', 'epoch': '0.5333'}
+ 80%|████████  | 16/20 [01:18<00:27,  6.89s/it] 85%|████████▌ | 17/20 [01:22<00:18,  6.04s/it]                                               {'loss': '0.5461', 'grad_norm': '0.7544', 'learning_rate': '7.273e-05', 'epoch': '0.5667'}
+ 85%|████████▌ | 17/20 [01:22<00:18,  6.04s/it] 90%|█████████ | 18/20 [01:27<00:10,  5.48s/it]                                               {'loss': '0.5161', 'grad_norm': '0.7186', 'learning_rate': '5.455e-05', 'epoch': '0.6'}
+ 90%|█████████ | 18/20 [01:27<00:10,  5.48s/it] 95%|█████████▌| 19/20 [01:31<00:05,  5.06s/it]                                               {'loss': '0.4976', 'grad_norm': '0.677', 'learning_rate': '3.636e-05', 'epoch': '0.6333'}
+ 95%|█████████▌| 19/20 [01:31<00:05,  5.06s/it]100%|██████████| 20/20 [01:35<00:00,  4.76s/it]                                               {'loss': '0.5021', 'grad_norm': '0.5576', 'learning_rate': '1.818e-05', 'epoch': '0.6667'}
+100%|██████████| 20/20 [01:35<00:00,  4.76s/it]
+  0%|          | 0/15 [00:00<?, ?it/s][A
+ 13%|█▎        | 2/15 [00:00<00:03,  4.13it/s][A
+ 20%|██        | 3/15 [00:01<00:04,  2.79it/s][A
+ 27%|██▋       | 4/15 [00:01<00:04,  2.38it/s][A
+ 33%|███▎      | 5/15 [00:02<00:04,  2.27it/s][A
+ 40%|████      | 6/15 [00:02<00:04,  2.13it/s][A
+ 47%|████▋     | 7/15 [00:03<00:03,  2.06it/s][A
+ 53%|█████▎    | 8/15 [00:03<00:03,  2.02it/s][A
+ 60%|██████    | 9/15 [00:04<00:02,  2.05it/s][A
+ 67%|██████▋   | 10/15 [00:04<00:02,  2.00it/s][A
+ 73%|███████▎  | 11/15 [00:05<00:01,  2.03it/s][A
+ 80%|████████  | 12/15 [00:05<00:01,  2.04it/s][A
+ 87%|████████▋ | 13/15 [00:06<00:00,  2.00it/s][A
+ 93%|█████████▎| 14/15 [00:06<00:00,  1.97it/s][A
+100%|██████████| 15/15 [00:07<00:00,  1.96it/s][A                                               
+                                               [A{'eval_loss': '0.5045', 'eval_runtime': '7.62', 'eval_samples_per_second': '7.874', 'eval_steps_per_second': '1.968', 'epoch': '0.6667'}
+100%|██████████| 20/20 [01:42<00:00,  4.76s/it]
+100%|██████████| 15/15 [00:07<00:00,  1.96it/s][A
+                                               [AUnsloth: Restored added_tokens_decoder metadata in izlaz/probni/checkpoint-20/tokenizer_config.json.
+                                               {'train_runtime': '104', 'train_samples_per_second': '1.538', 'train_steps_per_second': '0.192', 'train_loss': '1.45', 'epoch': '0.6667'}
+100%|██████████| 20/20 [01:44<00:00,  4.76s/it]100%|██████████| 20/20 [01:44<00:00,  5.20s/it]
+### 03_probni: izlazni kod 0, trajanje 157 s, najveći VRAM (nvidia-smi -l 5) 6880 MiB

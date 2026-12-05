@@ -278,7 +278,7 @@ Ako baza odbije, a podešeni model odgovori, zaustavi isporuku dok ne doznaš za
 
 ## Razina 3: pravi trening `najam GPU-a`
 
-Axolotl i Unsloth na ovoj razini nisu pokrenuti. Izmjeren je samo QLoRA trening kroz PEFT na unajmljenoj kartici u Google Colabu (poglavlje 15), a njegove brojke za memoriju i vrijeme stoje ispod. Stanje alata je 5. 11. 2026., prema dokumentaciji i izvornom kodu: Axolotl v0.21.1 (27. 10. 2026.), Unsloth 2026.11.2 (4. 11. 2026.). Prije plaćanja provjeri ključeve za svoju inačicu.
+Na ovoj razini izmjerena su tri recepta na unajmljenim karticama u Google Colabu, sva s modelom Qwen3-8B, istim podacima i istim batchom: QLoRA kroz PEFT na kartici T4 (poglavlje 15) te Axolotl i Unsloth na kartici L4, 5. 12. 2026. Axolotl v0.21.1 (27. 10. 2026.) i Unsloth 2026.11.2 (4. 11. 2026.) pokrenuti su s konfiguracijom i skriptom iz ovog odjeljka. Objašnjenja ključeva potječu iz dokumentacije i izvornog koda od 5. 11. 2026. Spojeni modeli nisu pretvoreni u GGUF ni provjereni zlatnim skupom. Prije plaćanja provjeri ključeve za svoju inačicu.
 
 ### Izbor alata
 
@@ -293,13 +293,23 @@ Prvi put uzmi Unsloth ako radiš u bilježnici, a Axolotl ako želiš jednu dato
 
 ### Što unajmiti i koliko plaćaš
 
-**VRAM:** računica iz poglavlja 15 za 8B uz r = 16 daje oko 4,5 GB bez aktivacija, ali je mjerenje u istom poglavlju pokazalo više. Qwen3-8B kroz PEFT, s batchom 2 i primjerima do 345 tokena, na vrhu treninga zauzeo je 13 439 MiB prema `nvidia-smi`. Polazište je zato kartica od 16 GB, a 12 GB tek uz uštede iz poglavlja 15, koje nisu izmjerene. Tablica u dokumentaciji Unslotha (stanje 5. 11. 2026.) za 8B navodi 6 GB uz QLoRA i 22 GB uz 16-bitni LoRA, a sama upozorava da može trebati i više. Unsloth i Axolotl autor nije mjerio. Tijekom prvih koraka gledaj vršnu potrošnju i zapiši je.
+**VRAM:** računica iz poglavlja 15 za 8B uz r = 16 daje oko 4,5 GB bez aktivacija, ali su mjerenja pokazala više. Vrh treninga prema `nvidia-smi`, za Qwen3-8B s batchom 2 i primjerima do 345 tokena:
 
-**Vrijeme:** u istom mjerenju na kartici T4 jedan je korak od 8 primjera trajao prosječno 65,7 s, pa je 20 koraka trajalo 22 minute. Gubitak je pao s 0,63 na 0,02, a validacijski s 0,746 na 0,009. Sintetički skup iz 12 predložaka lako je naučiti, pa to ne govori koliko bi model bio dobar na stvarnim zapisnicima. Na drugoj kartici vrijeme će biti drukčije, pa izmjeri svoje.
+| Recept | Kartica | Vrh treninga |
+|--------|---------|-------------:|
+| PEFT iz poglavlja 15 | T4 | 13 439 MiB |
+| Axolotl, YAML niže | L4 | 8344 MiB |
+| Unsloth, skripta niže | L4 | 7000 MiB |
 
-**Disk i RAM:** računaj bazu dva puta (preuzimanje i spojeni model), međutočke i GGUF datoteke. Spajanje drži punu bazu u memoriji, za 8B oko 16 GB, što smije biti običan RAM.
+Kartice nisu iste, pa razlika nije čisto izmjerena. Log Axolotla ipak pokazuje dvije uštede koje poglavlje 15 samo računa: nakon `prepare_model_for_kbit_training` module vraća u BF16 (`Converting modules to torch.bfloat16`), a YAML traži 8-bitni AdamW. Unsloth javlja da gradijente prebacuje u RAM. S PEFT receptom treba kartica od 16 GB, a s Axolotlom i Unslothom trening je stao ispod 12 GB. Tablica u dokumentaciji Unslotha (stanje 5. 11. 2026.) za 8B navodi 6 GB uz QLoRA i upozorava da može trebati i više, a izmjereno je 7000 MiB. Spajanje može tražiti više od treninga (odjeljak o Axolotlu). Tijekom prvih koraka gledaj vršnu potrošnju i zapiši je.
 
-**Podaci:** pravi zapisnici sadrže imena, adrese i telefone. Nikad ih ne učitavaj na tuđi stroj bez provjere uvjeta pružatelja, lokacije podataka i pravne osnove (ovo nije pravni savjet). Najprije testiraj na sintetičkom skupu, stvarne podatke očisti prema poglavlju 14, a na kraju obriši disk. Axolotl usto šalje anonimnu telemetriju, a dokumentacija kaže da osobne podatke ne skuplja. Pročitaj njegovu stranicu Telemetry.
+**Vrijeme:** PEFT recept na kartici T4 trajao je prosječno 65,7 s po koraku od 8 primjera, pa je 20 koraka trajalo 22 minute. Na kartici L4 cijeli trening od 90 koraka trajao je 589 s s Axolotlom i 420 s s Unslothom, zajedno s evaluacijama (13 puta po oko 11,7 s, odnosno 6 puta po oko 7,6 s). Bez evaluacija to je oko 4,9 i 4,2 s po koraku (izračun). Brojke s T4 i L4 ne govore koji je alat brži, jer se razlikuju i kartica i recept. Na drugoj kartici vrijeme će biti drukčije, pa izmjeri svoje.
+
+**Gubitak:** kod PEFT recepta pao je s 0,63 na 0,02, a validacijski s 0,746 na 0,009. Kod Axolotla validacijski je pao s 0,206 na 0,0059, a kod Unslotha s 0,566 na 0,145. Te brojke ne uspoređuj, jer se ne računaju na istim tokenima (odjeljak o Unslothu). Sintetički skup iz 12 predložaka lako je naučiti, pa to ne govori koliko bi model bio dobar na stvarnim zapisnicima.
+
+**Disk i RAM:** računaj bazu dva puta (preuzimanje i spojeni model), međutočke i GGUF datoteke. Spajanje drži punu bazu u memoriji, za 8B oko 16 GB. To smije biti običan RAM, ali `axolotl merge-lora` ju je držao na kartici (odjeljak o Axolotlu).
+
+**Podaci:** pravi zapisnici sadrže imena, adrese i telefone. Nikad ih ne učitavaj na tuđi stroj bez provjere uvjeta pružatelja, lokacije podataka i pravne osnove (ovo nije pravni savjet). Najprije testiraj na sintetičkom skupu, stvarne podatke očisti prema poglavlju 14, a na kraju obriši disk. Axolotl usto šalje anonimnu telemetriju, a dokumentacija kaže da osobne podatke ne skuplja. Pročitaj njegovu stranicu Telemetry. U mjerenju za ovu knjigu telemetrija je bila isključena varijablom okoline `AXOLOTL_DO_NOT_TRACK=1`.
 
 **Trošak:** cijene ovdje ne navodimo jer se stalno mijenjaju. Računaj sam, prema cijeni koju vidiš pri najmu:
 
@@ -366,15 +376,17 @@ output_dir: izlaz/kvaka-qlora
 merge_method: legacy
 ```
 
-::: {.neprovjereno}
-Autor ovu konfiguraciju nije pokrenuo jer traži GPU. Ključevi su provjereni 5. 11. 2026. prema referenci konfiguracije na docs.axolotl.ai i službenom primjeru `examples/llama-3/qlora-1b.yml`. Vrijednost `split: train` za lokalni JSON zaključak je autora, a ne primjer iz dokumentacije. Provjeri sve za svoju inačicu.
+::: {.drugacije}
+Na kartici NVIDIA L4 (23 034 MiB) u Google Colabu, 5. 12. 2026., s `base_model: Qwen/Qwen3-8B` i `revision_of_model: b968826d9c46dd6066d109eabc6255188de91218`, a ostatak YAML-a je doslovno ovaj. Inačice: axolotl 0.21.1, transformers 5.20.1, peft 0.21.2, trl 1.14.1, bitsandbytes 0.50.2, torch 2.14.1. Bilježnica je `prilozi/vjezbe_gpu/g3_axolotl.ipynb`.
 :::
+
+Konfiguracija radi. Axolotl je prihvatio `revision_of_model` i `split: train` za lokalni JSON. Sam je uključio i LoRA kernele (`lora_*_kernel: true`) i to javio upozorenjem. Isključuju se tim ključevima postavljenima na `false`.
 
 Tri ključa zaslužuju objašnjenje, a četvrti, `merge_method`, ima vlastiti odlomak niže.
 
 - **`load_in_4bit`.** Poglavlje 15 kaže da je taj argument uklonjen iz `from_pretrained` u Transformersu v5. U Axolotlu on ostaje ključ YAML-a. Axolotl iz njega sam gradi `BitsAndBytesConfig` (NF4, dvostruka kvantizacija) i predaje ga kao `quantization_config`. Ključa `quantization_config` u YAML-u nema, a promjene idu kroz `bnb_config_kwargs`.
 - **`type: chat_template`.** Zamjenjuje stari `sharegpt`. Stariji primjeri koriste `message_field_role` i `message_field_content`, a izvorni kod ih označava zastarjelima u korist `message_property_mappings`. U našim su podacima zadani nazivi `role` i `content`, pa ništa od toga ne treba.
-- **`roles_to_train` i `train_on_eos`.** Zadano je `["assistant"]` i `turn`. Gubitak se računa na odgovoru i na tokenu kraja, kao u simulatoru.
+- **`roles_to_train` i `train_on_eos`.** Zadano je `["assistant"]` i `turn`. Gubitak se računa na odgovoru i na tokenu kraja, kao u simulatoru. Ispis `preprocess --debug` to potvrđuje: sustavna poruka, zapisnik i prazan blok `<think>` imaju oznaku `-100`, a oznaku za učenje imaju samo JSON i `<|im_end|>`.
 
 Prije plaćenog treninga pogledaj kako primjeri stvarno izgledaju:
 
@@ -386,11 +398,22 @@ axolotl train kvaka.yml 2>&1 | tee logovi/trening.txt
 axolotl merge-lora kvaka.yml --lora-model-dir="izlaz/kvaka-qlora"
 ```
 
-::: {.neprovjereno}
-Autor ove naredbe nije pokrenuo. Preuzete su iz dokumentacije CLI-ja za v0.21.1. Spojeni model treba biti u `izlaz/kvaka-qlora/merged`.
+::: {.drugacije}
+Naredbe su pokrenute u istoj bilježnici. `pip install "axolotl==0.21.1"` na Colabovu Pythonu 3.13 pada: Axolotl prikvačuje `zstandard==0.22.0`, za koji PyPI ima gotove pakete samo do Pythona 3.12, a gradnja iz izvora ne uspije. Instalacija je prošla kroz `uv`, uz jednu zamijenjenu inačicu:
+
+```bash
+echo "zstandard==0.23.0" > zamjena.txt
+pip install uv
+uv pip install --system --break-system-packages \
+    "axolotl==0.21.1" --override zamjena.txt
+```
+
+Ostale naredbe rade kako su napisane, a spojeni model je u `izlaz/kvaka-qlora/merged`.
 :::
 
-**Zamka kod spajanja.** Pravilo iz poglavlja 15 glasi: baza pune preciznosti plus adapter. Izvorni kod Axolotla v0.21.1 po zadanom koristi metodu `memory_efficient`, koja kod QLoRA-e težine baze najprije propušta kroz NF4 i natrag, da oponaša ono što je adapter vidio u treningu. Metoda `legacy` učitava bazu bez 4 bita i zove `merge_and_unload`, što odgovara našem pravilu. Zato stoji u YAML-u. Autor nije usporedio te dvije metode i ne zna koja daje bolji model. Ako ti je rezultat važan, spoji na oba načina i presudi zlatnim skupom. Dalje ide lanac iz razine 2, od `convert_hf_to_gguf.py` nadalje.
+**Izmjereno na L4.** Probno pokretanje od 20 koraka trajalo je 226 s, uz vrh od 8344 MiB. Više od pola tog vremena, 126 s, otišlo je na evaluaciju. `evals_per_epoch: 4` računa se od ukupnog broja koraka, pa je uz `max_steps: 20` evaluacija išla svaka 2 koraka. Vrijeme po koraku zato u probi čitaj iz koraka bez evaluacije. Cijeli trening od 90 koraka trajao je 589 s, uz isti vrh od 8344 MiB. Gubitak je pao s 0,12 na 0,00003, a validacijski s 0,206 prije prvog koraka na 0,0059, uz kratak skok sredinom (0,008 u epohi 1,07, pa 0,016 u epohi 1,6). Adapter ima 504 tenzora u FP32, 174,7 MB, kao u poglavlju 15. Početni validacijski gubitak manji je nego u poglavlju 15 (0,746), ali ondje je oznaku za učenje imao i znak novog retka iza `<|im_end|>`, a validacija je bila na 20 primjera umjesto 60. Koliko to pridonosi, nije izmjereno.
+
+**Zamka kod spajanja.** Pravilo iz poglavlja 15 glasi: baza pune preciznosti plus adapter. Izvorni kod Axolotla v0.21.1 po zadanom koristi metodu `memory_efficient`, koja kod QLoRA-e težine baze najprije propušta kroz NF4 i natrag, da oponaša ono što je adapter vidio u treningu. Metoda `legacy` učitava bazu bez 4 bita i zove `merge_and_unload`, što odgovara našem pravilu. Zato stoji u YAML-u. Na L4 je `merge-lora` trajao 81 s. Axolotl je za spajanje sam postavio `load_in_4bit: false` i bazu držao na kartici, uz vrh od 16 482 MiB, dvostruko više nego u treningu. Na T4 s 15 360 MiB to ne bi stalo (izračun). Rezultat je jedna datoteka `model.safetensors` od 16,4 GB, sa svih 399 tenzora u BF16, a u `config.json` nema `quantization_config`. Autor nije usporedio te dvije metode i ne zna koja daje bolji model. Ako ti je rezultat važan, spoji na oba načina i presudi zlatnim skupom. Dalje ide lanac iz razine 2, od `convert_hf_to_gguf.py` nadalje.
 
 ### Unsloth
 
@@ -444,11 +467,17 @@ model.save_pretrained_merged("izlaz/spojeno", tok,
                              save_method="merged_16bit")
 ```
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer trening u Unslothu traži GPU. Pozivi su sastavljeni 5. 11. 2026. iz vodiča na unsloth.ai/docs, ali kao cjelina nisu isprobani. Nazivi `processing_class` i `max_length` slijede dokumentaciju TRL-a v1.17.1, a stariji vodiči mogu pisati `tokenizer` i `max_seq_length`. Inačicu prikvači s `pip install "unsloth==2026.11.2"`.
+::: {.drugacije}
+Na kartici NVIDIA L4 u Google Colabu, 5. 12. 2026., doslovno ovako, u okruženju odvojenom od Axolotla. U `modeli/baza` je Qwen3-8B iste revizije. `pip install "unsloth==2026.11.2"` prošao je bez zamjena i postavio transformers 5.17.0, trl 1.15.0 i bitsandbytes 0.50.2, a peft 0.22.0 i torch 2.14.1 ostali su Colabovi. Nazivi `processing_class` i `max_length` rade i u TRL-u 1.15.0. Bilježnica je `prilozi/vjezbe_gpu/g4_unsloth.ipynb`.
 :::
 
-Unsloth ima i `save_pretrained_gguf` s `quantization_method="q4_k_m"`, jednu naredbu umjesto tri. Dokumentacija ne kaže spaja li `merged_16bit` u bazu pune preciznosti, pa to ne uzimaj zdravo za gotovo. Vlastiti lanac je bolji za prvi put jer između koraka možeš mjeriti. U ispisu provjeri i da se početni token nije udvostručio.
+Skripta radi kao cjelina. Ispisani primjer počinje s `<|im_start|>system`, bez udvostručenog početnog tokena. Unsloth je sam uključio trening bez dopunjavanja (padding-free) i javio da xformers ne radi s torch 2.14.1+cu130, pa je koristio PyTorchevu pažnju. Probnih 20 koraka trajalo je 104 s, uz vrh od 6880 MiB. Cijela skripta, trening od 90 koraka i spajanje, trajala je 517 s, od toga trening 420 s, a vrh je bio 7000 MiB.
+
+**Gubitak ovdje nije isti broj.** Skripta razgovor pretvara u jedno polje `text`, a log pokazuje da SFTTrainer tokenizira upravo njega (`Tokenizing ["text"]`). Gubitak se tada računa na cijelom tekstu, sa sustavnom porukom i zapisnikom, a ne samo na odgovoru kao u simulatoru i Axolotlu. Zato počinje na 2,63 i završava na 0,14, a validacijski pada s 0,566 na 0,145. Učenje samo odgovora ovom skriptom nije isprobano.
+
+**Spajanje.** `merged_16bit` dao je 5 datoteka od ukupno 16 381 516 776 B, jednako preuzetoj bazi, sa svih 399 tenzora u BF16 i bez `quantization_config`. Spojeni model je dakle pune preciznosti. Log javlja `Detected local model directory`, što upućuje na to da je Unsloth uzeo izvorne težine iz `modeli/baza`, a ne težine vraćene iz 4 bita. Vrijednosti tenzora nisu uspoređene s bazom, pa to nije dokazano. Vrh od 7000 MiB uključuje i spajanje, pa Unsloth, za razliku od Axolotla, za spajanje nije trebao veću karticu.
+
+Unsloth ima i `save_pretrained_gguf` s `quantization_method="q4_k_m"`, jednu naredbu umjesto tri. Vlastiti lanac je bolji za prvi put jer između koraka možeš mjeriti.
 
 ### Što sačuvati
 

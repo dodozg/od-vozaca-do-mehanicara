@@ -208,7 +208,7 @@ Stupac PyTorch je memorija koju drže tenzori. `nvidia-smi` uz to vidi pričuvu 
 
 **Vrh treninga** izmjeren je uz micro-batch 2, akumulaciju 4, primjere od 295 do 345 tokena, 32-bitni AdamW iz PyTorcha i uključen gradient checkpointing. Bez gradient checkpointinga ni tri probna koraka nisu stala na karticu: PyTorch je zauzeo 14,1 GiB i javio `CUDA out of memory`.
 
-S ovim receptom 8B ne staje na karticu od 12 GB, a na 16 GB staje s malo prostora. Vrh bi spustile ove promjene, koje autor nije mjerio: ne zvati `prepare_model_for_kbit_training` nego gradient checkpointing uključiti ručno (račun: 2,5 GB manje), 8-bitni AdamW kao u poglavlju 16 (račun: oko 0,26 GB manje), kraći primjeri i manji batch. Llama 3 8B ima manji rječnik, 128 256 tokena, pa su joj embeddingi i izlazni sloj zajedno oko 2,1 GB, a baza u NF4 oko 5,7 GB. I to je račun, ne mjerenje.
+S ovim receptom 8B ne staje na karticu od 12 GB, a na 16 GB staje s malo prostora. Vrh bi spustile ove promjene, koje autor nije mjerio: ne zvati `prepare_model_for_kbit_training` nego gradient checkpointing uključiti ručno (račun: 2,5 GB manje), 8-bitni AdamW kao u poglavlju 16 (račun: oko 0,26 GB manje), kraći primjeri i manji batch. Llama 3 8B ima manji rječnik, 128 256 tokena, pa su joj embeddingi i izlazni sloj zajedno oko 2,1 GB, a baza u NF4 oko 5,7 GB. I to je račun, ne mjerenje. Alati iz poglavlja 16 na kartici L4, s istim modelom, podacima i batchom, imali su vrh od 8344 MiB (Axolotl) i 7000 MiB (Unsloth), oboje ispod 12 GB. Axolotl usput radi dvije od ovih ušteda, ali koliko je koja donijela, nije zasebno izmjereno.
 
 ### Pravilo spajanja
 

@@ -1724,3 +1724,91 @@ Poruka je skraćena na 300 znakova u bilježnici. Log ne kaže u kojem je koraku
 - Ušteda bez `prepare_model_for_kbit_training` (gradient checkpointing uključen ručno): 4749.2 − 2374.6 = 2374.6 MiB, oko 2.5 GB.
 - 8-bitni AdamW umjesto 32-bitnog: 43646976 × (8 − 2) B = 262 MB.
 - Llama 3 8B (rječnik 128256, odvojeni `lm_head`): embeddingi i izlazni sloj 2 × 128256 × 4096 × 2 B = 2.10 GB; linearni slojevi oko 6.98 milijardi težina × 0.5 B = 3.49 GB, plus oko 0.13 bita po težini = 0.11 GB; baza oko 5.7 GB.
+
+## Dopuna (5. 12. 2026.): Axolotl i Unsloth u Colabu (poglavlje 16)
+
+**Status: IZVEDENO.** YAML za Axolotl i skripta za Unsloth iz poglavlja 16 pokrenuti su doslovno na unajmljenoj kartici NVIDIA L4 u Google Colabu, s Qwen3-8B i podacima iz knjige, svaki u svom okruženju. Jedina izmjena je instalacija Axolotla (niže). Spojeni modeli nisu pretvoreni u GGUF ni provjereni zlatnim skupom.
+
+Bilježnice: `prilozi/vjezbe_gpu/g3_axolotl.ipynb` i `prilozi/vjezbe_gpu/g4_unsloth.ipynb` (generatori `tools/colab/napravi_g3.py` i `napravi_g4.py`, koji YAML i skriptu čitaju izravno iz poglavlja). Logovi: `tools/sirovo/logovi/g3_colab_l4/` i `tools/sirovo/logovi/g4_colab_l4/`.
+
+| Stavka | Vrijednost | Izvor |
+|---|---|---|
+| Kartica | NVIDIA L4, 23034 MiB, compute capability 8.9, upravljački program 580.82.07; BF16 izvoran | `00_okruzenje.txt`, `01_inacice.txt` |
+| Procesor, RAM | Intel Xeon @ 2.20GHz, 12 vCPU; 54229 MB | `00_okruzenje.txt` |
+| Python | 3.13.16 | `00_okruzenje.txt` |
+| Model | Qwen/Qwen3-8B, revizija `b968826d9c46dd6066d109eabc6255188de91218` (kao u dopuni za poglavlja 15 i 16) | `02_model.txt` |
+| Podaci | `prilozi/podaci/train.jsonl` (240) i `val.jsonl` (60) iz commita `44b04e1`, SHA256 provjeren | `02_podaci.txt` |
+| Paketi, Axolotl | axolotl 0.21.1, transformers 5.20.1, peft 0.21.2, trl 1.14.1, accelerate 1.15.0, bitsandbytes 0.50.2, datasets 5.0.1, xformers 0.0.36, torch 2.14.1+cu130 (Colabov) | `g3_colab_l4/01_inacice.txt` |
+| Paketi, Unsloth | unsloth 2026.11.2, unsloth_zoo 2026.12.2, transformers 5.17.0, trl 1.15.0, bitsandbytes 0.50.2, peft 0.22.0 i torch 2.14.1+cu130 (Colabovi), datasets 4.8.5 | `g4_colab_l4/01_inacice.txt`, `01_pip.txt` |
+
+Vrh VRAM-a je najveća vrijednost `nvidia-smi --query-gpu=memory.used --format=csv -l 5` za vrijeme naredbe (`*_nvidia_smi.csv`, `00_nalazi.txt`).
+
+### Axolotl
+
+Instalacija: `pip install "axolotl==0.21.1"` pada (`g3_colab_l4/01_pip.txt`):
+
+```text
+ERROR: Failed to build 'zstandard' when getting requirements to build wheel
+```
+
+Axolotl 0.21.1 prikvačuje `zstandard==0.22.0`. Prema PyPI-ju ta inačica ima gotove pakete za CPython 3.8 do 3.12, a prva s paketom za 3.13 je 0.23.0. Instalacija je prošla naredbom `uv pip install --system --break-system-packages "axolotl==0.21.1" --override zamjena.txt`, gdje `zamjena.txt` sadrži `zstandard==0.23.0` (`01_pip_uv.txt`, 6 s). Telemetrija je isključena s `AXOLOTL_DO_NOT_TRACK=1`.
+
+| Naredba | Izlazni kod | Trajanje | Vrh VRAM-a |
+|---|---:|---:|---:|
+| `axolotl preprocess kvaka.yml --debug --debug-num-examples 5` | 0 | 41 s | 3 MiB |
+| `axolotl train kvaka_probni.yml` (20 koraka) | 0 | 273 s | 8344 MiB |
+| `axolotl train kvaka.yml` (90 koraka) | 0 | 635 s | 8344 MiB |
+| `axolotl merge-lora kvaka.yml --lora-model-dir=izlaz/kvaka-qlora` | 0 | 81 s | 16482 MiB |
+
+Iz logova:
+
+- `preprocess`: primjeri imaju 295 do 345 tokena (validacija 299 do 346), nijedan nije odbačen. U pet ispisanih primjera oznaku za učenje imaju samo JSON odgovor i `<|im_end|>`, od 36 do 42 tokena; sustavna poruka, zapisnik, `<think>` blok i znak novog retka iza `<|im_end|>` imaju `-100` (`03_preprocess.txt`).
+- Axolotl javlja `Auto-enabling LoRA kernel optimizations` i u konfiguraciji ima `lora_qkv_kernel`, `lora_o_kernel`, `lora_mlp_kernel` i `lora_embedding_kernel` na `true`; nakon `prepare_model_for_kbit_training` ispisuje `Converting modules to torch.bfloat16`. `gradient_checkpointing_kwargs` je `use_reentrant: false`.
+- Parametara koji se treniraju: 43646976 od 8234382336, kao u dopuni za poglavlja 15 i 16.
+- Probni trening: `train_runtime` 225.9 s. `evals_per_epoch: 4` daje `eval_steps` 0.0833 od ukupnog broja koraka, pa je uz `max_steps: 20` evaluacija bila prije prvog koraka i nakon svakog drugog, 11 puta, ukupno 126.3 s.
+- Cijeli trening: `train_runtime` 589.4 s, 13 evaluacija ukupno 152.2 s. Izračun: (589.4 − 152.2) / 90 = 4.86 s po koraku, uz spremanje međutočaka.
+- Axolotlove brojke memorije tijekom treninga: `memory/max_allocated` do 7.61 GiB, `memory/device_reserved` do 7.91 GiB.
+
+| Mjera | Probni (20) | Cijeli (90) |
+|---|---|---|
+| gubitak, korak 1 / zadnji | 0.1206 / 0.01279 | 0.1206 / 2.987e-05 |
+| `train_loss` (prosjek) | 0.04516 | 0.018 |
+| validacijski, prije prvog koraka / zadnji | 0.2058 / 0.0215 | 0.2058 / 0.005904 |
+| validacijski, najmanji prije kraja | 0.02136 (epoha 0.6) | 0.008258 (epoha 1.067), zatim 0.01091, 0.01566, 0.01166, pa pad do kraja |
+
+Izvor: `04_probni_gubitak.json`, `05_trening_gubitak.json`, `06_sazetak_treninga.json`. Validacija je na svih 60 primjera iz `val.jsonl`.
+
+Adapter `izlaz/kvaka-qlora/adapter_model.safetensors`: 174655536 B, 504 tenzora, svi `F32`. Sačuvane međutočke: 45, 60, 75 i 90 (`05_izlaz.txt`).
+
+Spajanje (`07_spajanje.txt`, `07_spojeno.txt`): u drugoj ispisanoj konfiguraciji `load_in_4bit` je `false`; log javlja `Using 2 CPU threads for LoRA merge`, `Running merge of LoRA with base model...` i `Saving merged model to: izlaz/kvaka-qlora/merged...`. Vrh `nvidia-smi` za vrijeme spajanja bio je 16482 MiB. `free -m` prije spajanja: 52211 MB dostupno. Rezultat: `model.safetensors` 16381517208 B, 399 tenzora, svi `BF16`; `config.json` ima `dtype: bfloat16` i nema `quantization_config`.
+
+Usporedba s dopunom za poglavlja 15 i 16 (PEFT, T4): ondje je oznaku za učenje imao i znak novog retka iza `<|im_end|>` (bilježnica g2, odjeljak 8), a validacijski gubitak mjeren je na prvih 20 primjera. Koliko te razlike pridonose razlici početnog validacijskog gubitka (0.7458 prema 0.2058), nije izmjereno.
+
+### Unsloth
+
+`pip install "unsloth==2026.11.2"`: izlazni kod 0, 31 s; Colabov transformers 5.24.0 zamijenjen je s 5.17.0 (`01_pip.txt`).
+
+| Naredba | Izlazni kod | Trajanje | Vrh VRAM-a |
+|---|---:|---:|---:|
+| `python3 kvaka_unsloth_probni.py` (20 koraka, bez spremanja) | 0 | 157 s | 6880 MiB |
+| `python3 kvaka_unsloth.py` (90 koraka, adapter i spajanje) | 0 | 517 s | 7000 MiB |
+
+Iz logova (`03_probni.txt`, `04_trening.txt`):
+
+- `Unsloth: xformers is installed but cannot load with torch 2.14.1+cu130, so PyTorch attention is used instead.`
+- `Unsloth: Padding-free auto-enabled, enabling faster training.` i `Unsloth: Will smartly offload gradients to save VRAM!`
+- Ispisani prvi primjer počinje s `<|im_start|>system`, bez dodatnog početnog tokena; transformers javlja da je `bos_token_id` postavljen na `None`.
+- SFTTrainer tokenizira polje `text` (`Unsloth: Tokenizing ["text"]`). Gubitak se računa na cijelom tekstu, sa sustavnom porukom i zapisnikom, pa nije usporediv s Axolotlovim.
+- Parametara koji se treniraju: 43646976 od 8234382336.
+- Probni trening: `train_runtime` 104.0 s, 2 evaluacije ukupno 15.2 s.
+- Cijeli trening: `train_runtime` 419.8 s, 6 evaluacija (svakih 15 koraka) ukupno 45.6 s. Izračun: (419.8 − 45.6) / 90 = 4.16 s po koraku. Ostatak od 517 s je učitavanje, spremanje adaptera i spajanje.
+
+| Mjera | Probni (20) | Cijeli (90) |
+|---|---|---|
+| gubitak, korak 1 / zadnji | 2.631 / 0.5021 | 2.631 / 0.1383 |
+| `train_loss` (prosjek) | 1.45 | 0.47 |
+| validacijski, prvi / zadnji | 0.6356 (epoha 0.5) / 0.5045 | 0.5658 (epoha 0.5) / 0.1452 |
+
+Izvor: `03_probni_gubitak.json`, `04_trening_gubitak.json`, `05_sazetak.json`.
+
+Adapter `izlaz/adapter`: 174655536 B, 504 tenzora, svi `F32`. Spojeni model `izlaz/spojeno` (`save_method="merged_16bit"`): 5 datoteka, ukupno 16381516776 B, 399 tenzora, svi `BF16`; `config.json` ima `torch_dtype: bfloat16`, `dtype` je `null`, `quantization_config` nema. Log javlja `Detected local model directory: /content/g4/modeli/baza` i `Unsloth: Merge process complete.` Vrijednosti tenzora nisu uspoređene s bazom, pa nije provjereno jesu li spojene na izvorne BF16 težine ili na težine vraćene iz NF4. `free -m` prije i poslije skripte: 52237 i 52217 MB dostupno; vrh RAM-a nije mjeren.

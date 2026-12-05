@@ -1,0 +1,16 @@
+torch 2.14.1+cu130
+transformers 5.17.0
+W1205 17:58:21.601000 850 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 17:58:21.641000 850 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+peft 0.22.0
+trl 1.15.0
+accelerate 1.16.0
+bitsandbytes 0.50.2
+datasets 4.8.5
+xformers 0.0.36
+triton 3.8.0
+unsloth_zoo GREŠKA: ImportError Please install Unsloth via `pip install unsloth`!
+CUDA 13.0 dostupna: True
+kartica NVIDIA L4 compute capability (8, 9)
+bf16 izvorno: True uz emulaciju: True
+unsloth 2026.11.2

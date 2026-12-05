@@ -1,0 +1,198 @@
+{
+ "04_probni": {
+  "koraka_s_gubitkom": 20,
+  "gubitak_prvi_zadnji": [
+   "0.1206",
+   "0.01279"
+  ],
+  "eval": [
+   {
+    "eval_loss": "0.2058",
+    "eval_runtime": "15.69",
+    "epoch": 0
+   },
+   {
+    "eval_loss": "0.1579",
+    "eval_runtime": "10.59",
+    "epoch": "0.06667"
+   },
+   {
+    "eval_loss": "0.09054",
+    "eval_runtime": "10.72",
+    "epoch": "0.1333"
+   },
+   {
+    "eval_loss": "0.06226",
+    "eval_runtime": "10.8",
+    "epoch": "0.2"
+   },
+   {
+    "eval_loss": "0.05214",
+    "eval_runtime": "10.92",
+    "epoch": "0.2667"
+   },
+   {
+    "eval_loss": "0.04167",
+    "eval_runtime": "11.03",
+    "epoch": "0.3333"
+   },
+   {
+    "eval_loss": "0.02989",
+    "eval_runtime": "11.15",
+    "epoch": "0.4"
+   },
+   {
+    "eval_loss": "0.02455",
+    "eval_runtime": "11.25",
+    "epoch": "0.4667"
+   },
+   {
+    "eval_loss": "0.0221",
+    "eval_runtime": "11.32",
+    "epoch": "0.5333"
+   },
+   {
+    "eval_loss": "0.02136",
+    "eval_runtime": "11.36",
+    "epoch": "0.6"
+   },
+   {
+    "eval_loss": "0.0215",
+    "eval_runtime": "11.47",
+    "epoch": "0.6667"
+   }
+  ],
+  "kraj": {
+   "train_runtime": "225.9",
+   "train_samples_per_second": "0.708",
+   "train_steps_per_second": "0.089",
+   "train_loss": "0.04516",
+   "memory/max_active (GiB)": "5.92",
+   "memory/max_allocated (GiB)": "5.92",
+   "memory/device_reserved (GiB)": "7.15",
+   "epoch": "0.6667"
+  },
+  "parametri": [
+   "trainable params: 43,646,976 || all params: 8,234,382,336 || trainable%: 0.5301"
+  ],
+  "greske": [
+   "[2026-12-05 17:32:31,836] [WARNING] [axolotl.cli.checks] Error verifying HuggingFace token. Remember to log in using `hf auth login` and get your access token from https://huggingface.co/settings/tokens if you want to use gated models or datasets."
+  ],
+  "nalaz": [
+   "### 04_probni: izlazni kod 0, trajanje 273 s, najveći VRAM (nvidia-smi -l 5) 8344 MiB"
+  ]
+ },
+ "05_trening": {
+  "koraka_s_gubitkom": 90,
+  "gubitak_prvi_zadnji": [
+   "0.1206",
+   "2.987e-05"
+  ],
+  "eval": [
+   {
+    "eval_loss": "0.2058",
+    "eval_runtime": "12.84",
+    "epoch": 0
+   },
+   {
+    "eval_loss": "0.09535",
+    "eval_runtime": "11.24",
+    "epoch": "0.2667"
+   },
+   {
+    "eval_loss": "0.02293",
+    "eval_runtime": "11.41",
+    "epoch": "0.5333"
+   },
+   {
+    "eval_loss": "0.01065",
+    "eval_runtime": "11.55",
+    "epoch": "0.8"
+   },
+   {
+    "eval_loss": "0.008258",
+    "eval_runtime": "11.61",
+    "epoch": "1.067"
+   },
+   {
+    "eval_loss": "0.01091",
+    "eval_runtime": "11.66",
+    "epoch": "1.333"
+   },
+   {
+    "eval_loss": "0.01566",
+    "eval_runtime": "11.63",
+    "epoch": "1.6"
+   },
+   {
+    "eval_loss": "0.01166",
+    "eval_runtime": "11.7",
+    "epoch": "1.867"
+   },
+   {
+    "eval_loss": "0.007611",
+    "eval_runtime": "11.74",
+    "epoch": "2.133"
+   },
+   {
+    "eval_loss": "0.006811",
+    "eval_runtime": "11.71",
+    "epoch": "2.4"
+   },
+   {
+    "eval_loss": "0.006433",
+    "eval_runtime": "11.75",
+    "epoch": "2.667"
+   },
+   {
+    "eval_loss": "0.006149",
+    "eval_runtime": "11.73",
+    "epoch": "2.933"
+   },
+   {
+    "eval_loss": "0.005904",
+    "eval_runtime": "11.68",
+    "epoch": "3"
+   }
+  ],
+  "kraj": {
+   "train_runtime": "589.4",
+   "train_samples_per_second": "1.222",
+   "train_steps_per_second": "0.153",
+   "train_loss": "0.018",
+   "memory/max_active (GiB)": "5.92",
+   "memory/max_allocated (GiB)": "5.92",
+   "memory/device_reserved (GiB)": "7.15",
+   "epoch": "3"
+  },
+  "parametri": [
+   "trainable params: 43,646,976 || all params: 8,234,382,336 || trainable%: 0.5301"
+  ],
+  "greske": [
+   "[2026-12-05 17:37:03,331] [WARNING] [axolotl.cli.checks] Error verifying HuggingFace token. Remember to log in using `hf auth login` and get your access token from https://huggingface.co/settings/tokens if you want to use gated models or datasets."
+  ],
+  "nalaz": [
+   "### 05_trening: izlazni kod 0, trajanje 635 s, najveći VRAM (nvidia-smi -l 5) 8344 MiB"
+  ]
+ },
+ "adapter izlaz/kvaka-qlora/adapter_model.safetensors": {
+  "tenzora": 504,
+  "tipovi": [
+   "F32"
+  ],
+  "bajtova": 174655536
+ },
+ "adapter izlaz/probni/adapter_model.safetensors": {
+  "tenzora": 504,
+  "tipovi": [
+   "F32"
+  ],
+  "bajtova": 174655536
+ },
+ "checkpointi": [
+  "izlaz/kvaka-qlora/checkpoint-45",
+  "izlaz/kvaka-qlora/checkpoint-60",
+  "izlaz/kvaka-qlora/checkpoint-75",
+  "izlaz/kvaka-qlora/checkpoint-90"
+ ]
+}

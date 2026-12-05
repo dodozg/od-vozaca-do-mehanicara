@@ -1,0 +1,8 @@
+### pip izlazni kod 1, trajanje 16 s
+### pip izlazni kod 1, trajanje 6 s
+### pip izlazni kod 1, trajanje 5 s
+### drugi pokušaj: uv uz zstandard==0.23.0 umjesto 0.22.0, izlazni kod 0, trajanje 6 s
+### 03_preprocess: izlazni kod 0, trajanje 41 s, najveći VRAM (nvidia-smi -l 5) 3 MiB
+### 04_probni: izlazni kod 0, trajanje 273 s, najveći VRAM (nvidia-smi -l 5) 8344 MiB
+### 05_trening: izlazni kod 0, trajanje 635 s, najveći VRAM (nvidia-smi -l 5) 8344 MiB
+### 07_spajanje: izlazni kod 0, trajanje 81 s, najveći VRAM (nvidia-smi -l 5) 16482 MiB

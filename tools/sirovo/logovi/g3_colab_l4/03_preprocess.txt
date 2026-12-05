@@ -1,0 +1,548 @@
+### naredba: axolotl preprocess kvaka.yml --debug --debug-num-examples 5
+
+     #@@ #@@      @@# @@#
+    @@  @@          @@  @@           =@@#                               @@                 #@    =@@#.
+    @@    #@@@@@@@@@    @@           #@#@=                              @@                 #@     .=@@
+      #@@@@@@@@@@@@@@@@@            =@# @#     ##=     ##    =####=+    @@      =#####+  =#@@###.   @@
+    @@@@@@@@@@/  +@@/  +@@          #@  =@=     #@=   @@   =@#+  +#@#   @@    =@#+  +#@#   #@.      @@
+    @@@@@@@@@@  ##@@  ##@@         =@#   @#      =@# @#    @@      @@   @@    @@      #@   #@       @@
+     @@@@@@@@@@@@@@@@@@@@          #@=+++#@=      =@@#     @@      @@   @@    @@      #@   #@       @@
+                                  =@#=====@@     =@# @#    @@      @@   @@    @@      #@   #@       @@
+    @@@@@@@@@@@@@@@@  @@@@        #@      #@=   #@=  +@@   #@#    =@#   @@.   =@#    =@#   #@.      @@
+                                 =@#       @#  #@=     #@   =#@@@@#=    +#@@=  +#@@@@#=    .##@@+   @@
+    @@@@  @@@@@@@@@@@@@@@@
+
+W1205 17:31:32.890000 3782 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 17:31:32.936000 3782 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2026-12-05 17:31:39,721] [INFO] [axolotl.integrations.base] Attempting to load plugin: axolotl.integrations.context_parallel.ContextParallelPlugin
+[2026-12-05 17:31:39,730] [INFO] [axolotl.integrations.base] Plugin loaded successfully: axolotl.integrations.context_parallel.ContextParallelPlugin
+[2026-12-05 17:31:39,730] [INFO] [axolotl.integrations.base] Attempting to load plugin: axolotl.integrations.expert_parallel.ExpertParallelPlugin
+[2026-12-05 17:31:39,740] [INFO] [axolotl.integrations.base] Plugin loaded successfully: axolotl.integrations.expert_parallel.ExpertParallelPlugin
+[2026-12-05 17:31:39,840] [WARNING] [axolotl.utils.schemas.config] Auto-enabling LoRA kernel optimizations for faster training. Please explicitly set `lora_*_kernel` config values to `false` to disable. See https://docs.axolotl.ai/docs/lora_optims.html for more info.
+[2026-12-05 17:31:39,968] [INFO] [axolotl.cli.config] config:
+{
+  "activation_offloading": false,
+  "adapter": "qlora",
+  "adapter_checkpoint_format": "gather",
+  "attn_decontaminates_packing": false,
+  "attn_needs_dtype_cast": false,
+  "attn_supports_packing": false,
+  "attn_uses_flash_lib": false,
+  "axolotl_config_path": "kvaka.yml",
+  "balance_labels": false,
+  "base_model": "Qwen/Qwen3-8B",
+  "base_model_config": "Qwen/Qwen3-8B",
+  "batch_size": 8,
+  "bf16": true,
+  "capabilities": {
+    "bf16": true,
+    "compute_capability": "sm_89",
+    "fp8": false,
+    "n_gpu": 1,
+    "n_node": 1,
+    "tf32": true
+  },
+  "chat_template": "tokenizer_default",
+  "context_parallel_size": 1,
+  "dataloader_num_workers": 1,
+  "dataloader_pin_memory": true,
+  "dataloader_prefetch_factor": 256,
+  "dataset_num_proc": 12,
+  "dataset_prepared_path": "izlaz/pripremljeno",
+  "datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/train.jsonl",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "ddp": false,
+  "device": "cuda:0",
+  "device_map": "auto",
+  "dion_rank_fraction": 1.0,
+  "dion_rank_multiple_of": 1,
+  "eaft_alpha": 1.0,
+  "eaft_k": 20,
+  "env_capabilities": {
+    "torch_version": "2.14.1"
+  },
+  "eval_batch_size": 2,
+  "eval_causal_lm_metrics": [
+    "sacrebleu",
+    "comet",
+    "ter",
+    "chrf"
+  ],
+  "eval_max_new_tokens": 128,
+  "eval_steps": 0.08333333333333333,
+  "eval_table_size": 0,
+  "evals_per_epoch": 4,
+  "experimental_skip_move_to_device": true,
+  "expert_parallel_backend": "auto",
+  "expert_parallel_dispatch_chunks": 1,
+  "expert_parallel_fallback_on_unsupported": true,
+  "expert_parallel_num_nvl_bytes": 268435456,
+  "expert_parallel_num_rdma_bytes": 0,
+  "expert_parallel_save_dispatch": false,
+  "expert_parallel_size": 1,
+  "fa_varlen_kwargs_in_collator": true,
+  "fp16": false,
+  "fsdp_version": 2,
+  "generate_samples": false,
+  "generation_do_sample": true,
+  "generation_max_new_tokens": 50,
+  "generation_prompt_ratio": 0.5,
+  "generation_temperature": 0.7,
+  "gradient_accumulation_steps": 4,
+  "gradient_checkpointing": true,
+  "gradient_checkpointing_kwargs": {
+    "use_reentrant": false
+  },
+  "include_tkps": true,
+  "is_preprocess": true,
+  "label_balance_window_optim_steps": 1,
+  "layer_offloading": false,
+  "learning_rate": 0.0002,
+  "lisa_layers_attribute": "model.layers",
+  "load_best_model_at_end": false,
+  "load_in_4bit": true,
+  "load_in_8bit": false,
+  "local_rank": 0,
+  "logging_nan_inf_filter": true,
+  "logging_steps": 1,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_embedding_kernel": true,
+  "lora_fp32_gradients": false,
+  "lora_mlp_kernel": true,
+  "lora_o_kernel": true,
+  "lora_qkv_kernel": true,
+  "lora_r": 16,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "loraplus_lr_embedding": 1e-06,
+  "lr_scheduler": "cosine",
+  "mean_resizing_embeddings": false,
+  "merge_compile": false,
+  "merge_compile_precision": "strict",
+  "merge_method": "legacy",
+  "merge_num_threads": 2,
+  "micro_batch_size": 2,
+  "mixlora_jitter_noise": 0.0,
+  "mixlora_num_experts": 8,
+  "mixlora_router_aux_loss_coef": 0.01,
+  "mixlora_router_init_range": 0.02,
+  "mixlora_top_k": 2,
+  "model_config_type": "qwen3",
+  "nf4_backend": "bitsandbytes",
+  "num_epochs": 3.0,
+  "num_generation_samples": 3,
+  "optimizer": "adamw_bnb_8bit",
+  "otel_metrics_host": "localhost",
+  "otel_metrics_port": 8000,
+  "output_dir": "izlaz/kvaka-qlora",
+  "ple_cpu_offload": false,
+  "pretrain_multipack_attn": true,
+  "profiler_steps_start": 0,
+  "qgalore_cos_threshold": 0.4,
+  "qgalore_gamma_proj": 2,
+  "qgalore_proj_bits": 4,
+  "qgalore_proj_group_size": 256,
+  "qgalore_proj_quant": true,
+  "qgalore_proj_type": "std",
+  "qgalore_queue_size": 5,
+  "qgalore_rank": 256,
+  "qgalore_scale": 0.25,
+  "qgalore_update_proj_gap": 200,
+  "qlora_sharded_model_loading": false,
+  "quantize_moe_experts": false,
+  "ray_num_workers": 1,
+  "relora_prune_method": "magnitude",
+  "resources_per_worker": {
+    "GPU": 1
+  },
+  "revision_of_model": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sample_packing_bin_size": 200,
+  "sample_packing_group_size": 100000,
+  "save_only_model": false,
+  "save_safetensors": true,
+  "save_steps": 0.16666666666666666,
+  "saves_per_epoch": 2,
+  "seed": 42,
+  "sequence_len": 1024,
+  "shuffle_before_merging_datasets": false,
+  "shuffle_merged_datasets": true,
+  "skip_prepare_dataset": false,
+  "streaming_multipack_buffer_size": 10000,
+  "strict": false,
+  "sync_profiler_start_step": 2,
+  "tensor_parallel_size": 1,
+  "test_datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/val.jsonl",
+      "split": "train",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "tf32": true,
+  "tiled_mlp_use_original_mlp": true,
+  "tokenizer_config": "Qwen/Qwen3-8B",
+  "tokenizer_save_jinja_files": true,
+  "torch_compile_regional": false,
+  "torch_dtype": "torch.bfloat16",
+  "train_on_inputs": false,
+  "trl": {
+    "async_prefetch": false,
+    "log_completions": false,
+    "mask_truncated_completions": false,
+    "ref_model_mixup_alpha": 0.9,
+    "ref_model_sync_steps": 64,
+    "replay_buffer_size": 0,
+    "replay_recompute_logps": true,
+    "reroll_max_groups": 1,
+    "reroll_start_fraction": 1.0,
+    "reward_num_workers": 1,
+    "scale_rewards": true,
+    "skip_zero_advantage_batches": true,
+    "sync_ref_model": false,
+    "use_data_producer": false,
+    "use_vllm": false,
+    "vllm_lora_sync": false,
+    "vllm_server_host": "0.0.0.0",
+    "vllm_server_port": 8000
+  },
+  "use_otel_metrics": false,
+  "use_ray": false,
+  "val_set_size": 0.0,
+  "vllm": {
+    "device": "auto",
+    "dtype": "auto",
+    "host": "0.0.0.0",
+    "port": 8000
+  },
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.0,
+  "world_size": 1
+}
+[2026-12-05 17:31:39,974] [WARNING] [axolotl.cli.checks] Error verifying HuggingFace token. Remember to log in using `hf auth login` and get your access token from https://huggingface.co/settings/tokens if you want to use gated models or datasets.
+[2026-12-05 17:31:42,286] [INFO] [axolotl.utils.data.shared] Unable to find prepared dataset in izlaz/pripremljeno/56f036414a37738302a0bb7366f6f918
+[2026-12-05 17:31:42,286] [INFO] [axolotl.utils.data.sft] Loading raw datasets...
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 240 examples [00:00, 12845.60 examples/s]
+[2026-12-05 17:31:43,146] [INFO] [axolotl.utils.data.wrappers] Loading dataset: podaci/train.jsonl with base_type: chat_template and prompt_style: None
+[2026-12-05 17:31:43,162] [INFO] [axolotl.prompt_strategies.chat_template] Using chat template:
+---
+{%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0].role == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
+        {%- set ns.multi_step_tool = false %}
+        {%- set ns.last_query_index = index %}
+    {%- endif %}
+{%- endfor %}
+{%- for message in messages %}
+    {%- if message.content is string %}
+        {%- set content = message.content %}
+    {%- else %}
+        {%- set content = '' %}
+    {%- endif %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set reasoning_content = '' %}
+        {%- if message.reasoning_content is string %}
+            {%- set reasoning_content = message.reasoning_content %}
+        {%- else %}
+            {%- if '</think>' in content %}
+                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
+                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
+            {%- endif %}
+        {%- endif %}
+        {%- if loop.index0 > ns.last_query_index %}
+            {%- if loop.last or (not loop.last and reasoning_content) %}
+                {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content.strip('\n') + '\n</think>\n\n' + content.lstrip('\n') }}
+            {%- else %}
+                {{- '<|im_start|>' + message.role + '\n' + content }}
+            {%- endif %}
+        {%- else %}
+            {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- endif %}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- endif %}
+{%- endif %}
+---
+[2026-12-05 17:31:45,441] [INFO] [axolotl.utils.data.work_queue] Caching tokenized dataset at /tmp/hf_datasets-2zv_86gf/cache-b26e0fad9b1410ae.arrow
+[2026-12-05 17:31:45,442] [INFO] [axolotl.utils.data.work_queue] Tokenizing 240 examples with 12 workers (30 chunks)
+Tokenizing Prompts:   0%|          | 0/240 [00:00<?, ? examples/s]Tokenizing Prompts:   3%|▎         | 8/240 [00:00<00:09, 25.66 examples/s]Tokenizing Prompts: 100%|██████████| 240/240 [00:00<00:00, 557.88 examples/s]
+[2026-12-05 17:31:45,923] [INFO] [axolotl.utils.data.utils] min_input_len: 295
+[2026-12-05 17:31:45,924] [INFO] [axolotl.utils.data.utils] max_input_len: 345
+Dropping Invalid Sequences (<None or >1024) (num_proc=12):   0%|          | 0/240 [00:00<?, ? examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12):   8%|▊         | 20/240 [00:00<00:03, 62.66 examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12): 100%|██████████| 240/240 [00:00<00:00, 501.85 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/240 [00:00<?, ? examples/s]Saving the dataset (0/1 shards): 100%|██████████| 240/240 [00:05<00:00, 42.58 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 240/240 [00:05<00:00, 42.58 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 240/240 [00:06<00:00, 37.99 examples/s]
+[2026-12-05 17:31:52,781] [INFO] [axolotl.utils.data.shared] Unable to find prepared dataset in izlaz/pripremljeno/901e4f240c36c0e57dbac5cf05bc209b
+[2026-12-05 17:31:52,781] [INFO] [axolotl.utils.data.sft] Loading raw datasets...
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 60 examples [00:00, 32338.50 examples/s]
+[2026-12-05 17:31:53,472] [INFO] [axolotl.utils.data.wrappers] Loading dataset: podaci/val.jsonl with base_type: chat_template and prompt_style: None
+[2026-12-05 17:31:53,473] [INFO] [axolotl.prompt_strategies.chat_template] Using chat template:
+---
+{%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0].role == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
+        {%- set ns.multi_step_tool = false %}
+        {%- set ns.last_query_index = index %}
+    {%- endif %}
+{%- endfor %}
+{%- for message in messages %}
+    {%- if message.content is string %}
+        {%- set content = message.content %}
+    {%- else %}
+        {%- set content = '' %}
+    {%- endif %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set reasoning_content = '' %}
+        {%- if message.reasoning_content is string %}
+            {%- set reasoning_content = message.reasoning_content %}
+        {%- else %}
+            {%- if '</think>' in content %}
+                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
+                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
+            {%- endif %}
+        {%- endif %}
+        {%- if loop.index0 > ns.last_query_index %}
+            {%- if loop.last or (not loop.last and reasoning_content) %}
+                {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content.strip('\n') + '\n</think>\n\n' + content.lstrip('\n') }}
+            {%- else %}
+                {{- '<|im_start|>' + message.role + '\n' + content }}
+            {%- endif %}
+        {%- else %}
+            {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- endif %}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- endif %}
+{%- endif %}
+---
+[2026-12-05 17:31:55,794] [INFO] [axolotl.utils.data.work_queue] Caching tokenized dataset at /tmp/hf_datasets-2zv_86gf/cache-d5b5fe1a9d79b138.arrow
+[2026-12-05 17:31:55,795] [INFO] [axolotl.utils.data.work_queue] Tokenizing 60 examples with 12 workers (8 chunks)
+Tokenizing Prompts:   0%|          | 0/60 [00:00<?, ? examples/s]Tokenizing Prompts:  13%|█▎        | 8/60 [00:00<00:01, 27.30 examples/s]Tokenizing Prompts: 100%|██████████| 60/60 [00:00<00:00, 191.40 examples/s]
+[2026-12-05 17:31:56,163] [INFO] [axolotl.utils.data.utils] min_input_len: 299
+[2026-12-05 17:31:56,163] [INFO] [axolotl.utils.data.utils] max_input_len: 346
+Dropping Invalid Sequences (<None or >1024) (num_proc=12):   0%|          | 0/60 [00:00<?, ? examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12):   8%|▊         | 5/60 [00:00<00:03, 17.98 examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12): 100%|██████████| 60/60 [00:00<00:00, 141.95 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/60 [00:00<?, ? examples/s]Saving the dataset (0/1 shards): 100%|██████████| 60/60 [00:05<00:00, 10.67 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 60/60 [00:05<00:00, 10.67 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 60/60 [00:06<00:00,  9.55 examples/s]
+[2026-12-05 17:32:02,992] [INFO] [axolotl.common.datasets] check_dataset_labels...
+[2026-12-05 17:32:02,997] [INFO] [axolotl.utils.tokenization] <|im_start|>(-100, 151644) system(-100, 8948) 
+(-100, 198) Ti(-100, 45351)  si(-100, 4403)  p(-100, 281) omo(-100, 15900) ć(-100, 7730) nik(-100, 21490)  serv(-100, 4853) isa(-100, 10761)  Kv(-100, 88321) aka(-100, 13334)  d(-100, 294) .o(-100, 14439) .o(-100, 14439) .(-100, 13)  Iz(-100, 47823)  z(-100, 1147) apis(-100, 13725) nika(-100, 89065)  teh(-100, 79906) ni(-100, 7751) č(-100, 13152) ara(-100, 5059)  iz(-100, 22137) v(-100, 85) uci(-100, 42409)  pod(-100, 7509) at(-100, 266) ke(-100, 440)  i(-100, 600)  vr(-100, 36100) ati(-100, 9307)  samo(-100, 82378)  JSON(-100, 4718)  s(-100, 274)  pol(-100, 1471) j(-100, 73) ima(-100, 7523)  (-100, 220) ured(-100, 3073) aj(-100, 1630) ,(-100, 11)  k(-100, 595) var(-100, 947) ,(-100, 11)  dio(-100, 64470) ,(-100, 11)  hit(-100, 4201) nost(-100, 31457) .(-100, 13)  Dop(-100, 96574) u(-100, 84) št(-100, 84478) ene(-100, 1952)  vrij(-100, 69605) ed(-100, 291) nosti(-100, 73852) .(-100, 13)  (-100, 220) ured(-100, 3073) aj(-100, 1630) :(-100, 25)  peril(-100, 59292) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  peril(-100, 59292) ica(-100, 3001)  pos(-100, 1133) u(-100, 84) đ(-100, 50996) a(-100, 64) ,(-100, 11)  su(-100, 913) š(-100, 11645) il(-100, 321) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  h(-100, 305) lad(-100, 18107) nj(-100, 56108) ak(-100, 585) ,(-100, 11)  zam(-100, 60476) rz(-100, 51960) iva(-100, 9924) č(-100, 13152) ,(-100, 11)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  mik(-100, 78805) ro(-100, 299) val(-100, 831) na(-100, 3376)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  bo(-100, 708) j(-100, 73) ler(-100, 1536) ,(-100, 11)  n(-100, 308) apa(-100, 18321) .(-100, 13)  k(-100, 595) var(-100, 947) :(-100, 25)  ne(-100, 834)  iz(-100, 22137) bac(-100, 55877) uje(-100, 33867)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  cur(-100, 2847) i(-100, 72)  v(-100, 348) oda(-100, 13993) ,(-100, 11)  ne(-100, 834)  gri(-100, 22993) je(-100, 3756) ,(-100, 11)  ne(-100, 834)  hl(-100, 49586) adi(-100, 2767) ,(-100, 11)  ne(-100, 834)  p(-100, 281) ali(-100, 7956)  se(-100, 511) ,(-100, 11)  bu(-100, 1031) č(-100, 13152) an(-100, 276)  rad(-100, 8862) ,(-100, 11)  ne(-100, 834)  centrif(-100, 73082) ug(-100, 768) ira(-100, 8832) ,(-100, 11)  ne(-100, 834)  pun(-100, 8310) i(-100, 72)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  ne(-100, 834)  su(-100, 913) š(-100, 11645) i(-100, 72) .(-100, 13)  dio(-100, 64470) :(-100, 25)  pump(-100, 13834) a(-100, 64) ,(-100, 11)  gri(-100, 22993) ja(-100, 5580) č(-100, 13152) ,(-100, 11)  ter(-100, 1982) mostat(-100, 54725) ,(-100, 11)  rem(-100, 1299) en(-100, 268) ,(-100, 11)  br(-100, 1411) t(-100, 83) va(-100, 6586) ,(-100, 11)  kom(-100, 10890) pres(-100, 23623) or(-100, 269) ,(-100, 11)  elek(-100, 62788) tron(-100, 34685) ika(-100, 11496) ,(-100, 11)  motor(-100, 8872) ,(-100, 11)  ventil(-100, 70602) ,(-100, 11)  ventil(-100, 70602) ator(-100, 850) ,(-100, 11)  magnet(-100, 32197) ron(-100, 2248) ,(-100, 11)  sen(-100, 6124) z(-100, 89) or(-100, 269) ,(-100, 11)  nep(-100, 91534) oz(-100, 9510) n(-100, 77) ato(-100, 4330) .(-100, 13)  hit(-100, 4201) nost(-100, 31457) :(-100, 25)  n(-100, 308) iska(-100, 48560) ,(-100, 11)  s(-100, 274) red(-100, 1151) n(-100, 77) ja(-100, 5580) ,(-100, 11)  vis(-100, 2098) oka(-100, 30766) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) user(-100, 872) 
+(-100, 198) 6(-100, 21) .(-100, 13) 1(-100, 16) ..(-100, 496)  per(-100, 817) .(-100, 13)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  model(-100, 1614)  nep(-100, 91534) oz(-100, 9510) nat(-100, 33297) .(-100, 13)  ne(-100, 834)  isp(-100, 95297) ump(-100, 1510) ava(-100, 2907) .(-100, 13)  od(-100, 10785) vod(-100, 91010) na(-100, 3376)  pump(-100, 13834) a(-100, 64)  za(-100, 14694)  zam(-100, 60476) j(-100, 73) enu(-100, 1481) .(-100, 13)  Str(-100, 4509) anka(-100, 26671)  Nov(-100, 4620) ak(-100, 585) .(-100, 13)  tre(-100, 4258) ba(-100, 4645)  od(-100, 10785) mah(-100, 74119) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) assistant(-100, 77091) 
+(-100, 198) <think>(-100, 151667) 
+
+(-100, 271) </think>(-100, 151668) 
+
+(-100, 271) {"(4913, 4913) ured(3073, 3073) aj(1630, 1630) ":(788, 788)  "(330, 330) per(712, 712) il(321, 321) ica(3001, 3001)  rub(10273, 10273) l(75, 75) ja(5580, 5580) ",(497, 497)  "(330, 330) k(74, 74) var(947, 947) ":(788, 788)  "(330, 330) ne(811, 811)  iz(22137, 22137) bac(55877, 55877) uje(33867, 33867)  v(348, 348) odu(75955, 75955) ",(497, 497)  "(330, 330) dio(71763, 71763) ":(788, 788)  "(330, 330) p(79, 79) ump(1510, 1510) a(64, 64) ",(497, 497)  "(330, 330) hit(22492, 22492) nost(31457, 31457) ":(788, 788)  "(330, 330) vis(2682, 2682) oka(30766, 30766) "}(9207, 9207) <|im_end|>(151645, 151645) 
+(-100, 198)
+[2026-12-05 17:32:02,997] [INFO] [axolotl.utils.tokenization] 
+
+
+
+[2026-12-05 17:32:02,997] [INFO] [axolotl.utils.tokenization] Total input len: 321
+[2026-12-05 17:32:02,998] [INFO] [axolotl.utils.tokenization] Count of labels: 41
+[2026-12-05 17:32:03,000] [INFO] [axolotl.utils.tokenization] <|im_start|>(-100, 151644) system(-100, 8948) 
+(-100, 198) Ti(-100, 45351)  si(-100, 4403)  p(-100, 281) omo(-100, 15900) ć(-100, 7730) nik(-100, 21490)  serv(-100, 4853) isa(-100, 10761)  Kv(-100, 88321) aka(-100, 13334)  d(-100, 294) .o(-100, 14439) .o(-100, 14439) .(-100, 13)  Iz(-100, 47823)  z(-100, 1147) apis(-100, 13725) nika(-100, 89065)  teh(-100, 79906) ni(-100, 7751) č(-100, 13152) ara(-100, 5059)  iz(-100, 22137) v(-100, 85) uci(-100, 42409)  pod(-100, 7509) at(-100, 266) ke(-100, 440)  i(-100, 600)  vr(-100, 36100) ati(-100, 9307)  samo(-100, 82378)  JSON(-100, 4718)  s(-100, 274)  pol(-100, 1471) j(-100, 73) ima(-100, 7523)  (-100, 220) ured(-100, 3073) aj(-100, 1630) ,(-100, 11)  k(-100, 595) var(-100, 947) ,(-100, 11)  dio(-100, 64470) ,(-100, 11)  hit(-100, 4201) nost(-100, 31457) .(-100, 13)  Dop(-100, 96574) u(-100, 84) št(-100, 84478) ene(-100, 1952)  vrij(-100, 69605) ed(-100, 291) nosti(-100, 73852) .(-100, 13)  (-100, 220) ured(-100, 3073) aj(-100, 1630) :(-100, 25)  peril(-100, 59292) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  peril(-100, 59292) ica(-100, 3001)  pos(-100, 1133) u(-100, 84) đ(-100, 50996) a(-100, 64) ,(-100, 11)  su(-100, 913) š(-100, 11645) il(-100, 321) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  h(-100, 305) lad(-100, 18107) nj(-100, 56108) ak(-100, 585) ,(-100, 11)  zam(-100, 60476) rz(-100, 51960) iva(-100, 9924) č(-100, 13152) ,(-100, 11)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  mik(-100, 78805) ro(-100, 299) val(-100, 831) na(-100, 3376)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  bo(-100, 708) j(-100, 73) ler(-100, 1536) ,(-100, 11)  n(-100, 308) apa(-100, 18321) .(-100, 13)  k(-100, 595) var(-100, 947) :(-100, 25)  ne(-100, 834)  iz(-100, 22137) bac(-100, 55877) uje(-100, 33867)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  cur(-100, 2847) i(-100, 72)  v(-100, 348) oda(-100, 13993) ,(-100, 11)  ne(-100, 834)  gri(-100, 22993) je(-100, 3756) ,(-100, 11)  ne(-100, 834)  hl(-100, 49586) adi(-100, 2767) ,(-100, 11)  ne(-100, 834)  p(-100, 281) ali(-100, 7956)  se(-100, 511) ,(-100, 11)  bu(-100, 1031) č(-100, 13152) an(-100, 276)  rad(-100, 8862) ,(-100, 11)  ne(-100, 834)  centrif(-100, 73082) ug(-100, 768) ira(-100, 8832) ,(-100, 11)  ne(-100, 834)  pun(-100, 8310) i(-100, 72)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  ne(-100, 834)  su(-100, 913) š(-100, 11645) i(-100, 72) .(-100, 13)  dio(-100, 64470) :(-100, 25)  pump(-100, 13834) a(-100, 64) ,(-100, 11)  gri(-100, 22993) ja(-100, 5580) č(-100, 13152) ,(-100, 11)  ter(-100, 1982) mostat(-100, 54725) ,(-100, 11)  rem(-100, 1299) en(-100, 268) ,(-100, 11)  br(-100, 1411) t(-100, 83) va(-100, 6586) ,(-100, 11)  kom(-100, 10890) pres(-100, 23623) or(-100, 269) ,(-100, 11)  elek(-100, 62788) tron(-100, 34685) ika(-100, 11496) ,(-100, 11)  motor(-100, 8872) ,(-100, 11)  ventil(-100, 70602) ,(-100, 11)  ventil(-100, 70602) ator(-100, 850) ,(-100, 11)  magnet(-100, 32197) ron(-100, 2248) ,(-100, 11)  sen(-100, 6124) z(-100, 89) or(-100, 269) ,(-100, 11)  nep(-100, 91534) oz(-100, 9510) n(-100, 77) ato(-100, 4330) .(-100, 13)  hit(-100, 4201) nost(-100, 31457) :(-100, 25)  n(-100, 308) iska(-100, 48560) ,(-100, 11)  s(-100, 274) red(-100, 1151) n(-100, 77) ja(-100, 5580) ,(-100, 11)  vis(-100, 2098) oka(-100, 30766) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) user(-100, 872) 
+(-100, 198) 1(-100, 16) 7(-100, 22) .(-100, 13) 4(-100, 19) .(-100, 13)  G(-100, 479) aj(-100, 1630) eva(-100, 73418)  (-100, 220) 8(-100, 23) 3(-100, 18) .(-100, 13)  bo(-100, 708) j(-100, 73) ler(-100, 1536)  (-100, 220) 8(-100, 23) 0(-100, 15) l(-100, 75)  ost(-100, 36896) aje(-100, 11058)  h(-100, 305) lad(-100, 18107) no(-100, 2152) .(-100, 13)  sum(-100, 2629) n(-100, 77) ja(-100, 5580)  na(-100, 4317)  g(-100, 342) rij(-100, 20279) aci(-100, 24464)  element(-100, 2392) .(-100, 13)  dan(-100, 9101) as(-100, 300)  ob(-100, 1508) avez(-100, 51559) no(-100, 2152) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) assistant(-100, 77091) 
+(-100, 198) <think>(-100, 151667) 
+
+(-100, 271) </think>(-100, 151668) 
+
+(-100, 271) {"(4913, 4913) ured(3073, 3073) aj(1630, 1630) ":(788, 788)  "(330, 330) bo(749, 749) j(73, 73) ler(1536, 1536) ",(497, 497)  "(330, 330) k(74, 74) var(947, 947) ":(788, 788)  "(330, 330) ne(811, 811)  gri(22993, 22993) je(3756, 3756) ",(497, 497)  "(330, 330) dio(71763, 71763) ":(788, 788)  "(330, 330) g(70, 70) ri(461, 461) ja(5580, 5580) č(13152, 13152) ",(497, 497)  "(330, 330) hit(22492, 22492) nost(31457, 31457) ":(788, 788)  "(330, 330) vis(2682, 2682) oka(30766, 30766) "}(9207, 9207) <|im_end|>(151645, 151645) 
+(-100, 198)
+[2026-12-05 17:32:03,000] [INFO] [axolotl.utils.tokenization] 
+
+
+
+[2026-12-05 17:32:03,000] [INFO] [axolotl.utils.tokenization] Total input len: 316
+[2026-12-05 17:32:03,000] [INFO] [axolotl.utils.tokenization] Count of labels: 36
+[2026-12-05 17:32:03,002] [INFO] [axolotl.utils.tokenization] <|im_start|>(-100, 151644) system(-100, 8948) 
+(-100, 198) Ti(-100, 45351)  si(-100, 4403)  p(-100, 281) omo(-100, 15900) ć(-100, 7730) nik(-100, 21490)  serv(-100, 4853) isa(-100, 10761)  Kv(-100, 88321) aka(-100, 13334)  d(-100, 294) .o(-100, 14439) .o(-100, 14439) .(-100, 13)  Iz(-100, 47823)  z(-100, 1147) apis(-100, 13725) nika(-100, 89065)  teh(-100, 79906) ni(-100, 7751) č(-100, 13152) ara(-100, 5059)  iz(-100, 22137) v(-100, 85) uci(-100, 42409)  pod(-100, 7509) at(-100, 266) ke(-100, 440)  i(-100, 600)  vr(-100, 36100) ati(-100, 9307)  samo(-100, 82378)  JSON(-100, 4718)  s(-100, 274)  pol(-100, 1471) j(-100, 73) ima(-100, 7523)  (-100, 220) ured(-100, 3073) aj(-100, 1630) ,(-100, 11)  k(-100, 595) var(-100, 947) ,(-100, 11)  dio(-100, 64470) ,(-100, 11)  hit(-100, 4201) nost(-100, 31457) .(-100, 13)  Dop(-100, 96574) u(-100, 84) št(-100, 84478) ene(-100, 1952)  vrij(-100, 69605) ed(-100, 291) nosti(-100, 73852) .(-100, 13)  (-100, 220) ured(-100, 3073) aj(-100, 1630) :(-100, 25)  peril(-100, 59292) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  peril(-100, 59292) ica(-100, 3001)  pos(-100, 1133) u(-100, 84) đ(-100, 50996) a(-100, 64) ,(-100, 11)  su(-100, 913) š(-100, 11645) il(-100, 321) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  h(-100, 305) lad(-100, 18107) nj(-100, 56108) ak(-100, 585) ,(-100, 11)  zam(-100, 60476) rz(-100, 51960) iva(-100, 9924) č(-100, 13152) ,(-100, 11)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  mik(-100, 78805) ro(-100, 299) val(-100, 831) na(-100, 3376)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  bo(-100, 708) j(-100, 73) ler(-100, 1536) ,(-100, 11)  n(-100, 308) apa(-100, 18321) .(-100, 13)  k(-100, 595) var(-100, 947) :(-100, 25)  ne(-100, 834)  iz(-100, 22137) bac(-100, 55877) uje(-100, 33867)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  cur(-100, 2847) i(-100, 72)  v(-100, 348) oda(-100, 13993) ,(-100, 11)  ne(-100, 834)  gri(-100, 22993) je(-100, 3756) ,(-100, 11)  ne(-100, 834)  hl(-100, 49586) adi(-100, 2767) ,(-100, 11)  ne(-100, 834)  p(-100, 281) ali(-100, 7956)  se(-100, 511) ,(-100, 11)  bu(-100, 1031) č(-100, 13152) an(-100, 276)  rad(-100, 8862) ,(-100, 11)  ne(-100, 834)  centrif(-100, 73082) ug(-100, 768) ira(-100, 8832) ,(-100, 11)  ne(-100, 834)  pun(-100, 8310) i(-100, 72)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  ne(-100, 834)  su(-100, 913) š(-100, 11645) i(-100, 72) .(-100, 13)  dio(-100, 64470) :(-100, 25)  pump(-100, 13834) a(-100, 64) ,(-100, 11)  gri(-100, 22993) ja(-100, 5580) č(-100, 13152) ,(-100, 11)  ter(-100, 1982) mostat(-100, 54725) ,(-100, 11)  rem(-100, 1299) en(-100, 268) ,(-100, 11)  br(-100, 1411) t(-100, 83) va(-100, 6586) ,(-100, 11)  kom(-100, 10890) pres(-100, 23623) or(-100, 269) ,(-100, 11)  elek(-100, 62788) tron(-100, 34685) ika(-100, 11496) ,(-100, 11)  motor(-100, 8872) ,(-100, 11)  ventil(-100, 70602) ,(-100, 11)  ventil(-100, 70602) ator(-100, 850) ,(-100, 11)  magnet(-100, 32197) ron(-100, 2248) ,(-100, 11)  sen(-100, 6124) z(-100, 89) or(-100, 269) ,(-100, 11)  nep(-100, 91534) oz(-100, 9510) n(-100, 77) ato(-100, 4330) .(-100, 13)  hit(-100, 4201) nost(-100, 31457) :(-100, 25)  n(-100, 308) iska(-100, 48560) ,(-100, 11)  s(-100, 274) red(-100, 1151) n(-100, 77) ja(-100, 5580) ,(-100, 11)  vis(-100, 2098) oka(-100, 30766) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) user(-100, 872) 
+(-100, 198) pe(-100, 375) ć(-100, 7730) n(-100, 77) .(-100, 13)  /(-100, 608)  ne(-100, 834) ce(-100, 346)  se(-100, 511)  up(-100, 705) al(-100, 278) it(-100, 275)  /(-100, 608)  iz(-100, 22137) m(-100, 76) jer(-100, 26360) eno(-100, 11790) ,(-100, 11)  up(-100, 705) r(-100, 81) avl(-100, 67311) ja(-100, 5580) č(-100, 13152) ka(-100, 4554)  p(-100, 281) lo(-100, 385) č(-100, 13152) a(-100, 64)  u(-100, 575)  k(-100, 595) var(-100, 947) u(-100, 84)  /(-100, 608)  dog(-100, 5562) ov(-100, 859) or(-100, 269) iti(-100, 12303)  za(-100, 14694)  par(-100, 1346)  d(-100, 294) ana(-100, 3362) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) assistant(-100, 77091) 
+(-100, 198) <think>(-100, 151667) 
+
+(-100, 271) </think>(-100, 151668) 
+
+(-100, 271) {"(4913, 4913) ured(3073, 3073) aj(1630, 1630) ":(788, 788)  "(330, 330) pe(375, 375) ć(7730, 7730) n(77, 77) ica(3001, 3001) ",(497, 497)  "(330, 330) k(74, 74) var(947, 947) ":(788, 788)  "(330, 330) ne(811, 811)  p(281, 281) ali(7956, 7956)  se(511, 511) ",(497, 497)  "(330, 330) dio(71763, 71763) ":(788, 788)  "(330, 330) ele(10068, 10068) k(74, 74) tron(34685, 34685) ika(11496, 11496) ",(497, 497)  "(330, 330) hit(22492, 22492) nost(31457, 31457) ":(788, 788)  "(330, 330) s(82, 82) red(1151, 1151) n(77, 77) ja(5580, 5580) "}(9207, 9207) <|im_end|>(151645, 151645) 
+(-100, 198)
+[2026-12-05 17:32:03,002] [INFO] [axolotl.utils.tokenization] 
+
+
+
+[2026-12-05 17:32:03,003] [INFO] [axolotl.utils.tokenization] Total input len: 320
+[2026-12-05 17:32:03,003] [INFO] [axolotl.utils.tokenization] Count of labels: 40
+[2026-12-05 17:32:03,004] [INFO] [axolotl.utils.tokenization] <|im_start|>(-100, 151644) system(-100, 8948) 
+(-100, 198) Ti(-100, 45351)  si(-100, 4403)  p(-100, 281) omo(-100, 15900) ć(-100, 7730) nik(-100, 21490)  serv(-100, 4853) isa(-100, 10761)  Kv(-100, 88321) aka(-100, 13334)  d(-100, 294) .o(-100, 14439) .o(-100, 14439) .(-100, 13)  Iz(-100, 47823)  z(-100, 1147) apis(-100, 13725) nika(-100, 89065)  teh(-100, 79906) ni(-100, 7751) č(-100, 13152) ara(-100, 5059)  iz(-100, 22137) v(-100, 85) uci(-100, 42409)  pod(-100, 7509) at(-100, 266) ke(-100, 440)  i(-100, 600)  vr(-100, 36100) ati(-100, 9307)  samo(-100, 82378)  JSON(-100, 4718)  s(-100, 274)  pol(-100, 1471) j(-100, 73) ima(-100, 7523)  (-100, 220) ured(-100, 3073) aj(-100, 1630) ,(-100, 11)  k(-100, 595) var(-100, 947) ,(-100, 11)  dio(-100, 64470) ,(-100, 11)  hit(-100, 4201) nost(-100, 31457) .(-100, 13)  Dop(-100, 96574) u(-100, 84) št(-100, 84478) ene(-100, 1952)  vrij(-100, 69605) ed(-100, 291) nosti(-100, 73852) .(-100, 13)  (-100, 220) ured(-100, 3073) aj(-100, 1630) :(-100, 25)  peril(-100, 59292) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  peril(-100, 59292) ica(-100, 3001)  pos(-100, 1133) u(-100, 84) đ(-100, 50996) a(-100, 64) ,(-100, 11)  su(-100, 913) š(-100, 11645) il(-100, 321) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  h(-100, 305) lad(-100, 18107) nj(-100, 56108) ak(-100, 585) ,(-100, 11)  zam(-100, 60476) rz(-100, 51960) iva(-100, 9924) č(-100, 13152) ,(-100, 11)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  mik(-100, 78805) ro(-100, 299) val(-100, 831) na(-100, 3376)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  bo(-100, 708) j(-100, 73) ler(-100, 1536) ,(-100, 11)  n(-100, 308) apa(-100, 18321) .(-100, 13)  k(-100, 595) var(-100, 947) :(-100, 25)  ne(-100, 834)  iz(-100, 22137) bac(-100, 55877) uje(-100, 33867)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  cur(-100, 2847) i(-100, 72)  v(-100, 348) oda(-100, 13993) ,(-100, 11)  ne(-100, 834)  gri(-100, 22993) je(-100, 3756) ,(-100, 11)  ne(-100, 834)  hl(-100, 49586) adi(-100, 2767) ,(-100, 11)  ne(-100, 834)  p(-100, 281) ali(-100, 7956)  se(-100, 511) ,(-100, 11)  bu(-100, 1031) č(-100, 13152) an(-100, 276)  rad(-100, 8862) ,(-100, 11)  ne(-100, 834)  centrif(-100, 73082) ug(-100, 768) ira(-100, 8832) ,(-100, 11)  ne(-100, 834)  pun(-100, 8310) i(-100, 72)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  ne(-100, 834)  su(-100, 913) š(-100, 11645) i(-100, 72) .(-100, 13)  dio(-100, 64470) :(-100, 25)  pump(-100, 13834) a(-100, 64) ,(-100, 11)  gri(-100, 22993) ja(-100, 5580) č(-100, 13152) ,(-100, 11)  ter(-100, 1982) mostat(-100, 54725) ,(-100, 11)  rem(-100, 1299) en(-100, 268) ,(-100, 11)  br(-100, 1411) t(-100, 83) va(-100, 6586) ,(-100, 11)  kom(-100, 10890) pres(-100, 23623) or(-100, 269) ,(-100, 11)  elek(-100, 62788) tron(-100, 34685) ika(-100, 11496) ,(-100, 11)  motor(-100, 8872) ,(-100, 11)  ventil(-100, 70602) ,(-100, 11)  ventil(-100, 70602) ator(-100, 850) ,(-100, 11)  magnet(-100, 32197) ron(-100, 2248) ,(-100, 11)  sen(-100, 6124) z(-100, 89) or(-100, 269) ,(-100, 11)  nep(-100, 91534) oz(-100, 9510) n(-100, 77) ato(-100, 4330) .(-100, 13)  hit(-100, 4201) nost(-100, 31457) :(-100, 25)  n(-100, 308) iska(-100, 48560) ,(-100, 11)  s(-100, 274) red(-100, 1151) n(-100, 77) ja(-100, 5580) ,(-100, 11)  vis(-100, 2098) oka(-100, 30766) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) user(-100, 872) 
+(-100, 198) Serv(-100, 39159) is(-100, 285)  hl(-100, 49586)  kod(-100, 65532)  K(-100, 730) ne(-100, 811) ž(-100, 12176) ev(-100, 5120) ić(-100, 67829)  -(-100, 481)  m(-100, 296) rt(-100, 3342) av(-100, 402)  ure(-100, 52460) đ(-100, 50996) aj(-100, 1630)  n(-100, 308) ema(-100, 9176)  re(-100, 312) ak(-100, 585) c(-100, 66) ije(-100, 31276)  iz(-100, 22137) m(-100, 76) jer(-100, 26360) eno(-100, 11790)  p(-100, 281) lo(-100, 385) č(-100, 13152) ica(-100, 3001)  u(-100, 575)  k(-100, 595) var(-100, 947) u(-100, 84)  st(-100, 357) ari(-100, 2780) ja(-100, 5580)  os(-100, 2643) oba(-100, 26833)  što(-100, 79700)  pri(-100, 12493) je(-100, 3756)  Dol(-100, 24244) az(-100, 1370) ak(-100, 585)  (-100, 220) 0(-100, 15) ,(-100, 11) 5(-100, 20) h(-100, 71) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) assistant(-100, 77091) 
+(-100, 198) <think>(-100, 151667) 
+
+(-100, 271) </think>(-100, 151668) 
+
+(-100, 271) {"(4913, 4913) ured(3073, 3073) aj(1630, 1630) ":(788, 788)  "(330, 330) hl(17958, 17958) ad(329, 329) nj(56108, 56108) ak(585, 585) ",(497, 497)  "(330, 330) k(74, 74) var(947, 947) ":(788, 788)  "(330, 330) ne(811, 811)  p(281, 281) ali(7956, 7956)  se(511, 511) ",(497, 497)  "(330, 330) dio(71763, 71763) ":(788, 788)  "(330, 330) ele(10068, 10068) k(74, 74) tron(34685, 34685) ika(11496, 11496) ",(497, 497)  "(330, 330) hit(22492, 22492) nost(31457, 31457) ":(788, 788)  "(330, 330) vis(2682, 2682) oka(30766, 30766) "}(9207, 9207) <|im_end|>(151645, 151645) 
+(-100, 198)
+[2026-12-05 17:32:03,005] [INFO] [axolotl.utils.tokenization] 
+
+
+
+[2026-12-05 17:32:03,005] [INFO] [axolotl.utils.tokenization] Total input len: 329
+[2026-12-05 17:32:03,005] [INFO] [axolotl.utils.tokenization] Count of labels: 38
+[2026-12-05 17:32:03,007] [INFO] [axolotl.utils.tokenization] <|im_start|>(-100, 151644) system(-100, 8948) 
+(-100, 198) Ti(-100, 45351)  si(-100, 4403)  p(-100, 281) omo(-100, 15900) ć(-100, 7730) nik(-100, 21490)  serv(-100, 4853) isa(-100, 10761)  Kv(-100, 88321) aka(-100, 13334)  d(-100, 294) .o(-100, 14439) .o(-100, 14439) .(-100, 13)  Iz(-100, 47823)  z(-100, 1147) apis(-100, 13725) nika(-100, 89065)  teh(-100, 79906) ni(-100, 7751) č(-100, 13152) ara(-100, 5059)  iz(-100, 22137) v(-100, 85) uci(-100, 42409)  pod(-100, 7509) at(-100, 266) ke(-100, 440)  i(-100, 600)  vr(-100, 36100) ati(-100, 9307)  samo(-100, 82378)  JSON(-100, 4718)  s(-100, 274)  pol(-100, 1471) j(-100, 73) ima(-100, 7523)  (-100, 220) ured(-100, 3073) aj(-100, 1630) ,(-100, 11)  k(-100, 595) var(-100, 947) ,(-100, 11)  dio(-100, 64470) ,(-100, 11)  hit(-100, 4201) nost(-100, 31457) .(-100, 13)  Dop(-100, 96574) u(-100, 84) št(-100, 84478) ene(-100, 1952)  vrij(-100, 69605) ed(-100, 291) nosti(-100, 73852) .(-100, 13)  (-100, 220) ured(-100, 3073) aj(-100, 1630) :(-100, 25)  peril(-100, 59292) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  peril(-100, 59292) ica(-100, 3001)  pos(-100, 1133) u(-100, 84) đ(-100, 50996) a(-100, 64) ,(-100, 11)  su(-100, 913) š(-100, 11645) il(-100, 321) ica(-100, 3001)  rub(-100, 10273) l(-100, 75) ja(-100, 5580) ,(-100, 11)  h(-100, 305) lad(-100, 18107) nj(-100, 56108) ak(-100, 585) ,(-100, 11)  zam(-100, 60476) rz(-100, 51960) iva(-100, 9924) č(-100, 13152) ,(-100, 11)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  mik(-100, 78805) ro(-100, 299) val(-100, 831) na(-100, 3376)  pe(-100, 1051) ć(-100, 7730) n(-100, 77) ica(-100, 3001) ,(-100, 11)  bo(-100, 708) j(-100, 73) ler(-100, 1536) ,(-100, 11)  n(-100, 308) apa(-100, 18321) .(-100, 13)  k(-100, 595) var(-100, 947) :(-100, 25)  ne(-100, 834)  iz(-100, 22137) bac(-100, 55877) uje(-100, 33867)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  cur(-100, 2847) i(-100, 72)  v(-100, 348) oda(-100, 13993) ,(-100, 11)  ne(-100, 834)  gri(-100, 22993) je(-100, 3756) ,(-100, 11)  ne(-100, 834)  hl(-100, 49586) adi(-100, 2767) ,(-100, 11)  ne(-100, 834)  p(-100, 281) ali(-100, 7956)  se(-100, 511) ,(-100, 11)  bu(-100, 1031) č(-100, 13152) an(-100, 276)  rad(-100, 8862) ,(-100, 11)  ne(-100, 834)  centrif(-100, 73082) ug(-100, 768) ira(-100, 8832) ,(-100, 11)  ne(-100, 834)  pun(-100, 8310) i(-100, 72)  v(-100, 348) odu(-100, 75955) ,(-100, 11)  ne(-100, 834)  su(-100, 913) š(-100, 11645) i(-100, 72) .(-100, 13)  dio(-100, 64470) :(-100, 25)  pump(-100, 13834) a(-100, 64) ,(-100, 11)  gri(-100, 22993) ja(-100, 5580) č(-100, 13152) ,(-100, 11)  ter(-100, 1982) mostat(-100, 54725) ,(-100, 11)  rem(-100, 1299) en(-100, 268) ,(-100, 11)  br(-100, 1411) t(-100, 83) va(-100, 6586) ,(-100, 11)  kom(-100, 10890) pres(-100, 23623) or(-100, 269) ,(-100, 11)  elek(-100, 62788) tron(-100, 34685) ika(-100, 11496) ,(-100, 11)  motor(-100, 8872) ,(-100, 11)  ventil(-100, 70602) ,(-100, 11)  ventil(-100, 70602) ator(-100, 850) ,(-100, 11)  magnet(-100, 32197) ron(-100, 2248) ,(-100, 11)  sen(-100, 6124) z(-100, 89) or(-100, 269) ,(-100, 11)  nep(-100, 91534) oz(-100, 9510) n(-100, 77) ato(-100, 4330) .(-100, 13)  hit(-100, 4201) nost(-100, 31457) :(-100, 25)  n(-100, 308) iska(-100, 48560) ,(-100, 11)  s(-100, 274) red(-100, 1151) n(-100, 77) ja(-100, 5580) ,(-100, 11)  vis(-100, 2098) oka(-100, 30766) .(-100, 13) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) user(-100, 872) 
+(-100, 198) I(-100, 40) zl(-100, 67957) az(-100, 1370) ak(-100, 585)  na(-100, 4317)  ter(-100, 1982) en(-100, 268)  Dub(-100, 17095) r(-100, 81) ava(-100, 2907)  (-100, 220) 4(-100, 19) 4(-100, 19) :(-100, 25)  preg(-100, 19978) led(-100, 832) ano(-100, 5652)  ma(-100, 7491) š(-100, 11645) in(-100, 258) u(-100, 84)  za(-100, 14694)  su(-100, 913) đ(-100, 50996) e(-100, 68)  ne(-100, 834)  gri(-100, 22993) je(-100, 3756)  uz(-100, 44476) rok(-100, 53561)  gri(-100, 22993) ja(-100, 5580) č(-100, 13152)  SN(-100, 17924)  (-100, 220) 7(-100, 22) 3(-100, 18) C(-100, 34) 8(-100, 23) 5(-100, 20) 9(-100, 24) 7(-100, 22)  dog(-100, 5562) ov(-100, 859) or(-100, 269) iti(-100, 12303)  za(-100, 14694)  par(-100, 1346)  d(-100, 294) ana(-100, 3362) <|im_end|>(-100, 151645) 
+(-100, 198) <|im_start|>(-100, 151644) assistant(-100, 77091) 
+(-100, 198) <think>(-100, 151667) 
+
+(-100, 271) </think>(-100, 151668) 
+
+(-100, 271) {"(4913, 4913) ured(3073, 3073) aj(1630, 1630) ":(788, 788)  "(330, 330) per(712, 712) il(321, 321) ica(3001, 3001)  pos(1133, 1133) u(84, 84) đ(50996, 50996) a(64, 64) ",(497, 497)  "(330, 330) k(74, 74) var(947, 947) ":(788, 788)  "(330, 330) ne(811, 811)  gri(22993, 22993) je(3756, 3756) ",(497, 497)  "(330, 330) dio(71763, 71763) ":(788, 788)  "(330, 330) g(70, 70) ri(461, 461) ja(5580, 5580) č(13152, 13152) ",(497, 497)  "(330, 330) hit(22492, 22492) nost(31457, 31457) ":(788, 788)  "(330, 330) s(82, 82) red(1151, 1151) n(77, 77) ja(5580, 5580) "}(9207, 9207) <|im_end|>(151645, 151645) 
+(-100, 198)
+[2026-12-05 17:32:03,007] [INFO] [axolotl.utils.tokenization] 
+
+
+
+[2026-12-05 17:32:03,007] [INFO] [axolotl.utils.tokenization] Total input len: 332
+[2026-12-05 17:32:03,007] [INFO] [axolotl.utils.tokenization] Count of labels: 42
+[2026-12-05 17:32:03,007] [INFO] [axolotl.common.datasets] printing prompters...
+[2026-12-05 17:32:03,007] [INFO] [axolotl.common.datasets] Pre-tokenized or custom dataset types are unsupported for logging
+[2026-12-05 17:32:03,570] [WARNING] [axolotl.cli.preprocess] Skipping model pre-download for `Qwen/Qwen3-8B`: You are using `from_pretrained` with a meta device context manager or `torch.set_default_device('meta')`.
+This is an anti-pattern as `from_pretrained` wants to load existing weights.
+If you want to initialize an empty model on the meta device, use the context manager or global device with `from_config`, or `ModelClass(config)`
+[2026-12-05 17:32:03,571] [INFO] [axolotl.cli.preprocess] Success! Preprocessed data path: `dataset_prepared_path: izlaz/pripremljeno`
+### 03_preprocess: izlazni kod 0, trajanje 41 s, najveći VRAM (nvidia-smi -l 5) 3 MiB
