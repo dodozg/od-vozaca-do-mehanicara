@@ -1644,3 +1644,83 @@ Naredba: `llama-bench -m models/gemma-4-E2B-it-Q4_K_M.gguf -p 128 -n 48 -r 2 -ng
 - Pad je strmiji od računa u poglavlju 8 (RTX 4090 i DDR5: 10 % slojeva u RAM-u daje 95 od 206 tok/s, 0.46). Slojeve u RAM-u ovdje računa procesor s 2 vCPU. Sa svim slojevima u RAM-u (3.77 tok/s) sporiji je od laptopa bez kartice (tg48 12.06 uz 4 dretve, 6.88 uz 1), pa je dio pada vjerojatno njegova slabost; log to ne razlučuje.
 - pp128 uz `-ngl 0` (365.76) veći je nego na laptopu bez kartice (149.87 uz 4 dretve), iako su svi slojevi u RAM-u. Razlog nije u logu (vjerojatno llama.cpp za veće skupine tokena računa na kartici i kad su težine u RAM-u; pretpostavka).
 - `-r 2`: samo dva ponavljanja.
+
+## Dopuna (5. 12. 2026.): QLoRA kroz PEFT u Colabu (poglavlja 15 i 16)
+
+**Status: IZVEDENO, u drugom obliku.** Kod `BitsAndBytesConfig` iz poglavlja 15 i QLoRA trening izmjereni su na unajmljenoj kartici u Google Colabu, s Qwen3-8B umjesto Llame 3 8B (Qwen se preuzima bez tokena Hugging Facea). Trening je napisan izravno u PyTorchu i PEFT-u; Axolotl i Unsloth iz poglavlja 16 nisu pokrenuti. Ova dopuna nadilazi stavku "poglavlja 15 i 16, VRAM stvarnog QLoRA treninga" iz D13.
+
+Bilježnica: `prilozi/vjezbe_gpu/g2_qlora_peft.ipynb` (generator `tools/colab/napravi_g2.py`). Logovi: `tools/sirovo/logovi/g2_colab_t4/` (bilježnica ih je spakirala u `g2_logovi.zip`).
+
+| Stavka | Vrijednost | Izvor |
+|---|---|---|
+| Kartica | Tesla T4, 15360 MiB, compute capability 7.5, upravljački program 580.82.07; PyTorch vidi 14.56 GiB | `00_okruzenje.txt`, `09_bez_gc.txt` |
+| Procesor, RAM | Intel Xeon @ 2.00GHz, 2 vCPU; oko 13 GB | `00_okruzenje.txt` |
+| Paketi | torch 2.14.1+cu130 (Colabov), transformers 5.22.1, peft 0.21.2, accelerate 1.15.0, bitsandbytes 0.50.2, huggingface_hub 1.33.0 | `01_inacice.txt` |
+| BF16 | izvorno: ne; uz emulaciju: da (`torch.cuda.is_bf16_supported`) | `01_inacice.txt` |
+| Model | Qwen/Qwen3-8B, revizija `b968826d9c46dd6066d109eabc6255188de91218`, safetensors 16381516776 B, 36 slojeva, rječnik 151936, `tie_word_embeddings: false`; preuzimanje 325 s | `04_model.txt` |
+| Podaci | `prilozi/podaci/train.jsonl` i `val.jsonl` iz commita `44b04e1`, SHA256 provjeren | `02_podaci.txt` |
+
+### `load_in_4bit` i kod iz knjige (SmolLM2-135M)
+
+```text
+a) load_in_4bit=True u from_pretrained: TypeError: LlamaForCausalLM.__init__() got an unexpected keyword argument 'load_in_4bit'
+b) quantization_config=kv4 (kod iz knjige): UČITANO, Linear4bit modula: 210
+```
+
+Izvor: `03_load_in_4bit.txt`. Datoteka sadrži i mnogo upozorenja koja nisu iz alata za trening (`datetime.utcnow`, `zmq`); kasnija inačica generatora bilježi samo upozorenja iz transformersa, peft-a, bitsandbytesa, accelerate-a i huggingface_huba.
+
+### Memorija po fazama (Qwen3-8B, NF4, r = 16, svih 7 projekcija)
+
+`allocated` i `max_allocated` su iz `torch.cuda`, `nvidia-smi` je `memory.used` u istom trenutku. Izvor: `05_ucitavanje.txt`, `06_lora.txt`, `08_s_gc.txt`, `11_sazetak.json`.
+
+| Trenutak | allocated MiB | max_allocated MiB | reserved MiB | nvidia-smi MiB |
+|---|---:|---:|---:|---:|
+| prije učitavanja | 0.0 | 0.0 | 2.0 | 123 |
+| nakon učitavanja u NF4 (67 s) | 5806.2 | 5886.6 | 5918.0 | 6039 |
+| nakon `prepare_model_for_kbit_training` | 8180.8 | 9367.8 | 10568.0 | 10689 |
+| nakon `get_peft_model` | 8347.3 | 9367.8 | 10734.0 | 10855 |
+| vrh treninga, s gradient checkpointingom | 8718.2 | 11612.2 | 13300.0 | 13439 |
+
+Najveća vrijednost `nvidia-smi` uzorkovana tijekom treninga (dretva u bilježnici) također je 13439 MiB. `get_memory_footprint()` nakon učitavanja: 5686.6 MiB.
+
+Sastav nakon učitavanja (`05_ucitavanje.txt`):
+
+- `Linear4bit`: 6945767424 težina, `Params4bit` 3312.0 MiB. Izračun: 3312.0 MiB × 8 / 6945767424 = 4.00 bita po težini.
+- Ostalo u BF16: 1244967936 parametara, 2374.6 MiB. Najveći su `model.embed_tokens.weight` i `lm_head.weight`, svaki (151936, 4096), 1187.0 MiB; normalizacije su ispod 0.1 MiB.
+- Izračun: 5806.2 − 3312.0 − 2374.6 = 119.6 MiB ostatka, oko 0.14 bita po kvantiziranoj težini. Log ga ne raščlanjuje; po računu iz poglavlja 15 (dvostruka kvantizacija, oko 0.13 bita) to su uglavnom faktori skaliranja (pretpostavka).
+- Nakon `prepare_model_for_kbit_training` sve što nije 4-bitno je `torch.float32`, 4749.2 MiB (`06_lora.txt`), dvostruko više nego u BF16.
+
+Adapter: `LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05)`, ciljevi `q_proj k_proj v_proj o_proj gate_proj up_proj down_proj`. Parametara koji se treniraju 43646976, a formula r × (d + k) zbrojena po svim ciljnim `Linear4bit` modulima daje isto 43646976. Težine adaptera su `torch.float32`; `get_peft_model` je dodao 166.5 MiB.
+
+### Trening
+
+Recept (bilježnica, odjeljci 8 i 9): Qwenov predložak razgovora s `enable_thinking=False`, gubitak samo na odgovoru asistenta; micro-batch 2, akumulacija 4 (8 primjera po koraku), 20 koraka (160 od 240 primjera), `torch.optim.AdamW` (32-bitni), lr 2e-4, zagrijavanje 2 koraka pa linearno do nule, `clip_grad_norm` 1.0, `torch.autocast` u bfloat16, gradient checkpointing uključen kroz `prepare_model_for_kbit_training`. Primjeri imaju 295 do 345 tokena, prosjek 320.1 (`07_podaci.txt`). Validacijski gubitak je na prvih 20 primjera iz `val.jsonl`.
+
+| Mjera | Vrijednost |
+|---|---|
+| gubitak, korak 1 / korak 20 / najmanji | 0.6293 / 0.0238 / 0.0069 (korak 19) |
+| validacijski gubitak prije / poslije | 0.7458 / 0.0092 |
+| vrijeme | 1314.7 s ukupno, 65.73 s po koraku (62.91 do 67.50) |
+| max_allocated po koracima | 11266.1 (korak 1), 11589.0 (2 do 4), 11602.9 (5 do 13), 11612.2 (14 do 20) MiB |
+
+Izvor: `08_s_gc.csv`, `08_s_gc.txt`. Gubitak brzo pada jer je skup sintetički, iz 12 predložaka; to ne govori koliko bi model bio dobar na stvarnim zapisnicima. U ovom pokretanju gradient checkpointing nije dobio `use_reentrant`, pa je PyTorch u svakom koraku desetke puta ispisao upozorenje; kasnija inačica bilježnice zadaje `use_reentrant=True`, što je ista zadana vrijednost, samo izrečena.
+
+### Bez gradient checkpointinga
+
+Isti recept, 3 koraka, nakon `model.gradient_checkpointing_disable()` (`09_bez_gc.txt`):
+
+```text
+CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 45.81 MiB is free. Including non-PyTorch memory, this process has 14.52 GiB memory in use. Of the allocated memory 14.09 GiB is allocated by PyTorch, and 297.50 MiB is reserved by PyTorch but unallocate
+```
+
+Poruka je skraćena na 300 znakova u bilježnici. Log ne kaže u kojem je koraku pala.
+
+### Spremljeni adapter
+
+`10_adapter.txt`: datoteka 174655536 B, 504 tenzora, 43646976 elemenata, svi `F32`; `adapter_config.json` s `peft_version` 0.21.2, `r` 16, `lora_alpha` 32, `base_model_name_or_path` `/content/g2/models/Qwen3-8B`.
+
+### Izračuni u poglavlju 15 koji nisu mjereni
+
+- Ušteda bez `prepare_model_for_kbit_training` (gradient checkpointing uključen ručno): 4749.2 − 2374.6 = 2374.6 MiB, oko 2.5 GB.
+- 8-bitni AdamW umjesto 32-bitnog: 43646976 × (8 − 2) B = 262 MB.
+- Llama 3 8B (rječnik 128256, odvojeni `lm_head`): embeddingi i izlazni sloj 2 × 128256 × 4096 × 2 B = 2.10 GB; linearni slojevi oko 6.98 milijardi težina × 0.5 B = 3.49 GB, plus oko 0.13 bita po težini = 0.11 GB; baza oko 5.7 GB.

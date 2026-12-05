@@ -1,6 +1,6 @@
 # Prilozi uz priručnik *Od vozača do mehaničara*
 
-Ovdje su podaci i skripte s kojima su izmjerene brojke u knjizi. Sve je pokrenuto na CPU-u, osim bilježnice u `vjezbe_gpu/`, koja se pokreće na grafičkoj kartici u Google Colabu. Mjerni stroj, potpuni izlazi i ono što nije uspjelo opisani su u `mjerenja.md`.
+Ovdje su podaci i skripte s kojima su izmjerene brojke u knjizi. Sve je pokrenuto na CPU-u, osim bilježnica u `vjezbe_gpu/`, koje se pokreću na grafičkoj kartici u Google Colabu. Mjerni stroj, potpuni izlazi i ono što nije uspjelo opisani su u `mjerenja.md`.
 
 ## Sadržaj
 
@@ -9,6 +9,7 @@ Ovdje su podaci i skripte s kojima su izmjerene brojke u knjizi. Sve je pokrenut
 - `podaci/shema.json`, `podaci/sustav.txt`: JSON shema i sistemska poruka.
 - `podaci/kvaka_prirucnik.md`: kratki priručnik za RAG. Odjeljak o jamstvu namjerno sadrži podmetnutu naredbu.
 - `vjezbe_gpu/g1_llama_server_gpu.ipynb`: Colab bilježnica za poglavlje 8 (`llama-server` s `-ngl`, djelomično prebacivanje); gradi llama.cpp s CUDA-om, preuzima Gemmu bez tokena i na kraju preuzme `g1_logovi.zip`. Gradnja na dvije dretve traje oko 80 minuta.
+- `vjezbe_gpu/g2_qlora_peft.ipynb`: Colab bilježnica za poglavlja 15 i 16 (QLoRA kroz PEFT na Qwen3-8B, memorija po fazama, 20 koraka treninga); preuzima model bez tokena i na kraju preuzme `g2_logovi.zip`. Na T4 preuzimanje modela traje oko 5 minuta, a 20 koraka treninga 22 minute.
 - `vjezbe/`: skripte, po jedna za vježbu (`l1`...`l12`), te pomoćni `mjeri.py` i `posluzitelj.py`. Uz njih `odgovori.py` i `sumnjivi.py` (provjere podataka iz poglavlja 14) te u `podaci/` `sustav2.txt` (sistemska poruka s definicijama hitnosti, poglavlje 13).
 
 Kvaka d.o.o. je izmišljena tvrtka. Skup za trening izrađen je iz 12 predložaka i rječnika (`vjezbe/l7_generiraj.py`, sjeme 42), pa nije zamjena za stvarne zapisnike: model koji ga dobro nauči na zlatnom skupu može biti znatno slabiji.

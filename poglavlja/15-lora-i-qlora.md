@@ -171,13 +171,15 @@ kv4 = BitsAndBytesConfig(
 )
 ```
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer bitsandbytes za trening traži GPU. Provjeri inačice alata. Konfiguracija Axolotla ima vlastiti ključ sličnog imena, o čemu više u poglavlju 16.
+::: {.drugacije}
+Na kartici Tesla T4 (16 GB VRAM-a) u Google Colabu, 5. 12. 2026., s modelom Qwen3-8B umjesto Llame 3 8B jer se Qwen preuzima bez tokena Hugging Facea. Inačice: transformers 5.22.1, peft 0.21.2, bitsandbytes 0.50.2, torch 2.14.1. Bilježnica je `prilozi/vjezbe_gpu/g2_qlora_peft.ipynb`.
 :::
 
-### Što staje na 8–12 GB
+Model se s ovim postavkama učitao, a linearni slojevi postali su 4-bitni. Stari način, `load_in_4bit=True` izravno u `from_pretrained`, u transformersu 5.22.1 javlja grešku `TypeError: ... unexpected keyword argument 'load_in_4bit'`. T4 nema BF16 u sklopovlju, pa ga PyTorch oponaša, i kod je radio i tako. Konfiguracija Axolotla ima vlastiti ključ sličnog imena, o čemu više u poglavlju 16.
 
-Za 8B uz r = 16 i svih 7 projekcija:
+### Koliko memorije treba
+
+Za 8B uz r = 16 i svih 7 projekcija račun daje:
 
 | Stavka               | Memorija |
 |----------------------|----------|
@@ -187,7 +189,26 @@ Za 8B uz r = 16 i svih 7 projekcija:
 | AdamW adaptera, FP32 | 336 MB   |
 | Ukupno bez aktivacija | oko 4,5 GB |
 
-Od 96 GB ostaje oko 4,5 GB. Baza je stvarno nešto veća jer dio slojeva ostaje u većoj preciznosti. Ostatak kartice od 8–12 GB, dakle najviše nekoliko GB, odlazi na aktivacije i sustav. Zato na takvoj kartici duljinu primjera i batch držiš malima, a gradient checkpointing uključenim.
+Od 96 GB tako ostaje oko 4,5 GB. Mjerenje na Qwen3-8B (okvir gore) pokazuje da je stvarnost veća, i to zbog dvije stavke kojih u računu nema:
+
+| Trenutak                                | PyTorch            | `nvidia-smi`        |
+|-----------------------------------------|--------------------|---------------------|
+| baza učitana u NF4                      | 5806 MiB (6,1 GB)  | 6039 MiB            |
+| nakon `prepare_model_for_kbit_training` | 8181 MiB (8,6 GB)  | 10 689 MiB          |
+| nakon dodavanja adaptera                | 8347 MiB (8,8 GB)  | 10 855 MiB          |
+| vrh treninga                            | 11 612 MiB (12,2 GB) | 13 439 MiB (14,1 GB) |
+
+Stupac PyTorch je memorija koju drže tenzori. `nvidia-smi` uz to vidi pričuvu koju PyTorch drži za kasnije i CUDA kontekst, pa pokazuje više.
+
+**Baza je 6,1 GB, a ne 4.** U 4 bita idu samo linearni slojevi: 6,95 milijardi težina u 3312 MiB, točno 4 bita po težini. Tablica embeddinga i izlazni sloj (`lm_head`) ostaju u BF16. Qwen3 ima rječnik od 151 936 tokena, pa je svaka od te dvije matrice 151 936 × 4096 brojeva, 1187 MiB. Zajedno su 41 % baze. Ostatak od oko 120 MiB, uglavnom faktori skaliranja, iznosi oko 0,14 bita po kvantiziranoj težini, blizu računa za dvostruku kvantizaciju.
+
+**Priprema dodaje 2,5 GB.** Funkcija `prepare_model_for_kbit_training` iz PEFT-a, uobičajeni korak prije dodavanja adaptera, sve što nije u 4 bita pretvara u FP32. Embeddingi i izlazni sloj tako narastu s 2375 na 4749 MiB.
+
+**Adapter** ima 43 646 976 parametara, točno koliko daje formula r × (d + k) za Qwenovih 36 slojeva. PEFT ga drži i sprema u FP32, pa je datoteka adaptera 174,7 MB.
+
+**Vrh treninga** izmjeren je uz micro-batch 2, akumulaciju 4, primjere od 295 do 345 tokena, 32-bitni AdamW iz PyTorcha i uključen gradient checkpointing. Bez gradient checkpointinga ni tri probna koraka nisu stala na karticu: PyTorch je zauzeo 14,1 GiB i javio `CUDA out of memory`.
+
+S ovim receptom 8B ne staje na karticu od 12 GB, a na 16 GB staje s malo prostora. Vrh bi spustile ove promjene, koje autor nije mjerio: ne zvati `prepare_model_for_kbit_training` nego gradient checkpointing uključiti ručno (račun: 2,5 GB manje), 8-bitni AdamW kao u poglavlju 16 (račun: oko 0,26 GB manje), kraći primjeri i manji batch. Llama 3 8B ima manji rječnik, 128 256 tokena, pa su joj embeddingi i izlazni sloj zajedno oko 2,1 GB, a baza u NF4 oko 5,7 GB. I to je račun, ne mjerenje.
 
 ### Pravilo spajanja
 

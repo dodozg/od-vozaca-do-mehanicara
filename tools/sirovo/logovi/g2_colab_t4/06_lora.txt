@@ -1,0 +1,30 @@
+{
+ "nakon_prepare": {
+  "oznaka": "nakon prepare_model_for_kbit_training",
+  "allocated_MiB": 8180.8,
+  "max_allocated_MiB": 9367.8,
+  "reserved_MiB": 10568.0,
+  "max_reserved_MiB": 10666.0,
+  "nvidia_smi_MiB": 10689
+ },
+ "ne_4bit_nakon_prepare_MiB": {
+  "torch.float32": 4749.2
+ },
+ "adapter": {
+  "r": 16,
+  "alpha": 32,
+  "parametara_trenira_se": 43646976,
+  "formula_r_puta_d_plus_k": 43646976,
+  "tip_tezina_adaptera": [
+   "torch.float32"
+  ]
+ },
+ "nakon_lora": {
+  "oznaka": "nakon get_peft_model",
+  "allocated_MiB": 8347.3,
+  "max_allocated_MiB": 9367.8,
+  "reserved_MiB": 10734.0,
+  "max_reserved_MiB": 10734.0,
+  "nvidia_smi_MiB": 10855
+ }
+}

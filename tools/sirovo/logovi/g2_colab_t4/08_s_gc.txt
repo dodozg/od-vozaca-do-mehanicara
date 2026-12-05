@@ -1,0 +1,23 @@
+val gubitak prije: 0.7458
+{"korak": 1, "gubitak": 0.6293, "sekunde": 62.91, "max_allocated_MiB": 11266.1}
+{"korak": 2, "gubitak": 0.1401, "sekunde": 67.16, "max_allocated_MiB": 11589.0}
+{"korak": 3, "gubitak": 0.0742, "sekunde": 66.11, "max_allocated_MiB": 11589.0}
+{"korak": 4, "gubitak": 0.0679, "sekunde": 65.93, "max_allocated_MiB": 11589.0}
+{"korak": 5, "gubitak": 0.0193, "sekunde": 65.97, "max_allocated_MiB": 11602.9}
+{"korak": 6, "gubitak": 0.0862, "sekunde": 64.61, "max_allocated_MiB": 11602.9}
+{"korak": 7, "gubitak": 0.053, "sekunde": 64.28, "max_allocated_MiB": 11602.9}
+{"korak": 8, "gubitak": 0.0459, "sekunde": 66.98, "max_allocated_MiB": 11602.9}
+{"korak": 9, "gubitak": 0.0075, "sekunde": 65.82, "max_allocated_MiB": 11602.9}
+{"korak": 10, "gubitak": 0.0199, "sekunde": 65.92, "max_allocated_MiB": 11602.9}
+{"korak": 11, "gubitak": 0.0193, "sekunde": 64.66, "max_allocated_MiB": 11602.9}
+{"korak": 12, "gubitak": 0.0169, "sekunde": 64.75, "max_allocated_MiB": 11602.9}
+{"korak": 13, "gubitak": 0.0112, "sekunde": 64.68, "max_allocated_MiB": 11602.9}
+{"korak": 14, "gubitak": 0.0231, "sekunde": 67.26, "max_allocated_MiB": 11612.2}
+{"korak": 15, "gubitak": 0.0084, "sekunde": 66.96, "max_allocated_MiB": 11612.2}
+{"korak": 16, "gubitak": 0.0492, "sekunde": 64.74, "max_allocated_MiB": 11612.2}
+{"korak": 17, "gubitak": 0.0633, "sekunde": 66.04, "max_allocated_MiB": 11612.2}
+{"korak": 18, "gubitak": 0.0389, "sekunde": 65.96, "max_allocated_MiB": 11612.2}
+{"korak": 19, "gubitak": 0.0069, "sekunde": 65.96, "max_allocated_MiB": 11612.2}
+{"korak": 20, "gubitak": 0.0238, "sekunde": 67.5, "max_allocated_MiB": 11612.2}
+val gubitak poslije: 0.0092
+vršno: {"oznaka": "vrsno, s_gc", "allocated_MiB": 8718.2, "max_allocated_MiB": 11612.2, "reserved_MiB": 13300.0, "max_reserved_MiB": 13300.0, "nvidia_smi_MiB": 13439, "nvidia_smi_vrsno_uzorkovano_MiB": 13439, "trajanje_s": 1314.7, "s_po_koraku_prosjek": 65.73}

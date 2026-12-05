@@ -1,0 +1,13 @@
+{"primjera": 240, "val_za_gubitak": 20, "tokena_prosjek": 320.1, "tokena_najvise": 345, "tokena_najmanje": 295}
+prvi primjer kao tekst:
+<|im_start|>system
+Ti si pomoćnik servisa Kvaka d.o.o. Iz zapisnika tehničara izvuci podatke i vrati samo JSON s poljima uredaj, kvar, dio, hitnost. Dopuštene vrijednosti. uredaj: perilica rublja, perilica posuđa, sušilica rublja, hladnjak, zamrzivač, pećnica, mikrovalna pećnica, bojler, napa. kvar: ne izbacuje vodu, curi voda, ne grije, ne hladi, ne pali se, bučan rad, ne centrifugira, ne puni vodu, ne suši. dio: pumpa, grijač, termostat, remen, brtva, kompresor, elektronika, motor, ventil, ventilator, magnetron, senzor, nepoznato. hitnost: niska, srednja, visoka.<|im_end|>
+<|im_start|>user
+Kolega javlja s terena, perilica suđa voda stoji unutra, uzrok pumpa za izbacivanje. stranka nije u žurbi. SN 13A4582<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+{"uredaj": "perilica posuđa", "kvar": "ne izbacuje vodu", "dio": "pumpa", "hitnost": "niska"}<|im_end|>
+
