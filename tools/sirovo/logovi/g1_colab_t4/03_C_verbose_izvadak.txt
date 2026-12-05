@@ -1,0 +1,24 @@
+### naredba: llama.cpp/build/bin/llama-server -m models/gemma-4-E2B-it-Q4_K_M.gguf -c 4096 --port 8090 --host 127.0.0.1 --reasoning off -v
+### izvadak: grep -E "offload|model buffer size|KV buffer size|compute buffer size" | head -30
+### (cijeli 03_C_verbose.txt ostao je u Colabu; ovo je ispis ćelije koji je korisnik prenio)
+0.00.987.582 I load_tensors: offloading output layer to GPU
+0.00.987.613 I load_tensors: offloading 34 repeating layers to GPU
+0.00.987.614 I load_tensors: offloaded 36/36 layers to GPU
+0.00.987.625 I load_tensors:        CUDA0 model buffer size =     0.00 MiB
+0.00.987.626 I load_tensors:    CUDA_Host model buffer size =     0.00 MiB
+0.00.997.323 I llama_kv_cache:      CUDA0 KV buffer size =     0.00 MiB
+0.00.997.475 I llama_kv_cache:      CUDA0 KV buffer size =     0.00 MiB
+0.01.012.376 I sched_reserve:      CUDA0 compute buffer size =   143.13 MiB
+0.01.012.395 I sched_reserve:  CUDA_Host compute buffer size =    36.13 MiB
+0.02.244.496 I load_tensors: offloading output layer to GPU
+0.02.244.505 I load_tensors: offloading 34 repeating layers to GPU
+0.02.244.506 I load_tensors: offloaded 36/36 layers to GPU
+0.02.244.515 I load_tensors:   CPU_Mapped model buffer size =  1540.00 MiB
+0.02.244.517 I load_tensors:   CPU_Mapped model buffer size =   216.00 MiB
+0.02.244.518 I load_tensors:        CUDA0 model buffer size =  1407.73 MiB
+0.02.691.478 I llama_kv_cache:      CUDA0 KV buffer size =    24.00 MiB
+0.02.692.001 I llama_kv_cache:      CUDA0 KV buffer size =    30.00 MiB
+0.02.737.380 I sched_reserve:      CUDA0 compute buffer size =   143.13 MiB
+0.02.737.382 I sched_reserve:  CUDA_Host compute buffer size =    36.13 MiB
+0.19.919.822 D ~llama_context:      CUDA0 compute buffer size is 143.1251 MiB, matches expectation of 143.1251 MiB
+0.19.919.846 D ~llama_context:  CUDA_Host compute buffer size is  36.1309 MiB, matches expectation of  36.1309 MiB
