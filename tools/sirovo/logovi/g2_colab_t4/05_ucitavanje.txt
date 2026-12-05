@@ -1,0 +1,38 @@
+{
+ "prazno": {
+  "oznaka": "prije ucitavanja",
+  "allocated_MiB": 0.0,
+  "max_allocated_MiB": 0.0,
+  "reserved_MiB": 2.0,
+  "max_reserved_MiB": 2.0,
+  "nvidia_smi_MiB": 123
+ },
+ "ucitavanje_s": 67,
+ "nakon_ucitavanja": {
+  "oznaka": "nakon ucitavanja u NF4",
+  "allocated_MiB": 5806.2,
+  "max_allocated_MiB": 5886.6,
+  "reserved_MiB": 5918.0,
+  "max_reserved_MiB": 5918.0,
+  "nvidia_smi_MiB": 6039
+ },
+ "get_memory_footprint_MiB": 5686.6,
+ "sastav": {
+  "tezina_u_Linear4bit": 6945767424,
+  "Params4bit_spremljeno_MiB": 3312.0,
+  "ostalo_po_tipu": {
+   "torch.bfloat16": {
+    "parametara": 1244967936,
+    "MiB": 2374.6
+   }
+  },
+  "najveci_ne_4bit": [
+   "model.embed_tokens.weight torch.bfloat16 (151936, 4096) 1187.0 MiB",
+   "lm_head.weight torch.bfloat16 (151936, 4096) 1187.0 MiB",
+   "model.norm.weight torch.bfloat16 (4096,) 0.0 MiB",
+   "model.layers.9.post_attention_layernorm.weight torch.bfloat16 (4096,) 0.0 MiB",
+   "model.layers.9.input_layernorm.weight torch.bfloat16 (4096,) 0.0 MiB",
+   "model.layers.8.post_attention_layernorm.weight torch.bfloat16 (4096,) 0.0 MiB"
+  ]
+ }
+}
