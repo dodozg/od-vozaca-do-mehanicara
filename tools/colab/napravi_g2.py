@@ -154,7 +154,9 @@ with warnings.catch_warnings(record=True) as upoz:
     except Exception as e:
         zapisi("03_load_in_4bit.txt", f"a) load_in_4bit=True u from_pretrained: {type(e).__name__}: {e}")
 logging.getLogger("transformers").removeHandler(h)
-for p in h.poruke + [f"{w.category.__name__}: {w.message}" for w in upoz]:
+# Samo upozorenja iz alata za trening; ostala (npr. Colabova vlastita) nisu dio provjere.
+NASA = ("transformers", "bitsandbytes", "peft", "accelerate", "huggingface_hub")
+for p in h.poruke + [f"{w.category.__name__}: {w.message}" for w in upoz if any(n in (w.filename or "") for n in NASA)]:
     zapisi("03_load_in_4bit.txt", "   upozorenje: " + str(p)[:400])
 
 # b) kod iz knjige, doslovno (poglavlje 15)
