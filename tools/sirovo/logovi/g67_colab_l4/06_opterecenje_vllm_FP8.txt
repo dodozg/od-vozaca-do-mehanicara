@@ -1,0 +1,10 @@
+### naredba: python3 -X utf8 skripte_vllm/l11_opterecenje.py SmolLM3-3B-FP8-Dynamic logovi/06_server_opterecenje_vllm.txt logovi/opterecenje_vllm_FP8.csv
+Traceback (most recent call last):
+  File "/content/g67/skripte_vllm/l11_opterecenje.py", line 31, in <module>
+    with Posluzitelj(MODEL, LOG, port=8094, args=["-c",8192,"-t",4,"-np",np_,"--reasoning","off",*dod]) as s:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/g67/skripte_vllm/posluzitelj.py", line 37, in __enter__
+    if self.p.poll() is not None: raise RuntimeError(f"posluzitelj je stao, exit={self.p.returncode}")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: posluzitelj je stao, exit=1
+### 06_opterecenje_vllm_FP8: izlazni kod 1, trajanje 93 s, najveći VRAM (nvidia-smi -l 5) 5824 MiB

@@ -1,0 +1,32 @@
+### grep iz poglavlja 18: grep -iE "warn|fallback|marlin|backend"
+(EngineCore pid=41618) INFO 12-05 19:19:47 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='./SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='./SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_
+(EngineCore pid=41618) INFO 12-05 19:19:48 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_c00f70bcbaaa4f8db5791782a0578317 backend=nccl
+(EngineCore pid=41618) INFO 12-05 19:19:49 [base.py:125] Using Transformers modeling backend.
+(EngineCore pid=41618) INFO 12-05 19:19:54 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=41618) WARNING 12-05 19:20:29 [backends.py:1081] Failed to read file <frozen _collections_abc>
+(EngineCore pid=41618) INFO 12-05 19:20:29 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/5d8a650a09/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=41618) INFO 12-05 19:20:29 [backends.py:1187] [backbone] Dynamo bytecode transform time: 31.39 s
+(EngineCore pid=41618) INFO 12-05 19:20:46 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 16.53 s
+
+### retci o kvantizaciji, jezgrama i KV cacheu
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(APIServer pid=41347) INFO 12-05 19:19:14 [startup.py:38]   █▄█▀ █     █     █     █  model   ./SmolLM3-3B-FP8-Dynamic
+(APIServer pid=41347) INFO 12-05 19:19:14 [startup.py:96] non-default args: {'model_tag': './SmolLM3-3B-FP8-Dynamic', 'host': '127.0.0.1', 'api_key': '***', 'model': './SmolLM3-3B-FP8-Dynamic', 'max_model_len': 8192, 'gpu_memory_utilization': 0.9}
+(APIServer pid=41347) INFO 12-05 19:19:32 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(EngineCore pid=41618) INFO 12-05 19:19:47 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='./SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='./SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_
+(EngineCore pid=41618) INFO 12-05 19:19:54 [__init__.py:817] Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8
+(EngineCore pid=41618) INFO 12-05 19:19:57 [model_runner.py:428] Model loading took 3.17 GiB memory and 8.274079 seconds
+(EngineCore pid=41618) INFO 12-05 19:19:57 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=41618) INFO 12-05 19:19:58 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=41618) INFO 12-05 19:20:29 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/5d8a650a09/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=41618) INFO 12-05 19:20:46 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 16.53 s
+(EngineCore pid=41618) INFO 12-05 19:20:49 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 50.73 s in total
+(EngineCore pid=41618) ERROR 12-05 19:20:51 [core.py:1584]     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore pid=41618) ERROR 12-05 19:20:51 [core.py:1584]   File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/executor/abstract.py", line 157, in determine_available_memory
+(EngineCore pid=41618) ERROR 12-05 19:20:51 [core.py:1584]     return self.collective_rpc("determine_available_memory")
+(EngineCore pid=41618) ERROR 12-05 19:20:51 [core.py:1584]   File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/worker/gpu_worker.py", line 700, in determine_available_memory
+    available_gpu_memory = self.model_executor.determine_available_memory()
+  File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/executor/abstract.py", line 157, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+  File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/worker/gpu_worker.py", line 700, in determine_available_memory

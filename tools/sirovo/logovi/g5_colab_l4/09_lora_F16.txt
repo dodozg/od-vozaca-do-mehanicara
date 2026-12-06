@@ -1,0 +1,10 @@
+### naredba: python3 -X utf8 skripte/l8_tocnost.py gguf/kvaka-F16.gguf Qwen3-8B-LoRA-F16 podaci logovi/09_server_lora_F16.txt logovi/tocnost_zlatni.csv --no-rea --nacini shema --port 8095 --ispis 3
+### Qwen3-8B-LoRA-F16: ucitavanje 40.2 s
+
+== Qwen3-8B-LoRA-F16 / shema: n=40 valjan JSON 40/40  tocnost po polju 92.5 %  cijeli zapisnik 28/40
+   po polju: {'uredaj': '39/40', 'kvar': '39/40', 'dio': '37/40', 'hitnost': '33/40'}
+   latencija p50 2.4 s, p95 2.6 s, ukupno 94 s, generiranje medijan 16.7 tok/s, peak WS 15949 MB
+   primjer 1 4/4 '{"uredaj": "perilica posuđa", "kvar": "curi voda", "dio": "brtva", "hitnost": "visoka"}'
+   primjer 2 4/4 '{"uredaj": "perilica rublja", "kvar": "ne izbacuje vodu", "dio": "pumpa", "hitnost": "srednja"}'
+   primjer 3 4/4 '{"uredaj": "hladnjak", "kvar": "ne hladi", "dio": "kompresor", "hitnost": "visoka"}'
+### 09_lora_F16: izlazni kod 0, trajanje 135 s, najveći VRAM (nvidia-smi -l 5) 15950 MiB

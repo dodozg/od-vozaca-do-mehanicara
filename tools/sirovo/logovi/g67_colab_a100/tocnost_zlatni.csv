@@ -1,0 +1,7 @@
+model,nacin,n,valjan_json,tocnost_polje,uredaj,kvar,dio,hitnost,cijeli,p50_s,p95_s
+SmolLM3-3B-FP8-vLLM,shema,40,40,0.269,21,4,3,15,0,0.2,0.3
+SmolLM3-3B-FP8-vLLM,prompt,40,2,0.019,1,1,1,0,0,0.4,0.4
+SmolLM3-3B-BF16-vLLM,shema,40,40,0.306,25,5,4,15,0,0.3,0.4
+SmolLM3-3B-BF16-vLLM,prompt,40,3,0.013,1,0,0,1,0,0.6,0.6
+SmolLM3-3B-FP8-kvFP8-vLLM,shema,40,40,0.244,15,5,5,14,0,0.3,0.3
+SmolLM3-3B-FP8-kvFP8-vLLM,prompt,40,2,0.006,1,0,0,0,0,0.5,0.5

@@ -1,0 +1,2 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:03,  3.28it/s]Fetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 15.29it/s]Fetching 12 files:  83%|████████▎ | 10/12 [00:14<00:03,  1.73s/it]Fetching 12 files:  92%|█████████▏| 11/12 [00:18<00:02,  2.15s/it]Fetching 12 files: 100%|██████████| 12/12 [00:19<00:00,  1.66s/it]

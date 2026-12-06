@@ -1,0 +1,11 @@
+### okruženje llmcompressor: izlazni kod 0, trajanje 42 s
+### okruženje vllm: izlazni kod 0, trajanje 17 s
+### popravak: ninja iz okruženja vLLM-a na PATH-u (FlashInfer ga traži za JIT), CUDA_HOME=/usr/local/cuda
+### 04_fp8: izlazni kod 0, trajanje 23 s, najveći VRAM (nvidia-smi -l 5) 1984 MiB
+### vllm serve iz knjige: spreman=1 nakon 250 s
+### vllm serve iz knjige: najveći VRAM (nvidia-smi -l 5) 36512 MiB
+### 06_opterecenje_vllm_FP8: izlazni kod 0, trajanje 350 s, najveći VRAM (nvidia-smi -l 5) 36586 MiB
+### 06_zlatni_vllm_FP8: izlazni kod 0, trajanje 110 s, najveći VRAM (nvidia-smi -l 5) 36586 MiB
+### 06_zlatni_vllm_BF16: izlazni kod 0, trajanje 117 s, najveći VRAM (nvidia-smi -l 5) 36512 MiB
+### 06_zlatni_vllm_FP8_kvfp8: izlazni kod 0, trajanje 176 s, najveći VRAM (nvidia-smi -l 5) 36872 MiB
+Nema llama-servera iz g5 u ovom runtimeu: odjeljak 7 preskočen.

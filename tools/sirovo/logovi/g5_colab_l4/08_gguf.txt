@@ -1,0 +1,15 @@
+### datoteke
+total 41827828
+drwxr-xr-x 2 root root        4096 Dec  5 19:07 .
+drwxr-xr-x 8 root root        4096 Dec  5 18:55 ..
+-rw-r--r-- 1 root root 16388044256 Dec  5 19:07 baza-F16.gguf
+-rw-r--r-- 1 root root  5027784160 Dec  5 19:10 baza-Q4_K_M.gguf
+-rw-r--r-- 1 root root 16388043712 Dec  5 19:01 kvaka-F16.gguf
+-rw-r--r-- 1 root root  5027783616 Dec  5 19:04 kvaka-Q4_K_M.gguf
+### retci o predlošku u logu pretvorbe
+INFO:gguf.vocab:Setting chat_template to {%- if tools %}
+INFO:gguf.vocab:Setting chat_template to {%- if tools %}
+gguf/baza-F16.gguf predložak: 4168 znakova, sha256 a55ee1b1660128b7 | isti kao chat_template.jinja spojenog modela: True
+gguf/baza-Q4_K_M.gguf predložak: 4168 znakova, sha256 a55ee1b1660128b7 | isti kao chat_template.jinja spojenog modela: True
+gguf/kvaka-F16.gguf predložak: 4168 znakova, sha256 a55ee1b1660128b7 | isti kao chat_template.jinja spojenog modela: True
+gguf/kvaka-Q4_K_M.gguf predložak: 4168 znakova, sha256 a55ee1b1660128b7 | isti kao chat_template.jinja spojenog modela: True

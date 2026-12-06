@@ -1,0 +1,82 @@
+### opterećenje, vLLM, FP8
+parallel  klijenti  kvu  n_ctx_slot  ttft_p50_s  ttft_p95_s  lat_p50_s  lat_p95_s  tps_po_klijentu_medijan  tps_ukupno  peakWS_MB
+
+### zlatni skup
+bash: line 127: logovi/tocnost_zlatni.csv: No such file or directory
+cat: logovi/tocnost_zlatni.csv: No such file or directory
+
+### KV cache iz logova poslužitelja
+== logovi/06_server_opterecenje_vllm.txt
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8094 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1
+(EngineCore pid=42389) INFO 12-05 19:21:46 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, 
+(EngineCore pid=42389) INFO 12-05 19:21:52 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=42389) ERROR 12-05 19:22:45 [core.py:1584]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=42389) ERROR 12-05 19:22:45 [core.py:1584]   File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+  File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+== logovi/06_server_zlatni_BF16.txt
+#CMD /content/g67/bin/vllm serve /root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1 --host 127.0.0.1 --port 8095 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 
+(EngineCore pid=43475) INFO 12-05 19:24:30 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1', speculative_config
+(EngineCore pid=43475) INFO 12-05 19:24:43 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=43475) ERROR 12-05 19:25:11 [core.py:1584]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=43475) ERROR 12-05 19:25:11 [core.py:1584]   File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+  File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+== logovi/06_server_zlatni_FP8_kvfp8.txt
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8095 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1 --kv-cache-dtype fp8 --kv-cache-dtype-skip-layers sliding_window
+(APIServer pid=43845) INFO 12-05 19:25:27 [startup.py:96] non-default args: {'model_tag': 'SmolLM3-3B-FP8-Dynamic', 'host': '127.0.0.1', 'port': 8095, 'model': 'SmolLM3-3B-FP8-Dynamic', 'max_model_len': 8192, 'gpu_memory_utilization': 0.9, 'kv_cache_
+(APIServer pid=43845) INFO 12-05 19:25:28 [cache.py:484] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(EngineCore pid=43995) INFO 12-05 19:25:43 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, 
+(EngineCore pid=43995) INFO 12-05 19:25:50 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=43995) ERROR 12-05 19:26:40 [core.py:1584]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=43995) ERROR 12-05 19:26:40 [core.py:1584]   File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+  File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+== logovi/06_server_zlatni_FP8.txt
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8095 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1
+(EngineCore pid=43014) INFO 12-05 19:23:19 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, 
+(EngineCore pid=43014) INFO 12-05 19:23:25 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=43014) ERROR 12-05 19:24:00 [core.py:1584]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=43014) ERROR 12-05 19:24:00 [core.py:1584]   File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+  File "/content/g67/v_vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 310, in _initialize_kv_caches
+
+### grep iz poglavlja 18 na logove poslužitelja
+== logovi/06_server_opterecenje_vllm.txt
+      1 (EngineCore pid=42389) WARNING 12-05 19:22:24 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=42389) INFO 12-05 19:22:40 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 15.89 s
+      1 (EngineCore pid=42389) INFO 12-05 19:22:24 [backends.py:1187] [backbone] Dynamo bytecode transform time: 31.07 s
+      1 (EngineCore pid=42389) INFO 12-05 19:22:24 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/0bc97f93ea/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=42389) INFO 12-05 19:21:49 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+      1 (EngineCore pid=42389) INFO 12-05 19:21:47 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=42389) INFO 12-05 19:21:46 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_f2f0f1d1839f4eb1b9a4f6401b181d91 backend=nccl
+      1 (EngineCore pid=42389) INFO 12-05 19:21:46 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mod
+== logovi/06_server_zlatni_BF16.txt
+      1 (EngineCore pid=43475) WARNING 12-05 19:24:58 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=43475) WARNING 12-05 19:24:30 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA t
+      1 (EngineCore pid=43475) INFO 12-05 19:25:07 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 9.74 s
+      1 (EngineCore pid=43475) INFO 12-05 19:24:58 [backends.py:1187] [backbone] Dynamo bytecode transform time: 13.70 s
+      1 (EngineCore pid=43475) INFO 12-05 19:24:58 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/77789a3550/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=43475) INFO 12-05 19:24:34 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+      1 (EngineCore pid=43475) INFO 12-05 19:24:33 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=43475) INFO 12-05 19:24:32 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_6e24a2ba729643a9abfc582f821ed426 backend=nccl
+      1 (EngineCore pid=43475) INFO 12-05 19:24:30 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1', speculativ
+== logovi/06_server_zlatni_FP8_kvfp8.txt
+      1 (EngineCore pid=43995) WARNING 12-05 19:26:20 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=43995) INFO 12-05 19:26:36 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 15.31 s
+      1 (EngineCore pid=43995) INFO 12-05 19:26:20 [backends.py:1187] [backbone] Dynamo bytecode transform time: 29.93 s
+      1 (EngineCore pid=43995) INFO 12-05 19:26:20 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/7ebd1c0049/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=43995) INFO 12-05 19:25:47 [cuda.py:508] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+      1 (EngineCore pid=43995) INFO 12-05 19:25:45 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=43995) INFO 12-05 19:25:44 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_67cab6f6c95b47479f12fd5890cb18df backend=nccl
+      1 (EngineCore pid=43995) INFO 12-05 19:25:43 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mod
+      1 (APIServer pid=43845) WARNING 12-05 19:25:27 [interface.py:1469] Unknown vLLM environment variable detected: VLLM_DODATNO
+== logovi/06_server_zlatni_FP8.txt
+      1 (EngineCore pid=43014) WARNING 12-05 19:23:57 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=43014) INFO 12-05 19:23:58 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 0.56 s
+      1 (EngineCore pid=43014) INFO 12-05 19:23:57 [backends.py:1187] [backbone] Dynamo bytecode transform time: 31.11 s
+      1 (EngineCore pid=43014) INFO 12-05 19:23:57 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/0bc97f93ea/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=43014) INFO 12-05 19:23:22 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+      1 (EngineCore pid=43014) INFO 12-05 19:23:21 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=43014) INFO 12-05 19:23:20 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_7dbbb09bc8974c1c9d995484f0d1ff9d backend=nccl
+      1 (EngineCore pid=43014) INFO 12-05 19:23:19 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mod
