@@ -1,0 +1,17 @@
+### naredba: python3 -X utf8 skripte/l8_tocnost.py gguf/baza-Q4_K_M.gguf Qwen3-8B-baza-Q4_K_M podaci logovi/09_server_baza_Q4_K_M.txt logovi/tocnost_zlatni.csv --no-rea --port 8095 --ispis 3
+### Qwen3-8B-baza-Q4_K_M: ucitavanje 11.9 s
+
+== Qwen3-8B-baza-Q4_K_M / shema: n=40 valjan JSON 40/40  tocnost po polju 83.1 %  cijeli zapisnik 18/40
+   po polju: {'uredaj': '37/40', 'kvar': '34/40', 'dio': '33/40', 'hitnost': '29/40'}
+   latencija p50 1.0 s, p95 1.1 s, ukupno 39 s, generiranje medijan 48.0 tok/s, peak WS 5115 MB
+   primjer 1 3/4 '{\n  "uredaj": "perilica posuđa",\n  "kvar": "curi voda",\n  "dio": "grijač",\n  "hitnost": "visoka"\n}'
+   primjer 2 1/4 '{\n  "uredaj": "perilica posuđa",\n  "kvar": "ne pali se",\n  "dio": "motor",\n  "hitnost": "srednja"\n}'
+   primjer 3 3/4 '{\n  "uredaj": "zamrzivač",\n  "kvar": "ne hladi",\n  "dio": "kompresor",\n  "hitnost": "visoka"\n}'
+
+== Qwen3-8B-baza-Q4_K_M / prompt: n=40 valjan JSON 40/40  tocnost po polju 78.8 %  cijeli zapisnik 15/40
+   po polju: {'uredaj': '37/40', 'kvar': '30/40', 'dio': '30/40', 'hitnost': '29/40'}
+   latencija p50 1.0 s, p95 1.1 s, ukupno 39 s, generiranje medijan 47.7 tok/s, peak WS 5115 MB
+   primjer 1 3/4 '{\n  "uredaj": "perilica posuđa",\n  "kvar": "curi voda",\n  "dio": "guma",\n  "hitnost": "visoka"\n}'
+   primjer 2 1/4 '{\n  "uredaj": "perilica posuđa",\n  "kvar": "ne pali se",\n  "dio": "motorčić pumpe",\n  "hitnost": "srednja"\n}'
+   primjer 3 3/4 '{\n  "uredaj": "zamrzivač",\n  "kvar": "ne hladi",\n  "dio": "kompresor",\n  "hitnost": "visoka"\n}'
+### 09_baza_Q4_K_M: izlazni kod 0, trajanje 89 s, najveći VRAM (nvidia-smi -l 5) 5956 MiB

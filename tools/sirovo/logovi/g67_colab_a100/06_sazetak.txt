@@ -1,0 +1,170 @@
+### opterećenje, vLLM, FP8
+parallel  klijenti  kvu  n_ctx_slot  ttft_p50_s  ttft_p95_s  lat_p50_s  lat_p95_s  tps_po_klijentu_medijan  tps_ukupno  peakWS_MB
+1         1                          3.03        3.03        3.27       3.27       202.26                   27.27       5221
+1         4                          2.62        2.63        2.88       2.89       192.72                   121.86      5221
+2         2                          0.09        0.09        0.35       0.36       188.2                    307.03      4454
+2         4                          0.05        0.05        0.28       0.28       204.87                   702.07      4454
+4         4                          0.09        0.1         0.34       0.35       197.36                   626.89      4468
+4         8                          0.05        0.05        0.28       0.28       199.52                   1349.43     4468
+4         4         ne               0.1         0.11        0.35       0.35       198.32                   623.81      4455
+
+### zlatni skup
+model                      nacin   n   valjan_json  tocnost_polje  uredaj  kvar  dio  hitnost  cijeli  p50_s  p95_s
+SmolLM3-3B-FP8-vLLM        shema   40  40           0.269          21      4     3    15       0       0.2    0.3
+SmolLM3-3B-FP8-vLLM        prompt  40  2            0.019          1       1     1    0        0       0.4    0.4
+SmolLM3-3B-BF16-vLLM       shema   40  40           0.306          25      5     4    15       0       0.3    0.4
+SmolLM3-3B-BF16-vLLM       prompt  40  3            0.013          1       0     0    1        0       0.6    0.6
+SmolLM3-3B-FP8-kvFP8-vLLM  shema   40  40           0.244          15      5     5    14       0       0.3    0.3
+SmolLM3-3B-FP8-kvFP8-vLLM  prompt  40  2            0.006          1       0     0    0        0       0.5    0.5
+
+### KV cache iz logova poslužitelja
+== logovi/06_server_opterecenje_vllm.txt
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8094 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1
+(EngineCore pid=4136) INFO 12-06 08:26:10 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, r
+(EngineCore pid=4136) INFO 12-06 08:26:17 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=4136) INFO 12-06 08:27:04 [gpu_worker.py:772] Available KV cache memory: 31.24 GiB
+(EngineCore pid=4136) INFO 12-06 08:27:04 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8896 without CUDA graph memory profi
+(EngineCore pid=4136) INFO 12-06 08:27:04 [kv_cache_utils.py:1147] GPU KV cache size: 454,960 tokens, Maximum concurrency for 8,192 tokens per request: 55.54x
+(EngineCore pid=4136) INFO 12-06 08:27:13 [gpu_worker.py:1066] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.9, 35.54 GiB). Actual usage is 3.38 GiB for consumed memory (weights + non-torch), 0.92 GiB for pe
+(EngineCore pid=4136) INFO 12-06 08:27:14 [core.py:405] init engine (profile, create kv cache, warmup model) took 57.15 s (compilation: 35.77 s)
+#MJERI ucitavanje_s=95.1 peakRSS_stablo_MB=5221 peakRSS_glavni_MB=1654
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8094 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1
+(EngineCore pid=4881) INFO 12-06 08:27:53 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, r
+(EngineCore pid=4881) INFO 12-06 08:27:59 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=4881) INFO 12-06 08:28:32 [gpu_worker.py:772] Available KV cache memory: 31.31 GiB
+(EngineCore pid=4881) INFO 12-06 08:28:32 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8896 without CUDA graph memory profi
+(EngineCore pid=4881) INFO 12-06 08:28:32 [kv_cache_utils.py:1147] GPU KV cache size: 456,016 tokens, Maximum concurrency for 8,192 tokens per request: 55.67x
+(EngineCore pid=4881) INFO 12-06 08:28:40 [gpu_worker.py:1066] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.9, 35.54 GiB). Actual usage is 3.38 GiB for consumed memory (weights + non-torch), 0.85 GiB for pe
+(EngineCore pid=4881) INFO 12-06 08:28:42 [core.py:405] init engine (profile, create kv cache, warmup model) took 42.83 s (compilation: 24.55 s)
+#MJERI ucitavanje_s=81.0 peakRSS_stablo_MB=4454 peakRSS_glavni_MB=1620
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8094 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1
+(EngineCore pid=5486) INFO 12-06 08:29:15 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, r
+(EngineCore pid=5486) INFO 12-06 08:29:22 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=5486) INFO 12-06 08:29:55 [gpu_worker.py:772] Available KV cache memory: 31.31 GiB
+(EngineCore pid=5486) INFO 12-06 08:29:55 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8896 without CUDA graph memory profi
+(EngineCore pid=5486) INFO 12-06 08:29:55 [kv_cache_utils.py:1147] GPU KV cache size: 456,016 tokens, Maximum concurrency for 8,192 tokens per request: 55.67x
+(EngineCore pid=5486) INFO 12-06 08:30:03 [gpu_worker.py:1066] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.9, 35.54 GiB). Actual usage is 3.38 GiB for consumed memory (weights + non-torch), 0.85 GiB for pe
+(EngineCore pid=5486) INFO 12-06 08:30:05 [core.py:405] init engine (profile, create kv cache, warmup model) took 43.00 s (compilation: 24.71 s)
+#MJERI ucitavanje_s=81.0 peakRSS_stablo_MB=4468 peakRSS_glavni_MB=1595
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8094 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1
+(EngineCore pid=6101) INFO 12-06 08:30:38 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, r
+(EngineCore pid=6101) INFO 12-06 08:30:45 [utils.py:381] Using LBNHC KV cache layout.
+== logovi/06_server_zlatni_BF16.txt
+#CMD /content/g67/bin/vllm serve /root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1 --host 127.0.0.1 --port 8095 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 
+(EngineCore pid=7415) INFO 12-06 08:33:47 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1', speculative_config=
+(EngineCore pid=7415) INFO 12-06 08:33:55 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=7415) INFO 12-06 08:34:28 [gpu_worker.py:772] Available KV cache memory: 28.71 GiB
+(EngineCore pid=7415) INFO 12-06 08:34:28 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8897 without CUDA graph memory profi
+(EngineCore pid=7415) INFO 12-06 08:34:28 [kv_cache_utils.py:1147] GPU KV cache size: 418,160 tokens, Maximum concurrency for 8,192 tokens per request: 51.04x
+(EngineCore pid=7415) INFO 12-06 08:34:36 [gpu_worker.py:1066] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.9, 35.54 GiB). Actual usage is 5.92 GiB for consumed memory (weights + non-torch), 0.91 GiB for pe
+(EngineCore pid=7415) INFO 12-06 08:34:37 [core.py:405] init engine (profile, create kv cache, warmup model) took 42.48 s (compilation: 23.69 s)
+(APIServer pid=7310) INFO 12-06 08:34:51 [loggers.py:335] Engine 000: Avg prompt throughput: 182.0 tokens/s, Avg generation throughput: 97.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 74.6%
+(APIServer pid=7310) INFO 12-06 08:35:01 [loggers.py:335] Engine 000: Avg prompt throughput: 100.4 tokens/s, Avg generation throughput: 141.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 80.2%
+(APIServer pid=7310) INFO 12-06 08:35:11 [loggers.py:335] Engine 000: Avg prompt throughput: 14.4 tokens/s, Avg generation throughput: 143.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 84.3%
+#MJERI ucitavanje_s=78.1 peakRSS_stablo_MB=4977 peakRSS_glavni_MB=1452
+== logovi/06_server_zlatni_FP8_kvfp8.txt
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8095 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1 --kv-cache-dtype fp8 --kv-cache-dtype-skip-layers sliding_window
+(APIServer pid=8047) INFO 12-06 08:35:31 [startup.py:96] non-default args: {'model_tag': 'SmolLM3-3B-FP8-Dynamic', 'host': '127.0.0.1', 'port': 8095, 'model': 'SmolLM3-3B-FP8-Dynamic', 'max_model_len': 8192, 'gpu_memory_utilization': 0.9, 'kv_cache_d
+(APIServer pid=8047) INFO 12-06 08:35:33 [cache.py:484] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(EngineCore pid=8197) INFO 12-06 08:35:47 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, r
+(EngineCore pid=8197) INFO 12-06 08:35:54 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=8197) INFO 12-06 08:36:34 [flashinfer.py:1106] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=flashinfer-native, kv_cache_dtype=torch.float8_e4m3fn, arch=sm80
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]2026-12-06 08:36:35,674 - INFO - core.py:594 - flashinfer.jit: Building JIT module batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk
+(EngineCore pid=8197) INFO 12-06 08:37:32 [gpu_worker.py:772] Available KV cache memory: 30.87 GiB
+(EngineCore pid=8197) INFO 12-06 08:37:32 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8802 without CUDA graph memory profi
+(EngineCore pid=8197) INFO 12-06 08:37:32 [kv_cache_utils.py:1147] GPU KV cache size: 899,104 tokens, Maximum concurrency for 8,192 tokens per request: 109.75x
+(EngineCore pid=8197) INFO 12-06 08:37:41 [gpu_worker.py:1066] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.9, 35.54 GiB). Actual usage is 3.38 GiB for consumed memory (weights + non-torch), 1.3 GiB for pea
+(EngineCore pid=8197) INFO 12-06 08:37:42 [core.py:405] init engine (profile, create kv cache, warmup model) took 108.08 s (compilation: 36.09 s)
+(APIServer pid=8047) INFO 12-06 08:37:56 [loggers.py:335] Engine 000: Avg prompt throughput: 225.8 tokens/s, Avg generation throughput: 126.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 75.5%
+(APIServer pid=8047) INFO 12-06 08:38:06 [loggers.py:335] Engine 000: Avg prompt throughput: 70.1 tokens/s, Avg generation throughput: 193.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 82.2%
+#MJERI ucitavanje_s=146.1 peakRSS_stablo_MB=7046 peakRSS_glavni_MB=1601
+== logovi/06_server_zlatni_FP8.txt
+#CMD /content/g67/bin/vllm serve SmolLM3-3B-FP8-Dynamic --host 127.0.0.1 --port 8095 --max-model-len 8192 --gpu-memory-utilization 0.90 --tensor-parallel-size 1
+(EngineCore pid=6717) INFO 12-06 08:32:00 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, r
+(EngineCore pid=6717) INFO 12-06 08:32:07 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=6717) INFO 12-06 08:32:41 [gpu_worker.py:772] Available KV cache memory: 31.31 GiB
+(EngineCore pid=6717) INFO 12-06 08:32:41 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8896 without CUDA graph memory profi
+(EngineCore pid=6717) INFO 12-06 08:32:41 [kv_cache_utils.py:1147] GPU KV cache size: 456,016 tokens, Maximum concurrency for 8,192 tokens per request: 55.67x
+(EngineCore pid=6717) INFO 12-06 08:32:49 [gpu_worker.py:1066] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.9, 35.54 GiB). Actual usage is 3.38 GiB for consumed memory (weights + non-torch), 0.85 GiB for pe
+(EngineCore pid=6717) INFO 12-06 08:32:50 [core.py:405] init engine (profile, create kv cache, warmup model) took 43.23 s (compilation: 25.05 s)
+(APIServer pid=6569) INFO 12-06 08:33:05 [loggers.py:335] Engine 000: Avg prompt throughput: 229.9 tokens/s, Avg generation throughput: 129.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 75.6%
+(APIServer pid=6569) INFO 12-06 08:33:15 [loggers.py:335] Engine 000: Avg prompt throughput: 47.2 tokens/s, Avg generation throughput: 202.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 83.2%
+#MJERI ucitavanje_s=81.1 peakRSS_stablo_MB=4464 peakRSS_glavni_MB=1617
+
+### grep iz poglavlja 18 na logove poslužitelja
+== logovi/06_server_opterecenje_vllm.txt
+      4   warnings.warn(
+      1 /usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-zphq01ab'}
+      1 /usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-piyhqkdx'}
+      1 /usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-6ciq0dln'}
+      1 /usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-4v_t6w9t'}
+      1 (EngineCore pid=6101) WARNING 12-06 08:31:33 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=6101) WARNING 12-06 08:31:33 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=6101) WARNING 12-06 08:31:33 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=6101) WARNING 12-06 08:31:33 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=6101) WARNING 12-06 08:31:07 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=6101) INFO 12-06 08:31:27 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+      1 (EngineCore pid=6101) INFO 12-06 08:31:08 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 0.50 s
+      1 (EngineCore pid=6101) INFO 12-06 08:31:07 [backends.py:1187] [backbone] Dynamo bytecode transform time: 22.25 s
+      1 (EngineCore pid=6101) INFO 12-06 08:31:07 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/e7ccb527b0/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=6101) INFO 12-06 08:30:41 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+      1 (EngineCore pid=6101) INFO 12-06 08:30:40 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=6101) INFO 12-06 08:30:39 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_5d799ed47bab4ce3ad74dc9425f79be3 backend=nccl
+      1 (EngineCore pid=6101) INFO 12-06 08:30:38 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode
+      1 (EngineCore pid=5486) WARNING 12-06 08:30:10 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=5486) WARNING 12-06 08:30:10 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=5486) WARNING 12-06 08:30:10 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=5486) WARNING 12-06 08:30:10 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+      1 (EngineCore pid=5486) WARNING 12-06 08:29:44 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=5486) INFO 12-06 08:30:04 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+      1 (EngineCore pid=5486) INFO 12-06 08:29:45 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 0.48 s
+== logovi/06_server_zlatni_BF16.txt
+      1   warnings.warn(
+      1 /usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-hu8kd6e4'}
+      1 (EngineCore pid=7415) WARNING 12-06 08:34:09 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=7415) INFO 12-06 08:34:37 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+      1 (EngineCore pid=7415) INFO 12-06 08:34:18 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 8.82 s
+      1 (EngineCore pid=7415) INFO 12-06 08:34:09 [backends.py:1187] [backbone] Dynamo bytecode transform time: 13.54 s
+      1 (EngineCore pid=7415) INFO 12-06 08:34:09 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/f0bfba5afd/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=7415) INFO 12-06 08:33:51 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+      1 (EngineCore pid=7415) INFO 12-06 08:33:50 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=7415) INFO 12-06 08:33:49 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_8c9e93cfccfd4b3e8a812050c4bf3d85 backend=nccl
+      1 (EngineCore pid=7415) INFO 12-06 08:33:47 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1', speculative
+      1 (APIServer pid=7310) WARNING 12-06 08:35:20 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 7415
+      1 (APIServer pid=7310) WARNING 12-06 08:35:20 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+      1 (APIServer pid=7310) WARNING 12-06 08:34:41 [serving.py:291] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system promp
+      1 (APIServer pid=7310) WARNING 12-06 08:34:41 [model.py:1907] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM in
+== logovi/06_server_zlatni_FP8_kvfp8.txt
+      1   warnings.warn(
+      1 /usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-20m5ymgz'}
+      1 (EngineCore pid=8197) WARNING 12-06 08:36:16 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=8197) INFO 12-06 08:37:41 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+      1 (EngineCore pid=8197) INFO 12-06 08:36:34 [flashinfer.py:1106] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=flashinfer-native, kv_cache_dtype=torch.float8_e4m3fn, arch=sm80
+      1 (EngineCore pid=8197) INFO 12-06 08:36:28 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 11.56 s
+      1 (EngineCore pid=8197) INFO 12-06 08:36:16 [backends.py:1187] [backbone] Dynamo bytecode transform time: 22.00 s
+      1 (EngineCore pid=8197) INFO 12-06 08:36:16 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/eb79c47f04/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=8197) INFO 12-06 08:35:51 [cuda.py:508] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+      1 (EngineCore pid=8197) INFO 12-06 08:35:49 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=8197) INFO 12-06 08:35:48 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_d7446e0fe8e74d23a969275f53dcb4f6 backend=nccl
+      1 (EngineCore pid=8197) INFO 12-06 08:35:47 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode
+      1 (APIServer pid=8047) WARNING 12-06 08:38:16 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 8197
+      1 (APIServer pid=8047) WARNING 12-06 08:38:16 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+      1 (APIServer pid=8047) WARNING 12-06 08:37:46 [serving.py:291] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system promp
+      1 (APIServer pid=8047) WARNING 12-06 08:37:46 [model.py:1907] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM in
+      1 (APIServer pid=8047) WARNING 12-06 08:35:31 [interface.py:1469] Unknown vLLM environment variable detected: VLLM_DODATNO
+== logovi/06_server_zlatni_FP8.txt
+      1   warnings.warn(
+      1 /usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-ni8dvpby'}
+      1 (EngineCore pid=6717) WARNING 12-06 08:32:30 [backends.py:1081] Failed to read file <frozen _collections_abc>
+      1 (EngineCore pid=6717) INFO 12-06 08:32:50 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+      1 (EngineCore pid=6717) INFO 12-06 08:32:30 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 0.49 s
+      1 (EngineCore pid=6717) INFO 12-06 08:32:30 [backends.py:1187] [backbone] Dynamo bytecode transform time: 22.25 s
+      1 (EngineCore pid=6717) INFO 12-06 08:32:30 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/e7ccb527b0/rank_0_0/backbone for vLLM's torch.compile
+      1 (EngineCore pid=6717) INFO 12-06 08:32:04 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+      1 (EngineCore pid=6717) INFO 12-06 08:32:02 [base.py:125] Using Transformers modeling backend.
+      1 (EngineCore pid=6717) INFO 12-06 08:32:01 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_47269c17a55b4d9fafc5e4d0ef4951c1 backend=nccl
+      1 (EngineCore pid=6717) INFO 12-06 08:32:00 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode
+      1 (APIServer pid=6569) WARNING 12-06 08:33:23 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 6717
+      1 (APIServer pid=6569) WARNING 12-06 08:33:23 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+      1 (APIServer pid=6569) WARNING 12-06 08:32:54 [serving.py:291] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system promp
+      1 (APIServer pid=6569) WARNING 12-06 08:32:54 [model.py:1907] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM in

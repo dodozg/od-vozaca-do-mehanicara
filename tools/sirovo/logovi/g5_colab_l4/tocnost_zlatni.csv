@@ -1,0 +1,6 @@
+model,nacin,n,valjan_json,tocnost_polje,uredaj,kvar,dio,hitnost,cijeli,p50_s,p95_s
+Qwen3-8B-baza-Q4_K_M,shema,40,40,0.831,37,34,33,29,18,1.0,1.1
+Qwen3-8B-baza-Q4_K_M,prompt,40,40,0.787,37,30,30,29,15,1.0,1.1
+Qwen3-8B-LoRA-F16,shema,40,40,0.925,39,39,37,33,28,2.4,2.6
+Qwen3-8B-LoRA-Q4_K_M,shema,40,40,0.919,39,38,37,33,28,0.8,0.9
+Qwen3-8B-LoRA-Q4_K_M,prompt,40,40,0.919,39,38,37,33,28,0.8,0.9

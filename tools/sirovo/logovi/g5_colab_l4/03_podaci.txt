@@ -1,0 +1,11 @@
+podaci/train.jsonl: OK
+podaci/val.jsonl: OK
+podaci/zlatni.jsonl: OK
+podaci/sustav.txt: OK
+podaci/shema.json: OK
+skripte/l8_tocnost.py: OK
+skripte/posluzitelj.py: OK
+   240 podaci/train.jsonl
+    60 podaci/val.jsonl
+    40 podaci/zlatni.jsonl
+   340 total

@@ -1,0 +1,41 @@
+### naredba: /usr/bin/time -v v_llmc/bin/python fp8.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 4054.92it/s]
+2026-12-06T11:23:33.7652 | __init__ | WARNING - Disabling tokenizer parallelism due to threading conflict between FastTokenizer and Datasets. Set TOKENIZERS_PARALLELISM=false to suppress this warning.
+2026-12-06T11:23:36.3339 | reset | INFO - Compression lifecycle reset
+2026-12-06T11:23:36.3393 | from_modifiers | INFO - Creating recipe from modifiers
+Applying quantization config:   0%|          | 0/252 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 252/252 [00:00<00:00, 6658.51it/s]
+2026-12-06T11:23:36.4247 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+2026-12-06T11:23:36.4251 | IndependentPipeline | INFO - Inferred `DataFreePipeline` for `QuantizationModifier`
+2026-12-06T11:23:38.4333 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+Compressing model:   0%|          | 0/252 [00:00<?, ?it/s]Compressing model:   3%|▎         | 8/252 [00:00<00:03, 77.03it/s]Compressing model:   7%|▋         | 17/252 [00:00<00:02, 83.64it/s]Compressing model:  10%|█         | 26/252 [00:00<00:03, 73.73it/s]Compressing model:  13%|█▎        | 34/252 [00:00<00:03, 68.06it/s]Compressing model:  16%|█▋        | 41/252 [00:00<00:03, 68.03it/s]Compressing model:  19%|█▉        | 48/252 [00:00<00:03, 67.62it/s]Compressing model:  22%|██▏       | 55/252 [00:00<00:02, 67.58it/s]Compressing model:  25%|██▍       | 62/252 [00:00<00:02, 67.18it/s]Compressing model:  27%|██▋       | 69/252 [00:01<00:02, 66.46it/s]Compressing model:  30%|███       | 76/252 [00:01<00:02, 66.61it/s]Compressing model:  33%|███▎      | 83/252 [00:01<00:02, 66.95it/s]Compressing model:  36%|███▌      | 90/252 [00:01<00:02, 67.05it/s]Compressing model:  38%|███▊      | 97/252 [00:01<00:02, 67.20it/s]Compressing model:  41%|████▏     | 104/252 [00:01<00:02, 67.13it/s]Compressing model:  44%|████▍     | 111/252 [00:01<00:02, 67.38it/s]Compressing model:  47%|████▋     | 118/252 [00:01<00:01, 67.47it/s]Compressing model:  50%|████▉     | 125/252 [00:01<00:01, 67.46it/s]Compressing model:  52%|█████▏    | 132/252 [00:01<00:01, 66.97it/s]Compressing model:  55%|█████▌    | 139/252 [00:02<00:01, 66.53it/s]Compressing model:  58%|█████▊    | 146/252 [00:02<00:01, 66.89it/s]Compressing model:  61%|██████    | 153/252 [00:02<00:01, 67.12it/s]Compressing model:  63%|██████▎   | 160/252 [00:02<00:01, 67.14it/s]Compressing model:  66%|██████▋   | 167/252 [00:02<00:01, 67.33it/s]Compressing model:  69%|██████▉   | 174/252 [00:02<00:01, 67.22it/s]Compressing model:  72%|███████▏  | 181/252 [00:02<00:01, 67.47it/s]Compressing model:  75%|███████▍  | 188/252 [00:02<00:00, 67.53it/s]Compressing model:  77%|███████▋  | 195/252 [00:02<00:00, 67.23it/s]Compressing model:  80%|████████  | 202/252 [00:02<00:00, 66.44it/s]Compressing model:  83%|████████▎ | 209/252 [00:03<00:00, 66.64it/s]Compressing model:  86%|████████▌ | 216/252 [00:03<00:00, 66.73it/s]Compressing model:  88%|████████▊ | 223/252 [00:03<00:00, 66.72it/s]Compressing model:  91%|█████████▏| 230/252 [00:03<00:00, 66.78it/s]Compressing model:  94%|█████████▍| 237/252 [00:03<00:00, 66.70it/s]Compressing model:  97%|█████████▋| 244/252 [00:03<00:00, 66.64it/s]Compressing model: 100%|█████████▉| 251/252 [00:03<00:00, 66.66it/s]Compressing model: 100%|██████████| 252/252 [00:03<00:00, 67.24it/s]
+2026-12-06T11:23:42.4979 | _retie_embeddings | INFO - Re-tied input/output embeddings; saving a single shared table.
+/content/g67/v_llmc/lib/python3.13/site-packages/transformers/modeling_utils.py:3430: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+  warnings.warn(
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:08<00:00,  8.67s/it]Writing model shards: 100%|██████████| 1/1 [00:08<00:00,  8.67s/it]
+2026-12-06T11:23:51.4489 | resave_config | INFO - Resaved original config with patched fields to SmolLM3-3B-FP8-Dynamic/config.json
+Dispatching model:   0%|          | 0/475 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 475/475 [00:00<00:00, 17434.21it/s]
+	Command being timed: "v_llmc/bin/python fp8.py"
+	User time (seconds): 13.56
+	System time (seconds): 4.65
+	Percent of CPU this job got: 63%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:28.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10107172
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 56
+	Minor (reclaiming a frame) page faults: 1015214
+	Voluntary context switches: 9859
+	Involuntary context switches: 142
+	Swaps: 0
+	File system inputs: 9112
+	File system outputs: 6558088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+### 04_fp8: izlazni kod 0, trajanje 29 s, najveći VRAM (nvidia-smi -l 5) 1601 MiB

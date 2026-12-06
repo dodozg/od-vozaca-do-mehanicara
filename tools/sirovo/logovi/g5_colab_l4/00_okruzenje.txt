@@ -1,0 +1,27 @@
+### datum (UTC)
+Sat Dec  5 06:43:16 PM UTC 2026
+
+### kartica
+name, memory.total [MiB], driver_version, compute_cap
+NVIDIA L4, 23034 MiB, 580.82.07, 8.9
+
+### procesor
+CPU(s):                                  12
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+
+### RAM (MB)
+               total        used        free      shared  buff/cache   available
+Mem:           54229        2008        2278           4       50579       52220
+Swap:              0           0           0
+
+### disk
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         236G   33G  203G  14% /
+
+### python
+Python 3.13.16
+
+### cmake, nvcc
+cmake version 3.31.10
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0

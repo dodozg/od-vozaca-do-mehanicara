@@ -1,0 +1,71 @@
+{
+ "koraka_s_gubitkom": 90,
+ "gubitak_prvi_zadnji": [
+  "0.1206",
+  "0.0001141"
+ ],
+ "eval": [
+  {
+   "eval_loss": "0.2058",
+   "epoch": 0
+  },
+  {
+   "eval_loss": "0.09846",
+   "epoch": "0.2667"
+  },
+  {
+   "eval_loss": "0.02097",
+   "epoch": "0.5333"
+  },
+  {
+   "eval_loss": "0.01096",
+   "epoch": "0.8"
+  },
+  {
+   "eval_loss": "0.007094",
+   "epoch": "1.067"
+  },
+  {
+   "eval_loss": "0.008727",
+   "epoch": "1.333"
+  },
+  {
+   "eval_loss": "0.01112",
+   "epoch": "1.6"
+  },
+  {
+   "eval_loss": "0.01168",
+   "epoch": "1.867"
+  },
+  {
+   "eval_loss": "0.0129",
+   "epoch": "2.133"
+  },
+  {
+   "eval_loss": "0.01447",
+   "epoch": "2.4"
+  },
+  {
+   "eval_loss": "0.01357",
+   "epoch": "2.667"
+  },
+  {
+   "eval_loss": "0.01408",
+   "epoch": "2.933"
+  },
+  {
+   "eval_loss": "0.01368",
+   "epoch": "3"
+  }
+ ],
+ "kraj": {
+  "train_runtime": "632.6",
+  "train_samples_per_second": "1.138",
+  "train_steps_per_second": "0.142",
+  "train_loss": "0.01852",
+  "memory/max_active (GiB)": "5.92",
+  "memory/max_allocated (GiB)": "5.92",
+  "memory/device_reserved (GiB)": "7.15",
+  "epoch": "3"
+ }
+}

@@ -1812,3 +1812,152 @@ Iz logova (`03_probni.txt`, `04_trening.txt`):
 Izvor: `03_probni_gubitak.json`, `04_trening_gubitak.json`, `05_sazetak.json`.
 
 Adapter `izlaz/adapter`: 174655536 B, 504 tenzora, svi `F32`. Spojeni model `izlaz/spojeno` (`save_method="merged_16bit"`): 5 datoteka, ukupno 16381516776 B, 399 tenzora, svi `BF16`; `config.json` ima `torch_dtype: bfloat16`, `dtype` je `null`, `quantization_config` nema. Log javlja `Detected local model directory: /content/g4/modeli/baza` i `Unsloth: Merge process complete.` Vrijednosti tenzora nisu uspoređene s bazom, pa nije provjereno jesu li spojene na izvorne BF16 težine ili na težine vraćene iz NF4. `free -m` prije i poslije skripte: 52237 i 52217 MB dostupno; vrh RAM-a nije mjeren.
+
+## Dopuna (5. 12. 2026.): cijeli lanac u Colabu (poglavlja 16 i 19)
+
+**Status: IZVEDENO.** Lanac iz razine 2 poglavlja 16 pokrenut je s pravim QLoRA treningom na unajmljenoj kartici NVIDIA L4 u Google Colabu: YAML za Axolotl iz poglavlja 16 (Qwen3-8B), `axolotl merge-lora`, pretvorba u F16 GGUF i kvantizacija u Q4_K_M llama.cppom b12110, ista pretvorba za bazu bez treninga, zatim zlatni skup skriptom `l8_tocnost.py` kroz `llama-server` na kartici.
+
+Bilježnica: `prilozi/vjezbe_gpu/g5_cijeli_lanac.ipynb` (generator `tools/colab/napravi_g5.py`, koji YAML čita izravno iz poglavlja). Logovi: `tools/sirovo/logovi/g5_colab_l4/`.
+
+| Stavka | Vrijednost | Izvor |
+|---|---|---|
+| Kartica | NVIDIA L4, 23034 MiB, compute capability 8.9, upravljački program 580.82.07 | `00_okruzenje.txt` |
+| Procesor, RAM | Intel Xeon @ 2.20GHz, 12 vCPU; 54229 MB | `00_okruzenje.txt` |
+| Model | Qwen/Qwen3-8B, revizija `b968826d9c46dd6066d109eabc6255188de91218` | `03_model.txt` |
+| Podaci i skripte | `train.jsonl` (240), `val.jsonl` (60), `zlatni.jsonl` (40), `sustav.txt`, `shema.json`, `l8_tocnost.py`, `posluzitelj.py` iz commita `40a10fd`, SHA256 provjeren | `03_podaci.txt` |
+| Paketi | axolotl 0.21.1, transformers 5.20.1, peft 0.21.2, trl 1.14.1, accelerate 1.15.0, bitsandbytes 0.50.2, torch 2.14.1+cu130 | `02_inacice.txt`, `inacice.txt` |
+| llama.cpp | oznaka b12110 (commit `cd959ba`), izgrađen s CUDA-om, 700 s | `01_llama_commit.txt`, `07_verzija.txt`, `00_nalazi.txt` |
+
+Instalacija Axolotla: `pip` je opet pao na `zstandard==0.22.0` (izlazni kod 1, 17 s), a `uv` uz `zstandard==0.23.0` prošao je za 9 s, kao u dopuni za Axolotl i Unsloth.
+
+| Naredba | Izlazni kod | Trajanje | Vrh VRAM-a |
+|---|---:|---:|---:|
+| `axolotl train kvaka.yml` (90 koraka) | 0 | 764 s | 8344 MiB |
+| `axolotl merge-lora kvaka.yml --lora-model-dir=izlaz/kvaka-qlora` | 0 | 88 s | 16482 MiB |
+| `convert_hf_to_gguf.py` spojenog modela, `--outtype f16` | 0 | 132 s | 0 MiB |
+| `llama-quantize` u Q4_K_M, spojeni model | 0 | 192 s | 3 MiB |
+| `convert_hf_to_gguf.py` baze, `--outtype f16` | 0 | 137 s | 0 MiB |
+| `llama-quantize` u Q4_K_M, baza | 0 | 188 s | 3 MiB |
+| `l8_tocnost.py`, baza Q4_K_M (oba načina) | 0 | 89 s | 5956 MiB |
+| `l8_tocnost.py`, LoRA F16 (`--nacini shema`) | 0 | 135 s | 15950 MiB |
+| `l8_tocnost.py`, LoRA Q4_K_M (oba načina) | 0 | 84 s | 5956 MiB |
+
+Trening (`06_sazetak_treninga.json`, `04_trening.txt`): `train_runtime` 632.6 s, `train_loss` 0.01852, gubitak na koraku 1 / 90: 0.1206 / 0.0001141. Validacijski gubitak (60 primjera, 13 evaluacija): 0.2058 prije prvog koraka, najmanji 0.007094 na epohi 1.067, zadnji 0.01368. U prvom treningu s istim YAML-om (dopuna za Axolotl i Unsloth) zadnji je bio 0.005904. Axolotlove brojke memorije: `memory/max_allocated` do 7.61 GiB, u završnom sažetku 5.92 GiB. Spojen je završni adapter (`izlaz/kvaka-qlora`, 174655536 B); međutočke 45, 60, 75 i 90 nisu provjerene zlatnim skupom.
+
+Spojeni model (`05_spojeno.txt`): `model.safetensors` 16381517208 B, uz `chat_template.jinja` (4168 B).
+
+GGUF datoteke (`08_gguf.txt`):
+
+| Datoteka | Bajtova |
+|---|---:|
+| `kvaka-F16.gguf` | 16388043712 |
+| `kvaka-Q4_K_M.gguf` | 5027783616 |
+| `baza-F16.gguf` | 16388044256 |
+| `baza-Q4_K_M.gguf` | 5027784160 |
+
+U oba loga pretvorbe stoji `INFO:gguf.vocab:Setting chat_template to ...`. Ključ `tokenizer.chat_template` u sve četiri datoteke ima 4168 znakova i SHA256 koji počinje s `a55ee1b1660128b7`, jednak datoteci `chat_template.jinja` spojenog modela.
+
+Zlatni skup: `llama-server -c 8192 -t 4 -np 1 --reasoning off` (skripta uz `--no-rea`), sistemska poruka `sustav.txt`, temperatura 0, `seed` 1, svi slojevi na kartici (`tocnost_zlatni.csv`):
+
+| Model | Način | Valjan JSON | Točnost | uredaj | kvar | dio | hitnost | Cijeli | p50 | p95 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| baza Q4_K_M | shema | 40 | 0.831 | 37 | 34 | 33 | 29 | 18 | 1.0 s | 1.1 s |
+| baza Q4_K_M | prompt | 40 | 0.787 | 37 | 30 | 30 | 29 | 15 | 1.0 s | 1.1 s |
+| LoRA F16 | shema | 40 | 0.925 | 39 | 39 | 37 | 33 | 28 | 2.4 s | 2.6 s |
+| LoRA Q4_K_M | shema | 40 | 0.919 | 39 | 38 | 37 | 33 | 28 | 0.8 s | 0.9 s |
+| LoRA Q4_K_M | prompt | 40 | 0.919 | 39 | 38 | 37 | 33 | 28 | 0.8 s | 0.9 s |
+
+Učitavanje modela u `llama-server`: 11.9 s (baza Q4_K_M), 40.2 s (LoRA F16), 16.5 s (LoRA Q4_K_M).
+
+Preklapanje: nijedan od 40 tekstova iz `zlatni.jsonl` ne pojavljuje se doslovno u `train.jsonl` ni u `val.jsonl` (provjera podnizom, 6. 12. 2026.). Slični zapisnici nisu traženi.
+
+## Dopuna (5. i 6. 12. 2026.): FP8 i vLLM u Colabu (poglavlje 18)
+
+**Status: IZVEDENO, djelomično.** Recept za FP8 i naredba `vllm serve` iz poglavlja 18 pokrenuti su doslovno, zlatni skup i test opterećenja skriptama iz knjige, na tri unajmljene kartice u Google Colabu. Na L4 vLLM se nije pokrenuo (niže), pa za L4 postoje samo FP8 recept, redak o jezgri i usporedba kroz `llama-server`.
+
+Bilježnica: `prilozi/vjezbe_gpu/g6_g7_fp8_vllm.ipynb` (generator `tools/colab/napravi_g67.py`, koji recept, naredbu i `grep` čita izravno iz poglavlja). Logovi: `tools/sirovo/logovi/g67_colab_l4/`, `g67_colab_a100/` i `g67_colab_t4/`.
+
+| Stavka | L4 (5. 12.) | A100 (6. 12.) | T4 (6. 12.) |
+|---|---|---|---|
+| Kartica | NVIDIA L4, 23034 MiB, 8.9 | A100-SXM4-40GB, 40960 MiB, 8.0 | Tesla T4, 15360 MiB, 7.5 |
+| Procesor, RAM | 12 vCPU, 54229 MB | 12 vCPU, 85477 MB | 8 vCPU, 52214 MB (High-RAM) |
+
+Upravljački program 580.82.07, Python 3.13.16. Model `HuggingFaceTB/SmolLM3-3B`, revizija `a07cc9a04f16550a088caea529712d1d335b0ac1`, preuzet bez tokena. Dva okruženja kroz `uv` (`02_inacice.txt`): llmcompressor 0.15.0 uz compressed-tensors 0.20.1, transformers 5.21.0 i torch 2.14.1+cu130; vllm 0.33.0 uz compressed-tensors 0.17.0, transformers 5.20.2, torch 2.14.0+cu130 i flashinfer-python 0.7.2.post1.
+
+### Recept za FP8
+
+| Kartica | Trajanje (`time -v`) | Vrh RAM-a procesa | Vrh VRAM-a |
+|---|---:|---:|---:|
+| L4 | 30.28 s | 10084316 kB | 1704 MiB |
+| A100 | 22.15 s | 10156492 kB | 1984 MiB |
+| T4 | 28.52 s | 10107172 kB | 1601 MiB |
+
+Na sve tri kartice log javlja `Inferred DataFreePipeline for QuantizationModifier` i `Re-tied input/output embeddings; saving a single shared table`. Mapa `SmolLM3-3B-FP8-Dynamic` ima 3357303697 B (izvorni snapshot 6167865576 B), `model.safetensors` 3340085616 B. `quantization_config`: `float-quantized`, težine 8 bita po kanalu, aktivacije 8 bita dinamički po tokenu, `ignore: ["lm_head"]`, `kv_cache_scheme: null` (`04_fp8_rezultat.txt`).
+
+### `vllm serve` iz poglavlja
+
+Na L4 (prvo pokretanje) poslužitelj nije postao spreman ni nakon 115 s. Log: `Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8`, `Model loading took 3.17 GiB`, a zatim `FileNotFoundError` u `flashinfer/jit/cpp_ext.py` (`run_ninja`): program `ninja` iz okruženja vLLM-a nije bio na putanji. Isti kvar zaustavio je svih pet pokretanja vLLM-a u tom runtimeu. Popravak za A100 i T4: `ninja` na putanji i `CUDA_HOME=/usr/local/cuda` (bilježnica, commit `a2e7c65`).
+
+| Mjera | A100 | T4 |
+|---|---:|---:|
+| spreman nakon | 250 s | 175 s |
+| `nvidia-smi` dok miruje | 36512 MiB | 13175 MiB |
+| `Model loading took` | 3.16 GiB | 3.16 GiB |
+| `Available KV cache memory` | 31.24 GiB | 8.81 GiB |
+| `GPU KV cache size` | 454960 tokena | 128272 tokena |
+| pažnja | FLASH_ATTN | TRITON_ATTN |
+
+Na T4 log javlja `Your device 'Tesla T4' (with compute capability 7.5) doesn't support torch.bfloat16. Falling back to torch.float16 for compatibility.` i `FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back.` Ni na A100 ni na T4 nema retka `Selected ... LinearKernel` ni retka koji spominje FP8 jezgru, `fallback` ili `marlin` u vezi s FP8 (`05_vllm_knjiga.txt`, `05_grep.txt`).
+
+Odgovor na pitanje o tri dijela perilice (60 tokena, `finish_reason: length`): na A100 smislen engleski popis; na T4 `other other other ...` (`05_provjere.txt`).
+
+HTTP kodovi uz `--api-key` (`05_provjere.txt`), jednako na A100 i T4: `/v1/models` bez ključa 401, s ključem 200; `/invocations` bez ključa 200 s odgovorom modela; `/metrics` bez ključa 200. Broj redaka na `/metrics`: `vllm:time_to_first_token_seconds` 26, `vllm:inter_token_latency_seconds` 23, `vllm:generation_tokens_total` 1, `vllm:kv_cache_usage_perc` 1, `vllm:num_requests_waiting` 3, `vllm:e2e_request_latency_seconds` 25, `vllm:num_requests_swapped` 0.
+
+### Zlatni skup i opterećenje kroz vLLM
+
+`l8_tocnost.py` i `l11_opterecenje.py` su doslovni; `posluzitelj.py` je zamijenjen modulom istog sučelja koji pokreće `vllm serve` (`-c` postaje `--max-model-len`, `-t`, `-np`, `--reasoning` i `--no-kv-unified` se izostavljaju, `--reasoning off` postaje `chat_template_kwargs: {"enable_thinking": false}`). `mjeri.py` je zamijenjen inačicom za Linux koja zbraja VmRSS cijelog stabla procesa. Datoteke su u logovima (`posluzitelj.py`, `mjeri.py`).
+
+Zlatni skup, A100 (`tocnost_zlatni.csv`):
+
+| Model | Način | Valjan JSON | Točnost | uredaj | kvar | dio | hitnost | Cijeli | p50 | p95 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| FP8 | shema | 40 | 0.269 | 21 | 4 | 3 | 15 | 0 | 0.2 s | 0.3 s |
+| FP8 | prompt | 2 | 0.019 | 1 | 1 | 1 | 0 | 0 | 0.4 s | 0.4 s |
+| BF16 | shema | 40 | 0.306 | 25 | 5 | 4 | 15 | 0 | 0.3 s | 0.4 s |
+| BF16 | prompt | 3 | 0.013 | 1 | 0 | 0 | 1 | 0 | 0.6 s | 0.6 s |
+| FP8, KV FP8 | shema | 40 | 0.244 | 15 | 5 | 5 | 14 | 0 | 0.3 s | 0.3 s |
+| FP8, KV FP8 | prompt | 2 | 0.006 | 1 | 0 | 0 | 0 | 0 | 0.5 s | 0.5 s |
+
+S `--kv-cache-dtype fp8 --kv-cache-dtype-skip-layers sliding_window` na A100: `Using fp8 data type to store kv cache ... it may cause accuracy drop without a proper scaling factor`, pažnja FLASHINFER, `GPU KV cache size: 899,104 tokens`, učitavanje 146.1 s (FP8 bez toga 81.1 s).
+
+Zlatni skup, T4: BF16 (izvršen u FP16) shema 0.306 (25, 5, 4, 15), prompt 0.013, p95 2.6 s i 4.1 s. FP8: prvi zahtjev sa shemom vratio je HTTP 500 (`grammar rejected tokens [0]`, `EngineDeadError`, `06_server_zlatni_FP8.txt`). FP8 uz KV FP8: vLLM se ne pokreće, `ValueError: FP8 KV cache is not supported by the Triton attention backend on Tesla T4 (compute capability 7.5); native FP8 (fp8e4nv) requires SM89+.`
+
+Opterećenje, FP8, zahtjevi od 48 tokena (`opterecenje_vllm_FP8.csv`). Stupac `parallel` je vrijednost iz skripte, koju vLLM ne koristi; svaka vrijednost je novo pokretanje s istim postavkama.
+
+| Kartica | parallel | Klijenti | TTFT p50 | Lat. p95 | Po klijentu tok/s | Ukupno tok/s |
+|---|---:|---:|---:|---:|---:|---:|
+| A100 | 1 | 1 | 3.03 s | 3.27 s | 202.26 | 27.27 |
+| A100 | 1 | 4 | 2.62 s | 2.89 s | 192.72 | 121.86 |
+| A100 | 2 | 2 | 0.09 s | 0.36 s | 188.2 | 307.03 |
+| A100 | 2 | 4 | 0.05 s | 0.28 s | 204.87 | 702.07 |
+| A100 | 4 | 4 | 0.09 s | 0.35 s | 197.36 | 626.89 |
+| A100 | 4 | 8 | 0.05 s | 0.28 s | 199.52 | 1349.43 |
+| A100 | 4, `--no-kv-unified` | 4 | 0.10 s | 0.35 s | 198.32 | 623.81 |
+
+Na T4 isti test prošao je (izlazni kod 0) s ukupno 16.95 do 338.51 tok/s, ali model je davao besmislicu, a skripta odgovore ne čita. Brojke su u `g67_colab_t4/opterecenje_vllm_FP8.csv`. U prvom pokretanju na obje kartice log javlja `Triton kernel JIT compilation during inference` za jezgre uzorkovanja, a na T4 i za jezgru pažnje.
+
+### `llama-server` sa SmolLM3 Q8_0 (L4)
+
+Isti runtime kao bilježnica g5 (llama.cpp b12110 s CUDA-om). `convert_hf_to_gguf.py --outtype q8_0` izravno iz snapshota: 66 s, 326 tenzora. `l11_opterecenje.py` i `l8_tocnost.py` doslovno (`opterecenje_llama_Q8_0.csv`, `tocnost_zlatni.csv`):
+
+| parallel | Klijenti | n_ctx po slotu | TTFT p50 | Lat. p95 | Po klijentu tok/s | Ukupno tok/s |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 8192 | 0.05 s | 0.74 s | 68.06 | 65.44 |
+| 1 | 4 | 8192 | 2.19 s | 2.88 s | 68.19 | 66.65 |
+| 2 | 2 | 4096 | 0.07 s | 0.82 s | 62.59 | 117.43 |
+| 2 | 4 | 4096 | 0.87 s | 1.62 s | 62.77 | 118.71 |
+| 4 | 4 | 2048 | 0.12 s | 0.96 s | 57.83 | 204.93 |
+| 4 | 8 | 2048 | 1.0 s | 1.81 s | 58.11 | 211.9 |
+| 4, `--no-kv-unified` | 4 | 2048 | 0.12 s | 0.96 s | 58.21 | 205.9 |
+
+Zlatni skup: shema 0.319 (26, 5, 5, 15), valjan JSON 40/40, p95 0.9 s; prompt 0.006, valjan JSON 3/40. Na laptopu (poglavlje 12) SmolLM3 Q8_0 sa shemom imao je istih 0.319 i iste brojeve po poljima. Vrh VRAM-a 4014 do 4016 MiB.

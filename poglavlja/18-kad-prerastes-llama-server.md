@@ -145,9 +145,18 @@ vllm serve ./SmolLM3-3B-FP8-Dynamic \
   --api-key "$VLLM_API_KEY"
 ```
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer traži GPU i Linux. Zastavice su prepisane iz dokumentacije. Provjeri inačicu alata.
-:::
+Naredba je pokrenuta doslovno, s vLLM-om 0.33.0, na unajmljenim karticama u Google Colabu (bilježnica `prilozi/vjezbe_gpu/g6_g7_fp8_vllm.ipynb`). Na kartici L4, 5. 12. 2026., poslužitelj se nije pokrenuo. FlashInfer, biblioteka jezgri koju vLLM koristi, pri prvom pokretanju sam prevodi jezgre i za to traži programe `ninja` i `nvcc`. `ninja` nije bio na putanji, pa je pokretanje stalo s `FileNotFoundError`. Kad je dodan, uz `CUDA_HOME=/usr/local/cuda`, poslužitelj se 6. 12. 2026. javio spremnim nakon 250 s na kartici A100 (40 GB) i nakon 175 s na kartici T4 (16 GB). Veći dio tog vremena odlazi na torch.compile i hvatanje CUDA grafova. Sljedeća pokretanja istog modela na A100 trajala su 78 do 95 s.
+
+`nvidia-smi` dok poslužitelj miruje pokazuje 36 512 od 40 960 MiB na A100 i 13 175 od 15 360 MiB na T4, a model ima 3,4 GB. Pravi raspored piše u logu vLLM-a, ovdje s A100:
+
+```text
+Model loading took 3.16 GiB memory and 9.804884 seconds
+Available KV cache memory: 31.24 GiB
+GPU KV cache size: 454,960 tokens, Maximum concurrency for
+  8,192 tokens per request: 55.54x
+```
+
+Model je zauzeo 3,16 GiB, a gotovo sve ostalo do 90 % kartice vLLM je unaprijed uzeo za KV cache: 31,24 GiB, dovoljno za 454 960 tokena ili 55 zahtjeva pune duljine istodobno. Na T4 to je 8,81 GiB i 128 272 tokena. Kod vLLM-a `nvidia-smi` dakle pokazuje koliko je dopušteno uzeti, a ne koliko modelu treba.
 
 | Zastavica | Značenje |
 |:---|:-----|
@@ -170,7 +179,7 @@ GGUF iz poglavlja 11 građen je za llama.cpp. Kartice imaju vlastite formate koj
 | NVFP4 | 4, oko 4,5 sa skalama | NVIDIA Blackwell ili noviji | ModelOpt, LLM Compressor | da |
 | MXFP8 | 8, grupe od 32 | novije NVIDIA, provjeri | ModelOpt | provjeri za shemu |
 
-Stanje u studenom 2026. Podršku po karticama provjeri u tablici na docs.vllm.ai, koja za FP8 W8A8 navodi i AMD.
+Stanje u studenom 2026. Podršku po karticama provjeri u tablici na docs.vllm.ai, koja za FP8 W8A8 navodi i AMD. Na starijim karticama FP8 model iz ovog poglavlja ponašao se različito: na A100 (Ampere) radi bez upozorenja, a na T4 (Turing) daje besmislicu (odjeljak „Zamka”).
 
 **Kalibracija** znači da kvantizator kroz model pusti uzorak tvojih podataka i iz njega odredi skale. `FP8_DYNAMIC` je ne treba jer se težine zaokružuju bez podataka, a aktivacije se kvantiziraju u hodu za svaki token.
 
@@ -185,7 +194,7 @@ vLLM ima GGUF na popisu formata, pa pitanje ima smisla. Dokumentacija podršku o
 ### Recept za FP8
 
 ::: {.vjezba}
-**Vježba: FP8 model i posluživanje** `najam GPU-a` · VRAM 8 GB · disk 15 GB · 30 min
+**Vježba: FP8 model i posluživanje** `najam GPU-a` · RAM 12 GB · VRAM 2 GB · disk 15 GB · 30 min
 
 Instalacija je `pip install llmcompressor`. Recept prati primjer iz repozitorija LLM Compressora:
 
@@ -212,9 +221,50 @@ tokenizer.save_pretrained(SAVE_DIR)
 Zatim mapu posluži naredbom iz prethodnog odjeljka, pusti zlatni skup iz poglavlja 12 i ponovi test opterećenja na istoj kartici.
 :::
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer traži GPU. Izvorni primjer koristi zaključanu Llamu 3 8B, a ovdje ju je zamijenio SmolLM3, što nije isprobano; RAM, disk i vrijeme u oznaci vježbe samo su procjena. Provjeri inačicu alata (llmcompressor 0.15.0 na PyPI-ju, studeni 2026.).
-:::
+Recept je pokrenut doslovno, s llmcompressorom 0.15.0, na karticama L4, A100 i T4. Na svima je trajao 22 do 30 s, uz vrh RAM-a procesa od 9,6 do 9,7 GiB i vrh VRAM-a od 1601 do 1984 MiB. Posao je dakle u RAM-u, a ne na kartici, pa oznaka vježbe sad traži RAM 12 GB i VRAM 2 GB. Disk i ukupno trajanje vježbe nisu mjereni. LLM Compressor sam je izabrao `DataFreePipeline`, jer `FP8_DYNAMIC` ne treba kalibraciju. Mapa ima 3 357 303 697 B, a izvorni model 6 167 865 576 B (54 %, izračun), jer `lm_head` i embeddingi ostaju u BF16.
+
+LLM Compressor i vLLM traže različite inačice istih paketa (compressed-tensors 0.20.1 prema 0.17.0, transformers 5.21.0 prema 5.20.2), pa ih instaliraj u zasebna okruženja.
+
+### Rezultat vježbe
+
+Zlatni skup i test opterećenja pokrenuti su skriptama `l8_tocnost.py` i `l11_opterecenje.py` bez izmjene. Zamijenjen je samo pomoćni modul `posluzitelj.py`, koji umjesto `llama-servera` pokreće `vllm serve` s istim modelom i `--max-model-len 8192`. vLLM nema slotove, pa zastavicu `-np` iz skripte zanemaruje.
+
+Zlatni skup na A100, 6. 12. 2026., način `shema`, temperatura 0:
+
+| Model | Točnost | `uredaj`/`kvar`/`dio`/`hitnost` | p95 |
+|---|---:|---|---:|
+| BF16, izvorni | 30,6 % (49/160) | 25/5/4/15 | 0,4 s |
+| FP8 | 26,9 % (43/160) | 21/4/3/15 | 0,3 s |
+| FP8, uz FP8 KV cache | 24,4 % (39/160) | 15/5/5/14 | 0,3 s |
+
+JSON je valjan 40/40 u svakom retku, a nijedan zapisnik nije točan cijeli. Bez sheme rezultat pada na 0,6 do 1,9 % jer SmolLM3 izmišlja vlastiti oblik JSON-a. Po Kvakinu pravilu iz poglavlja 12, najviše 5 polja ukupno i 3 po polju, FP8 na A100 ne prolazi: gubi 6 polja, od toga 4 u polju `uredaj`. Model je slab za ovaj posao, pa je to pokus na malom modelu, a ne preporuka. Na kartici L4, koja ima izvorne FP8 jezgre, zlatni skup kroz vLLM nije izmjeren.
+
+Na T4 izvorni BF16 model radi u FP16, jer kartica nema BF16 (vLLM to javlja upozorenjem), i daje istih 30,6 %, s istim brojem po poljima kao na A100. Isti SmolLM3 u GGUF-u Q8_0 kroz `llama-server` na kartici L4 daje 31,9 %, s brojevima po poljima 26/5/5/15, točno kao na laptopu u poglavlju 12. Brzina se mijenja s karticom, a točnost istog modela kroz isti poslužitelj ne mijenja se.
+
+Test opterećenja na A100, FP8, zahtjevi od 48 tokena. Svako pokretanje je novi poslužitelj s istim postavkama:
+
+| Pokretanje | Klijenata | TTFT p50 | Latencija p95 | Po klijentu tok/s | Ukupno tok/s |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 3,03 s | 3,27 s | 202,3 | 27,3 |
+| 1 | 4 | 2,62 s | 2,89 s | 192,7 | 121,9 |
+| 2 | 2 | 0,09 s | 0,36 s | 188,2 | 307,0 |
+| 2 | 4 | 0,05 s | 0,28 s | 204,9 | 702,1 |
+| 3 | 4 | 0,09 s | 0,35 s | 197,4 | 626,9 |
+| 3 | 8 | 0,05 s | 0,28 s | 199,5 | 1349,4 |
+
+Brzina po klijentu ostaje oko 200 tok/s i s osam klijenata, pa ukupna raste s njihovim brojem, do 1349,4 tok/s. U prvom pokretanju prvi token čekao je oko 3 s. Uzrok nije izmjeren, a log tada javlja da Triton prevodi jezgre usred rada (`Triton kernel JIT compilation during inference`). Zato prvo pokretanje ne uzimaj kao mjeru i prije mjerenja pošalji nekoliko zahtjeva za zagrijavanje.
+
+Za usporedbu, `llama-server` sa SmolLM3 Q8_0 na kartici L4, 5. 12. 2026.:
+
+| `-np` | Klijenata | TTFT p50 | Latencija p95 | Po klijentu tok/s | Ukupno tok/s |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 0,05 s | 0,74 s | 68,1 | 65,4 |
+| 1 | 4 | 2,19 s | 2,88 s | 68,2 | 66,7 |
+| 2 | 4 | 0,87 s | 1,62 s | 62,8 | 118,7 |
+| 4 | 4 | 0,12 s | 0,96 s | 57,8 | 204,9 |
+| 4 | 8 | 1,00 s | 1,81 s | 58,1 | 211,9 |
+
+Ovdje se vidi ista slika kao na laptopu: slotovi skraćuju čekanje, a ukupnu brzinu ograničava njihov broj. Kartice i formati nisu isti (A100 i FP8 prema L4 i Q8_0), pa ove dvije tablice ne kažu koji je poslužitelj brži. Poštena usporedba traži istu karticu, a ta nije izmjerena.
 
 ## FP8 za KV cache
 
@@ -238,11 +288,23 @@ vllm serve ./model --kv-cache-dtype fp8 \
   --kv-cache-dtype-skip-layers sliding_window
 ```
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer traži GPU. Provjeri inačicu alata.
-:::
+Obje zastavice isprobane su na A100 i T4, uz FP8 model i ostale zastavice iz ovog poglavlja, 6. 12. 2026. Na A100 vLLM ispisuje:
 
-KV cache u FP8 mijenja brojke s kojima pažnja računa, pa i on može promijeniti odgovore. Nakon njega ponovi zlatni skup.
+```text
+Using fp8 data type to store kv cache. It reduces the GPU memory
+footprint and boosts the performance. Meanwhile, it may cause
+accuracy drop without a proper scaling factor
+```
+
+KV cache tada prima 899 104 tokena umjesto 454 960, gotovo dvostruko (1,98 puta, izračun). Pažnja prelazi s FlashAttentiona na FlashInfer, koji pri prvom pokretanju prevodi nove jezgre, pa je poslužitelj bio spreman nakon 146 s umjesto 81 s. Na T4 vLLM se ne pokreće i jasno kaže zašto:
+
+```text
+ValueError: FP8 KV cache is not supported by the Triton attention
+backend on Tesla T4 (compute capability 7.5); native FP8 (fp8e4nv)
+requires SM89+. Re-run with --kv-cache-dtype float16.
+```
+
+KV cache u FP8 mijenja brojke s kojima pažnja računa, pa i on može promijeniti odgovore. Na A100 je to izmjereno: zlatni skup pada s 43 na 39 polja, a polje `uredaj` s 21 na 15 (rezultat vježbe gore). Model nema kalibrirane skale za KV cache (`kv_cache_scheme` u `config.json` je `null`). Nakon ove promjene ponovi zlatni skup.
 
 ## Zamka: model radi, a sporiji put je tih
 
@@ -257,8 +319,28 @@ grep -iE "warn|fallback|marlin|backend" vllm.log
 ```
 
 ::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer traži GPU, pa ni točan tekst upozorenja nije viđen. Riječi u `grep` su polazište. Provjeri inačicu alata.
+Autor primjer s NVFP4 nije pokrenuo jer traži karticu Blackwell, pa ni tekst tog upozorenja nije viđen. Isti obrazac izmjeren je s FP8 modelom, niže.
 :::
+
+FP8 model iz ovog poglavlja pokrenut je naredbom iz odjeljka „Naredba” na tri kartice, s vLLM-om 0.33.0, 5. i 6. 12. 2026. Izvorne FP8 jezgre ima samo L4:
+
+| Kartica | Redak o jezgri u logu | Što se dogodilo |
+|---|---|---|
+| L4 (Ada) | `Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8` | jezgra izabrana, a poslužitelj je zatim stao zbog FlashInfera (odjeljak „Naredba”) |
+| A100 (Ampere) | nema | model radi, odgovori imaju smisla, upozorenja nema |
+| T4 (Turing) | nema | model se učita, a odgovara besmislicom; uz JSON shemu sruši poslužitelj |
+
+Na A100 i T4 nijedan redak u logu ne spominje `fallback` ni `marlin`, ni FP8 jezgru. `grep` iz primjera nalazi retke o pažnji (`backend`) i upozorenja o drugim stvarima, na T4 i to da kartica nema BF16, pa vLLM prelazi na FP16. Jedini trag je da redak `Selected … LinearKernel` nedostaje. Kojim putem vLLM tada računa, iz loga se ne vidi.
+
+Na T4 je opasnost veća od sporosti. Na pitanje o dijelovima perilice FP8 model odgovara `other other other …` do granice od 60 tokena. Uz JSON shemu model izbaci token koji gramatika ne dopušta, pa vLLM javlja `grammar rejected tokens`, zahtjev vraća HTTP 500, a poslužitelj stane (`EngineDeadError`). Test opterećenja na istom poslužitelju prošao je bez greške i izmjerio ukupno do 338,5 tok/s, jer skripta traži točno 48 tokena i ne čita ih. Tek zlatni skup i jedan pročitani odgovor pokazuju da je model neupotrebljiv.
+
+Zato `grep` proširi riječju `selected`, da vidiš i redak o jezgri:
+
+```bash
+grep -iE "warn|fallback|marlin|backend|selected" vllm.log
+```
+
+Na logovima s ove tri kartice taj redak nalazi samo na L4. Ako ga nema, ne znaš kojim putem model radi, pa ga provjeri zlatnim skupom i testom opterećenja.
 
 Potvrdi da su učitane izvorne FP4 jezgre. Usporedi i zauzeće u `nvidia-smi` s računom iz poglavlja 8, a ukupnu brzinu s testom opterećenja. Jezgru možeš zadati izričito zastavicom `--linear-backend`.
 
@@ -274,11 +356,11 @@ vLLM izlaže metrike na `/metrics`, u formatu alata Prometheus. `llama-server` i
 | memorija GPU-a | stane li sve | `nvidia-smi`, `vllm:kv_cache_usage_perc` |
 | duljina reda | čekaju li zahtjevi | `vllm:num_requests_waiting` |
 
-Cilj prati kroz `vllm:e2e_request_latency_seconds`, cijelo trajanje zahtjeva. Metrike se čitaju zajedno. Kad raste TTFT, a ITL miruje, krivi su red ili dugački promptovi. Rast ITL-a znači previše zahtjeva u seriji. Red koji raste dok ukupna brzina stoji znači da je dosegnut kapacitet. KV cache blizu 100 % uz zahtjeve koji čekaju u redu znači da je memorija postala usko grlo. Starija metrika `vllm:num_requests_swapped` u dokumentaciji je označena kao zastarjela.
+Cilj prati kroz `vllm:e2e_request_latency_seconds`, cijelo trajanje zahtjeva. Metrike se čitaju zajedno. Kad raste TTFT, a ITL miruje, krivi su red ili dugački promptovi. Rast ITL-a znači previše zahtjeva u seriji. Red koji raste dok ukupna brzina stoji znači da je dosegnut kapacitet. KV cache blizu 100 % uz zahtjeve koji čekaju u redu znači da je memorija postala usko grlo. Starija metrika `vllm:num_requests_swapped` u dokumentaciji je označena kao zastarjela. U vLLM-u 0.33.0 na `/metrics` je više nema, a ostalih šest metrika iz ovog odjeljka ima (izmjereno na A100 i T4, 6. 12. 2026.).
 
 ## Sigurnosni popis prije otvaranja
 
-- **Autentikacija.** Postavi ključ, ali znaj što pokriva. `--api-key` u vLLM-u štiti samo putove pod `/v1`, `/v2`, `/inference` i `/cohere`. Put `/invocations` daje iste mogućnosti bez ključa, a bez ključa rade i `/pause` i `/update_weights`. Dokumentacija zato izričito kaže da se ne oslanjaš samo na ključ.
+- **Autentikacija.** Postavi ključ, ali znaj što pokriva. `--api-key` u vLLM-u štiti samo putove pod `/v1`, `/v2`, `/inference` i `/cohere`. Put `/invocations` daje iste mogućnosti bez ključa, a bez ključa rade i `/pause` i `/update_weights`. Dokumentacija zato izričito kaže da se ne oslanjaš samo na ključ. Izmjereno s vLLM-om 0.33.0 na A100 i T4: `/v1/models` bez ključa vraća 401, a s ključem 200. `/invocations` bez ključa vraća 200 i odgovor modela, a bez ključa je otvoren i `/metrics`.
 - **Obrnuti proxy.** Stavi nginx ili sličan poslužitelj ispred vLLM-a, propusti samo putove koje koristiš i dodaj TLS te ograničenje broja zahtjeva.
 - **Nema javno otvorenog porta.** Veži se na `127.0.0.1` ili na privatnu mrežu. Vatrozid neka pušta samo API port. `torch.distributed` može i na jednom stroju slušati na svim mrežnim sučeljima, a komunikacija među čvorovima nije zaštićena.
 - **Bez razvojnih načina.** `VLLM_SERVER_DEV_MODE=1` nikad u pogonu: otvara proizvoljno izvršavanje RPC metoda.
@@ -291,8 +373,10 @@ Cilj prati kroz `vllm:e2e_request_latency_seconds`, cijelo trajanje zahtjeva. Me
 - Brzina po klijentu je dobra, a korisnici se žale → gledaš pogrešan stupac. Izmjeri TTFT, koji pokazuje red.
 - Više slotova, a p95 i dalje ne prolazi → kapacitet. Izračunaj potrebne tok/s i usporedi ih s ukupnom brzinom.
 - Nakon povećanja `-np` poruke prelaze kontekst → `-c` se dijeli. Povećaj `-c` razmjerno slotovima.
-- Odmah nakon pokretanja vLLM drži gotovo cijelu karticu → to je zadano ponašanje. Smanji `--gpu-memory-utilization`.
+- Odmah nakon pokretanja vLLM drži gotovo cijelu karticu → to je zadano ponašanje, ostatak je KV cache (na A100 36 512 MiB uz model od 3,16 GiB). Smanji `--gpu-memory-utilization`.
+- Prvo pokretanje vLLM-a stane s `FileNotFoundError` za `ninja` → FlashInfer prevodi jezgre. Stavi `ninja` na putanju i postavi `CUDA_HOME`.
 - NVFP4 model radi, a sporiji je od očekivanog → pad na W4A16. Provjeri upozorenja u logu i `--linear-backend`.
+- Kvantizirani model odgovara besmislicom ili ruši poslužitelj, a log ne javlja grešku → kartica nema podršku za format, kao FP8 na T4. Traži redak `Selected … LinearKernel` i pusti zlatni skup.
 - Kvantizirani model troši memoriju kao nekvantizirani → nedostaje opis kvantizacije. Provjeri `config.json` i `--quantization`.
 - Nakon `--kv-cache-dtype fp8` točnost pada → nema kalibracije ili su osjetljivi slojevi s kliznim prozorom. Kalibriraj, izuzmi ih i ponovi zlatni skup.
 - `--api-key` je postavljen, a netko svejedno dobiva odgovore → koristi nezaštićeni put poput `/invocations`. Stavi proxy s popisom dopuštenih putova.
@@ -300,4 +384,4 @@ Cilj prati kroz `vllm:e2e_request_latency_seconds`, cijelo trajanje zahtjeva. Me
 
 ## Sažetak
 
-Test opterećenja na laptopu pokazuje da više slotova skraćuje čekanje i usporava tekst, a ukupnu brzinu diže samo 1,4 puta, pa Kvakin p95 ≤ 5 s ne prolazi čim stigne više korisnika. `llama-server` ostaje pravi izbor za šačicu korisnika, CPU ili jednu karticu, a vLLM ili SGLang imaju smisla tek kad mjerenje pokaže da cilj pada ili kad računaš tok/s po euru na više GPU-a. Njihova prednost je u kontinuiranom spajanju u serije i KV cacheu koji se dodjeljuje po blokovima, a formati su FP8, AWQ i NVFP4 iz LLM Compressora ili ModelOpta, dok GGUF ostaje za llama.cpp. Nakon pokretanja provjeri log jer pad na sporiji put ne javlja grešku, pa zatim prati TTFT, ITL, ukupnu brzinu, memoriju i red. Ključ na API-ju nije dovoljan, pa poslužitelj drži iza proxyja, bez javnog porta, s pažljivim logovima i isključenim `trust_remote_code`.
+Test opterećenja na laptopu pokazuje da više slotova skraćuje čekanje i usporava tekst, a ukupnu brzinu diže samo 1,4 puta, pa Kvakin p95 ≤ 5 s ne prolazi čim stigne više korisnika. `llama-server` ostaje pravi izbor za šačicu korisnika, CPU ili jednu karticu, a vLLM ili SGLang imaju smisla tek kad mjerenje pokaže da cilj pada ili kad računaš tok/s po euru na više GPU-a. Njihova prednost je u kontinuiranom spajanju u serije i KV cacheu koji se dodjeljuje po blokovima, a formati su FP8, AWQ i NVFP4 iz LLM Compressora ili ModelOpta, dok GGUF ostaje za llama.cpp. Nakon pokretanja provjeri log jer pad na sporiji put ne javlja grešku, pa zatim prati TTFT, ITL, ukupnu brzinu, memoriju i red. Na unajmljenim karticama FP8 recept radi u pola minute i uglavnom u RAM-u. Na A100 FP8 radi bez ikakvog retka o jezgri i gubi 6 polja zlatnog skupa prema BF16, a na T4 daje besmislicu koju otkriva tek zlatni skup. Ključ na API-ju nije dovoljan, pa poslužitelj drži iza proxyja, bez javnog porta, s pažljivim logovima i isključenim `trust_remote_code`.

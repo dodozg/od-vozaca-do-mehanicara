@@ -1,0 +1,12 @@
+torch 2.14.1+cu130
+transformers 5.20.1
+W1205 18:44:15.298000 14189 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1205 18:44:15.362000 14189 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+peft 0.21.2
+trl 1.14.1
+bitsandbytes 0.50.2
+axolotl 0.21.1
+numpy 2.4.6
+sentencepiece 0.2.2
+google.protobuf 7.36.2
+/usr/local/bin/axolotl

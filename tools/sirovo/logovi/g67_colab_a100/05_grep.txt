@@ -1,0 +1,42 @@
+### grep iz poglavlja 18: grep -iE "warn|fallback|marlin|backend"
+(EngineCore pid=2486) INFO 12-06 08:21:53 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='./SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='./SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_r
+(EngineCore pid=2486) INFO 12-06 08:21:54 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_74017f9dd66d46d7bc3941538680a7b3 backend=nccl
+(EngineCore pid=2486) INFO 12-06 08:21:55 [base.py:125] Using Transformers modeling backend.
+(EngineCore pid=2486) INFO 12-06 08:21:59 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=2486) WARNING 12-06 08:22:27 [backends.py:1081] Failed to read file <frozen _collections_abc>
+(EngineCore pid=2486) INFO 12-06 08:22:27 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/9e8bb78e18/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=2486) INFO 12-06 08:22:27 [backends.py:1187] [backbone] Dynamo bytecode transform time: 22.28 s
+(EngineCore pid=2486) INFO 12-06 08:22:40 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 12.12 s
+(EngineCore pid=2486) INFO 12-06 08:25:14 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(APIServer pid=2227) WARNING 12-06 08:25:19 [model.py:1907] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=2227) WARNING 12-06 08:25:19 [serving.py:291] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of 
+(APIServer pid=2227) WARNING 12-06 08:25:24 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=2227) WARNING 12-06 08:25:24 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 2486
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-le9e57ap'}
+  warnings.warn(
+
+### retci o kvantizaciji, jezgrama i KV cacheu
+(APIServer pid=2227) INFO 12-06 08:21:23 [startup.py:38]   █▄█▀ █     █     █     █  model   ./SmolLM3-3B-FP8-Dynamic
+(APIServer pid=2227) INFO 12-06 08:21:23 [startup.py:96] non-default args: {'model_tag': './SmolLM3-3B-FP8-Dynamic', 'host': '127.0.0.1', 'api_key': '***', 'model': './SmolLM3-3B-FP8-Dynamic', 'max_model_len': 8192, 'gpu_memory_utilization': 0.9}
+(APIServer pid=2227) INFO 12-06 08:21:38 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=2486) INFO 12-06 08:21:53 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='./SmolLM3-3B-FP8-Dynamic', speculative_config=None, tokenizer='./SmolLM3-3B-FP8-Dynamic', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_r
+(EngineCore pid=2486) INFO 12-06 08:22:05 [model_runner.py:428] Model loading took 3.16 GiB memory and 9.804884 seconds
+(EngineCore pid=2486) INFO 12-06 08:22:05 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=2486) INFO 12-06 08:22:05 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=2486) INFO 12-06 08:22:27 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/9e8bb78e18/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=2486) INFO 12-06 08:22:40 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 12.12 s
+(EngineCore pid=2486) INFO 12-06 08:23:08 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 63.19 s in total
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:06,  7.26it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:04, 10.19it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/5
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 15.55it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 15.53it/s]
+(EngineCore pid=2486) INFO 12-06 08:25:03 [gpu_worker.py:772] Available KV cache memory: 31.24 GiB
+(EngineCore pid=2486) INFO 12-06 08:25:03 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8896 without CUDA graph memory profiling. To maintain the same effective KV cache size
+(EngineCore pid=2486) INFO 12-06 08:25:03 [kv_cache_utils.py:1147] GPU KV cache size: 454,960 tokens, Maximum concurrency for 8,192 tokens per request: 55.54x
+(EngineCore pid=2486) INFO 12-06 08:25:03 [kernel_warmup.py:179] JIT kernel warmup starting.
+(EngineCore pid=2486) INFO 12-06 08:25:03 [kernel_warmup.py:192] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:04, 10.93it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:04, 11.62it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:02, 15.67it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:01, 15.55it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 
+(EngineCore pid=2486) INFO 12-06 08:25:13 [gpu_worker.py:1003] CUDA graph pool memory: 0.21 GiB (actual), 0.41 GiB (estimated), difference: 0.2 GiB (91.8%).
+(EngineCore pid=2486) INFO 12-06 08:25:13 [gpu_worker.py:1066] Free memory on device (38.97/39.49 GiB) on startup. Desired GPU memory utilization is (0.9, 35.54 GiB). Actual usage is 3.38 GiB for consumed memory (weights + non-torch), 0.92 GiB for peak activation, and 0.21 GiB for CUDAGraph memory. 
+(EngineCore pid=2486) INFO 12-06 08:25:14 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=2486) INFO 12-06 08:25:15 [core.py:405] init engine (profile, create kv cache, warmup model) took 190.43 s (compilation: 63.19 s)
+(EngineCore pid=2486) INFO 12-06 08:25:17 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])

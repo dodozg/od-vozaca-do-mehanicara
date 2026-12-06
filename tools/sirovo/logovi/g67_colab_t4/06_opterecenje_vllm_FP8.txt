@@ -1,0 +1,17 @@
+### naredba: python3 -X utf8 skripte_vllm/l11_opterecenje.py SmolLM3-3B-FP8-Dynamic logovi/06_server_opterecenje_vllm.txt logovi/opterecenje_vllm_FP8.csv
+
+### --parallel 1 []: total_slots=None, n_ctx po slotu=None
+  klijenata 1 zahtjeva 2 tokena 96: TTFT p50 4.08 s p95 4.08 s | latencija p50 4.88 s p95 4.88 s | po klijentu 61.0 tok/s | ukupno 16.95 tok/s | peak WS 6075 MB
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 3.01 s p95 3.01 s | latencija p50 3.91 s p95 3.92 s | po klijentu 52.83 tok/s | ukupno 78.8 tok/s | peak WS 6075 MB
+
+### --parallel 2 []: total_slots=None, n_ctx po slotu=None
+  klijenata 2 zahtjeva 4 tokena 192: TTFT p50 0.28 s p95 0.28 s | latencija p50 1.05 s p95 1.07 s | po klijentu 60.38 tok/s | ukupno 100.18 tok/s | peak WS 5353 MB
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 0.09 s p95 0.1 s | latencija p50 0.93 s p95 0.94 s | po klijentu 55.59 tok/s | ukupno 204.94 tok/s | peak WS 5353 MB
+
+### --parallel 4 []: total_slots=None, n_ctx po slotu=None
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 0.37 s p95 0.37 s | latencija p50 1.21 s p95 1.23 s | po klijentu 55.08 tok/s | ukupno 174.6 tok/s | peak WS 4323 MB
+  klijenata 8 zahtjeva 8 tokena 384: TTFT p50 0.15 s p95 0.15 s | latencija p50 1.13 s p95 1.13 s | po klijentu 47.88 tok/s | ukupno 338.51 tok/s | peak WS 4323 MB
+
+### --parallel 4 ['--no-kv-unified']: total_slots=None, n_ctx po slotu=None
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 0.36 s p95 0.36 s | latencija p50 1.2 s p95 1.22 s | po klijentu 54.64 tok/s | ukupno 174.07 tok/s | peak WS 5118 MB
+### 06_opterecenje_vllm_FP8: izlazni kod 0, trajanje 412 s, najveći VRAM (nvidia-smi -l 5) 13479 MiB
