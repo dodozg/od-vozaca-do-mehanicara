@@ -1,0 +1,30 @@
+version: 0.9.0-dev (build 1, commit cd959ba)
+built with GNU 13.3.0 for Linux x86_64
+total 74044
+drwxr-xr-x  2 root root     4096 Dec  6 18:59 .
+drwxr-xr-x 14 root root     4096 Dec  6 18:48 ..
+lrwxrwxrwx  1 root root       17 Dec  6 18:48 libggml-base.so -> libggml-base.so.0
+lrwxrwxrwx  1 root root       22 Dec  6 18:48 libggml-base.so.0 -> libggml-base.so.0.29.0
+-rwxr-xr-x  1 root root   970568 Dec  6 18:48 libggml-base.so.0.29.0
+lrwxrwxrwx  1 root root       16 Dec  6 18:49 libggml-cpu.so -> libggml-cpu.so.0
+lrwxrwxrwx  1 root root       21 Dec  6 18:49 libggml-cpu.so.0 -> libggml-cpu.so.0.29.0
+-rwxr-xr-x  1 root root  1552360 Dec  6 18:49 libggml-cpu.so.0.29.0
+lrwxrwxrwx  1 root root       17 Dec  6 18:57 libggml-cuda.so -> libggml-cuda.so.0
+lrwxrwxrwx  1 root root       22 Dec  6 18:57 libggml-cuda.so.0 -> libggml-cuda.so.0.29.0
+-rwxr-xr-x  1 root root 50186664 Dec  6 18:57 libggml-cuda.so.0.29.0
+lrwxrwxrwx  1 root root       12 Dec  6 18:57 libggml.so -> libggml.so.0
+lrwxrwxrwx  1 root root       17 Dec  6 18:57 libggml.so.0 -> libggml.so.0.29.0
+-rwxr-xr-x  1 root root    56208 Dec  6 18:57 libggml.so.0.29.0
+lrwxrwxrwx  1 root root       20 Dec  6 18:59 libllama-common.so -> libllama-common.so.0
+lrwxrwxrwx  1 root root       24 Dec  6 18:59 libllama-common.so.0 -> libllama-common.so.0.9.0
+-rwxr-xr-x  1 root root  6658576 Dec  6 18:59 libllama-common.so.0.9.0
+-rwxr-xr-x  1 root root    89800 Dec  6 18:59 libllama-quantize-impl.so
+-rwxr-xr-x  1 root root  8066896 Dec  6 18:59 libllama-server-impl.so
+lrwxrwxrwx  1 root root       13 Dec  6 18:58 libllama.so -> libllama.so.0
+lrwxrwxrwx  1 root root       17 Dec  6 18:58 libllama.so.0 -> libllama.so.0.9.0
+-rwxr-xr-x  1 root root  5575384 Dec  6 18:58 libllama.so.0.9.0
+lrwxrwxrwx  1 root root       12 Dec  6 18:59 libmtmd.so -> libmtmd.so.0
+lrwxrwxrwx  1 root root       16 Dec  6 18:59 libmtmd.so.0 -> libmtmd.so.0.9.0
+-rwxr-xr-x  1 root root  2600088 Dec  6 18:59 libmtmd.so.0.9.0
+-rwxr-xr-x  1 root root    17888 Dec  6 18:59 llama-quantize
+-rwxr-xr-x  1 root root    17888 Dec  6 18:59 llama-server

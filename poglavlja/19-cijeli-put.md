@@ -11,7 +11,7 @@
 
 U poglavlju 1 Kvaka d.o.o. zapisuje tri granice: točnost po polju od barem 90 %, p95 latenciju do 5 s i najviše 150 EUR mjesečno. Sada prolazimo sve odluke redom, svaku s izmjerenim brojem. Kvaka je izmišljena, kao i njezini podaci i cijene, a mjerenja su stvarna. Većina je s laptopa i5-10210U sa 16 GB RAM-a i bez GPU-a (llama.cpp b12110), a trening i veći modeli s unajmljenih kartica u Google Colabu. Tvoje će brojke biti drukčije.
 
-Unaprijed kažemo kako priča završava: **na ovom laptopu ciljevi nisu dosegnuti.** Najbolja točnost na njemu je 74,4 %. Na unajmljenoj kartici L4 Qwen3-8B s LoRA-om dosegao je 91,9 % uz p95 od 0,9 s za jedan zapisnik, ali na izmišljenim podacima, tijesno iznad cilja i bez izmjerenog troška.
+Unaprijed kažemo kako priča završava: **na ovom laptopu ciljevi nisu dosegnuti.** Najbolja točnost na njemu je 74,4 %. Na unajmljenoj kartici L4 Qwen3-8B s LoRA-om dosegao je 91,9 %, a u ponovljenom treningu 96,3 %, uz p95 od 0,9 s za jedan zapisnik i 1,47 s uz četiri klijenta. To vrijedi na izmišljenim podacima i bez izmjerenog troška.
 
 ## Kvaka od početka do kraja
 
@@ -69,6 +69,7 @@ Isti lanac s Qwen3-8B na kartici L4, uz punu sistemsku poruku:
 | bazni model, Q4_K_M | 5,03 GB | 83,1 % | 18/40 |
 | LoRA, F16 | 16,39 GB | 92,5 % | 28/40 |
 | LoRA, Q4_K_M | 5,03 GB | 91,9 % | 28/40 |
+| LoRA, Q4_K_M, ponovljeni trening | 5,03 GB | 96,3 % | 34/40 |
 
 Predložak je isti u svim GGUF datotekama i jednak onom spojenog modela.
 
@@ -78,7 +79,7 @@ Kvaka toleranciju zapisuje unaprijed: najviše 5 polja ukupno i najviše 3 u jed
 
 Kod Qwen3-8B Q4_K_M gubi 1 polje prema F16, pa i ondje prolazi.
 
-Ovaj korak kaže samo da Q4_K_M nije krivac. Mali adapter sa 44,4 % ne može se pošteno usporediti s Gemmom: to je mnogo manji model, a dobio je skraćenu sistemsku poruku. Qwen3-8B s LoRA-om dobio je istu poruku kao Gemma i s 91,9 % je najbolji izmjereni kandidat. Na laptopu bi Kvaka i dalje isporučila Gemmu bez adaptera, jer Qwen3-8B ondje nije mjeren.
+Ovaj korak kaže samo da Q4_K_M nije krivac. Mali adapter sa 44,4 % ne može se pošteno usporediti s Gemmom: to je mnogo manji model, a dobio je skraćenu sistemsku poruku. Qwen3-8B s LoRA-om dobio je istu poruku kao Gemma i s 91,9 i 96,3 % u dva treninga najbolji je izmjereni kandidat. Na laptopu bi Kvaka i dalje isporučila Gemmu bez adaptera, jer Qwen3-8B ondje nije mjeren.
 
 ### Posluživanje (poglavlja 8 i 18)
 
@@ -93,7 +94,16 @@ Ovaj korak kaže samo da Q4_K_M nije krivac. Mali adapter sa 44,4 % ne može se 
 
 Jedan klijent ulazi u 5 s, s malom rezervom i na samo dva zahtjeva, a zapisnik iz zlatnog skupa, s odgovorom od oko 60 tokena, ima p95 od 6,7 s. Četiri klijenta ne ulaze ni u jednoj postavci. Veći `-np` skraćuje čekanje na prvi token, ali klijentu smanjuje brzinu, s 11,13 na 5,7 tokena u sekundi. Ovdje je p95 izračunat na najviše 8 zahtjeva, pa je to gruba slika. Ovaj test zadaje `-c 8192`, što kod `-np 4` daje 2048 tokena po klijentu; za puni kontekst od 8192 svakome trebao bi `-c 32768`.
 
-Na kartici L4 Qwen3-8B s LoRA-om u Q4_K_M kroz `llama-server` ima p95 od 0,9 s za zapisnik iz zlatnog skupa, jedan po jedan. Test opterećenja s tim modelom nije pokrenut. vLLM je isproban samo sa SmolLM3, na tri kartice (poglavlje 18).
+Na kartici L4 Qwen3-8B s LoRA-om u Q4_K_M kroz `llama-server` ima p95 od 0,9 s za zapisnik iz zlatnog skupa, jedan po jedan. Isti test opterećenja na toj kartici, s modelom iz ponovljenog treninga (bilježnica g8):
+
+| `-np` | Klijenata | Prvi token, p50 | Latencija p95 | Ukupno tok/s |
+|---:|---:|---:|---:|---:|
+| 1 | 1 | 0,06 s | 1,04 s | 46,59 |
+| 1 | 4 | 3,11 s | 4,09 s | 46,94 |
+| 2 | 4 | 1,18 s | 2,23 s | 86,3 |
+| 4 | 4 | 0,17 s | 1,47 s | 132,75 |
+
+Četiri klijenta ulaze u 5 s u svakoj postavci, a uz `-np 4` s rezervom većom od tri sekunde. I ovdje je p95 izračunat na najviše 8 zahtjeva od po 48 tokena, a ne na zapisnicima. Stroj i model nisu isti kao u tablici iznad, pa razlika nije učinak jednog zahvata. vLLM je isproban samo sa SmolLM3 (poglavlje 18).
 
 ### Pogon (poglavlje 18)
 
@@ -114,19 +124,19 @@ Na unajmljenoj kartici L4, Qwen3-8B s LoRA-om u Q4_K_M:
 
 | Cilj | Granica | Izmjereno | Stanje |
 |---|---:|-------|---|
-| Točnost | ≥ 90 % | 91,9 % (147/160) | dosegnut, s rezervom od 3 polja |
+| Točnost | ≥ 90 % | 91,9 % (147/160) i 96,3 % (154/160), dva treninga | dosegnut u oba |
 | p95, zapisnik | ≤ 5 s | 0,9 s, jedan po jedan | dosegnut |
-| p95, 4 klijenta | ≤ 5 s | nije mjereno | nepoznato |
+| p95, 4 klijenta | ≤ 5 s | 1,47 s (`-np 4`) | dosegnut |
 | Trošak | ≤ 150 EUR | nije mjereno | nepoznato |
 
-Trošak nije mjeren. Račun iz poglavlja 1 počiva na izmišljenim ulazima i kaže da prolazi samo API, s 32,44 EUR, dok vlastiti stroj (213,48 EUR) i stalni najam (224 EUR) ne prolaze. Najam od 22 sata mjesečno (136 EUR) prolazi samo ako zapisnici mogu čekati. Ni laptop ni kartica L4 nisu u tom računu, a nijedan API model nije mjeren na Kvakinom zlatnom skupu. Put s karticom L4 zadovoljava točnost i latenciju za jednog korisnika, na izmišljenim podacima. Ne znamo zadovoljava li i trošak, ni drži li se cilj uz više korisnika i na stvarnim zapisnicima.
+Trošak nije mjeren. Račun iz poglavlja 1 počiva na izmišljenim ulazima i kaže da prolazi samo API, s 32,44 EUR, dok vlastiti stroj (213,48 EUR) i stalni najam (224 EUR) ne prolaze. Najam od 22 sata mjesečno (136 EUR) prolazi samo ako zapisnici mogu čekati. Ni laptop ni kartica L4 nisu u tom računu, a nijedan API model nije mjeren na Kvakinom zlatnom skupu. Put s karticom L4 zadovoljava točnost i latenciju, i uz četiri klijenta, na izmišljenim podacima. Ne znamo zadovoljava li i trošak ni drži li se cilj na stvarnim zapisnicima.
 
 Sljedeći koraci, od najjeftinijeg:
 
 1. **Bolja poruka**, posebno za `hitnost`. Definicije nisu pomogle, pa probaj primjere ili drukčije pravilo. Jedan prolaz zlatnog skupa traje oko 4 minute (235 s). Možda ni ljudi nemaju jasno pravilo, pa ga prvo dogovori s njima.
 2. **Gornja referenca:** jedan API model na istom skupu. Od otvorenih modela Qwen3-4B i SmolLM3 slabiji su od Gemme (SmolLM3 Q8_0 sa shemom 31,9 %, poglavlje 12), a Qwen3-8B bez treninga ima 83,1 %.
-3. **Stvarni zapisnici**, očišćeni prema poglavlju 14, i novi zlatni skup iz njih. Cilj je dosegnut samo na izmišljenim podacima, s rezervom od 3 polja.
-4. **Test opterećenja i trošak za Qwen3-8B** na kartici koju bi Kvaka stvarno unajmila: četiri klijenta, p95 i sati rada mjesečno.
+3. **Stvarni zapisnici**, očišćeni prema poglavlju 14, i novi zlatni skup iz njih. Cilj je dosegnut samo na izmišljenim podacima, a dva treninga istim receptom razlikuju se za 7 polja.
+4. **Trošak za Qwen3-8B** na kartici koju bi Kvaka stvarno unajmila: sati rada mjesečno. Test s četiri klijenta na L4 prošao je, ali s općim zahtjevima od 48 tokena, a ne sa zapisnicima.
 5. **Jači stroj ili skupna obrada** za latenciju, s novim računom troška. Ni tada se ne preskače zlatni skup.
 
 Ako ni to ne uspije, ostaju tri poštene odluke: niži cilj, čovjek provjerava nesigurne zapisnike ili odustajanje od projekta. Svaka je valjan rezultat, a mogu se braniti zato što su brojke zapisane. Dobar mehaničar kaže i kad auto neće proći tehnički pregled.
@@ -253,4 +263,4 @@ Za jedan svoj posao napravi tablicu iz odjeljka "Gdje Kvaka stvarno stoji": cilj
 
 ## Sažetak
 
-Kvaka prolazi cijeli put od cilja i zlatnog skupa do posluživanja. Na laptopu najbolji rezultat ostaje Gemma 4 E2B sa shemom: 74,4 % prema traženih 90 %, bez adaptera, a latencija ne ulazi u 5 s ni na stvarnom zadatku (p95 6,7 s) ni uz četiri klijenta (13,36 s). Na unajmljenoj kartici L4 Qwen3-8B s LoRA-om u Q4_K_M daje 91,9 % uz p95 od 0,9 s, ali na izmišljenim podacima, s rezervom od 3 polja, bez testa s više klijenata i bez izmjerenog troška. Granicu od 150 EUR na izmišljenim ulazima prolaze samo API i povremeni najam. Sljedeći koraci su bolja poruka, gornja referenca, stvarni podaci, test opterećenja s troškom i jači stroj, a ako ni oni ne uspiju, ostaju niži cilj, ljudska provjera ili odustajanje. Pravila, tablica kvarova i kontrolna lista vrijede i za tvoj posao, uz napomenu da licencu i AI Act provjeravaš iz izvora prije oslanjanja. Modeli s petljama poput Dory mijenjaju račun, ali ih čitaš i mjeriš istim alatima, a svaki broj iz ove knjige zamijeni svojim.
+Kvaka prolazi cijeli put od cilja i zlatnog skupa do posluživanja. Na laptopu najbolji rezultat ostaje Gemma 4 E2B sa shemom: 74,4 % prema traženih 90 %, bez adaptera, a latencija ne ulazi u 5 s ni na stvarnom zadatku (p95 6,7 s) ni uz četiri klijenta (13,36 s). Na unajmljenoj kartici L4 Qwen3-8B s LoRA-om u Q4_K_M daje 91,9 i 96,3 % u dva treninga istim receptom, uz p95 od 0,9 s za jedan zapisnik i 1,47 s uz četiri klijenta, ali na izmišljenim podacima i bez izmjerenog troška. Granicu od 150 EUR na izmišljenim ulazima prolaze samo API i povremeni najam. Sljedeći koraci su bolja poruka, gornja referenca, stvarni podaci, račun troška i jači stroj, a ako ni oni ne uspiju, ostaju niži cilj, ljudska provjera ili odustajanje. Pravila, tablica kvarova i kontrolna lista vrijede i za tvoj posao, uz napomenu da licencu i AI Act provjeravaš iz izvora prije oslanjanja. Modeli s petljama poput Dory mijenjaju račun, ali ih čitaš i mjeriš istim alatima, a svaki broj iz ove knjige zamijeni svojim.

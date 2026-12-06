@@ -1,0 +1,23 @@
+$ hf version
+version=2.4.0
+[izlaz 0]
+$ hf cache ls --revisions
+id	revision	size	last_modified	refs
+model/unsloth/gemma-4-E2B-it-GGUF	0314792d7f1f7e229411f620751375812bb9faf2	3.1G	8 minutes ago	[]
+
+Found 1 repo(s) for a total of 1 revision(s) and 3.1G on disk.
+[izlaz 0]
+$ hf cache rm model/unsloth/gemma-4-E2B-it-GGUF --dry-run
+About to delete 1 repo(s) totalling 3.1G.
+  - model/unsloth/gemma-4-E2B-it-GGUF (entire repo)
+dry_run=True repos=1 revisions=1 size=3.1G
+[izlaz 0]
+$ hf cache prune --dry-run
+About to delete 1 unreferenced revision(s) (3.1G total).
+  - model/unsloth/gemma-4-E2B-it-GGUF (entire repo)
+dry_run=True revisions=1 incomplete=0 shared_blobs=0 size=3.1G
+[izlaz 0]
+$ hf cache verify unsloth/gemma-4-E2B-it-GGUF --revision 0314792d7f1f7e229411f620751375812bb9faf2
+Warning: 32 remote file(s) are missing locally. Use --fail-on-missing-files for details.
+repo_id=unsloth/gemma-4-E2B-it-GGUF repo_type=model checked=1 path=D:\llm-vjezbe\hf_proba\hub\models--unsloth--gemma-4-E2B-it-GGUF\snapshots\0314792d7f1f7e229411f620751375812bb9faf2
+[izlaz 0]

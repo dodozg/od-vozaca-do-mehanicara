@@ -1,0 +1,35 @@
+datum: 2026-12-06T19:05:23 | Windows-11-10.0.26300-SP0 | Intel64 Family 6 Model 142 Stepping 12, GenuineIntel
+
+===== apikey =====
+naredba: ./llama/llama-server -m models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf -c 4096 -t 4 --port 8080 --host 127.0.0.1 --reasoning off --api-key proba-kljuc-123
+spreman za 11.2 s
+GET /health bez ključa: HTTP 200 | '{"status":"ok"}'
+GET /v1/models bez ključa: HTTP 401 | '{"error":{"message":"Invalid API Key","type":"authentication_error","code":401}}'
+POST /v1/chat/completions bez ključa: HTTP 401 | '{"error":{"message":"Invalid API Key","type":"authentication_error","code":401}}'
+POST /v1/chat/completions s krivim ključem: HTTP 401 | '{"error":{"message":"Invalid API Key","type":"authentication_error","code":401}}'
+POST /v1/chat/completions s pravim ključem: HTTP 200 | '{"choices":[{"finish_reason":"length","index":0,"message":{"role":"assistant","content":"Tentu, ada beberapa cara untuk menanggapi atau melanjutkan kalimat \\"Re'
+GET / (sučelje) bez ključa: HTTP 415 | 'Error: gzip is not supported by this browser'
+
+===== gramatika =====
+naredba: ./llama/llama-server -m models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf --port 8080 --grammar-file hitnost.gbnf
+spreman za 11.6 s
+id 1: HTTP 200, 3.6 s, content='hitnost: visoka', reasoning=ne, očekivano=visoka
+id 2: HTTP 200, 2.8 s, content='hitnost: srednja', reasoning=ne, očekivano=srednja
+id 3: HTTP 200, 4.5 s, content='hitnost: visoka', reasoning=ne, očekivano=visoka
+id 4: HTTP 200, 4.6 s, content='hitnost: srednja', reasoning=ne, očekivano=niska
+id 5: HTTP 200, 3.6 s, content='hitnost: srednja', reasoning=ne, očekivano=niska
+
+===== shema =====
+naredba: ./llama/llama-server -m models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf --port 8080 -jf podaci/shema.json
+spreman za 9.2 s
+id 1: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 2: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 3: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 4: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 5: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 6: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 7: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 8: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 9: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+id 10: HTTP 400, 0.0 s, prema shemi=NE, izlaz=None
+prema shemi 0/10, cijeli zapisnik točan 0/10

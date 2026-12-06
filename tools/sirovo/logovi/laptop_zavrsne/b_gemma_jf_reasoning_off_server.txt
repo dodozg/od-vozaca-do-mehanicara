@@ -1,0 +1,112 @@
+0.00.008.035 I srv  llama_server: initializing ...
+0.00.051.248 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.052.030 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.069.925 I srv    load_model: loading model 'models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf'
+0.01.627.130 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.627.168 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.627.252 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.696.805 W load: '</s>' is a normal token here, removing it from EOG list
+0.05.057.484 I cmn          init: llama threadpool init, n_threads = 4
+0.07.165.361 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 131072, kv_unified = 'true'
+0.07.197.834 I srv  server_run_i: model loaded
+0.07.197.999 I srv  server_on_li: listening on http://127.0.0.1:8080
+0.07.648.432 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.07.653.458 E common_sampler_init: error initializing grammar sampler for grammar:
+dio ::= ("\"pumpa\"" | "\"grijač\"" | "\"termostat\"" | "\"remen\"" | "\"brtva\"" | "\"kompresor\"" | "\"elektronika\"" | "\"motor\"" | "\"ventil\"" | "\"ventilator\"" | "\"magnetron\"" | "\"senzor\"" | "\"nepoznato\"")
+dio-kv ::= "\"dio\"" space ":" space dio
+hitnost ::= ("\"niska\"" | "\"srednja\"" | "\"visoka\"")
+hitnost-kv ::= "\"hitnost\"" space ":" space hitnost
+kvar ::= ("\"ne izbacuje vodu\"" | "\"curi voda\"" | "\"ne grije\"" | "\"ne hladi\"" | "\"ne pali se\"" | "\"bučan rad\"" | "\"ne centrifugira\"" | "\"ne puni vodu\"" | "\"ne suši\"")
+kvar-kv ::= "\"kvar\"" space ":" space kvar
+root ::= "{" space uredaj-kv "," space kvar-kv "," space dio-kv "," space hitnost-kv space "}"
+space ::= | " " | "\n"{1,2} [ \t]{0,20}
+uredaj ::= ("\"perilica rublja\"" | "\"perilica posuđa\"" | "\"sušilica rublja\"" | "\"hladnjak\"" | "\"zamrzivač\"" | "\"pećnica\"" | "\"mikrovalna pećnica\"" | "\"bojler\"" | "\"napa\"")
+uredaj-kv ::= "\"uredaj\"" space ":" space uredaj
+
+
+Generation prompt:
+'<|turn>model
+'
+0.07.655.811 E srv    send_error: task id = 0, error: Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)
+0.07.655.843 E srv  process_sing: failed to launch slot with task, id_task = 0
+0.07.655.865 W srv          stop: cancel task, id_task = 0
+0.07.664.716 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.07.664.879 E common_sampler_init: error initializing grammar sampler for grammar:
+dio ::= ("\"pumpa\"" | "\"grijač\"" | "\"termostat\"" | "\"remen\"" | "\"brtva\"" | "\"kompresor\"" | "\"elektronika\"" | "\"motor\"" | "\"ventil\"" | "\"ventilator\"" | "\"magnetron\"" | "\"senzor\"" | "\"nepoznato\"")
+dio-kv ::= "\"dio\"" space ":" space dio
+hitnost ::= ("\"niska\"" | "\"srednja\"" | "\"visoka\"")
+hitnost-kv ::= "\"hitnost\"" space ":" space hitnost
+kvar ::= ("\"ne izbacuje vodu\"" | "\"curi voda\"" | "\"ne grije\"" | "\"ne hladi\"" | "\"ne pali se\"" | "\"bučan rad\"" | "\"ne centrifugira\"" | "\"ne puni vodu\"" | "\"ne suši\"")
+kvar-kv ::= "\"kvar\"" space ":" space kvar
+root ::= "{" space uredaj-kv "," space kvar-kv "," space dio-kv "," space hitnost-kv space "}"
+space ::= | " " | "\n"{1,2} [ \t]{0,20}
+uredaj ::= ("\"perilica rublja\"" | "\"perilica posuđa\"" | "\"sušilica rublja\"" | "\"hladnjak\"" | "\"zamrzivač\"" | "\"pećnica\"" | "\"mikrovalna pećnica\"" | "\"bojler\"" | "\"napa\"")
+uredaj-kv ::= "\"uredaj\"" space ":" space uredaj
+
+
+Generation prompt:
+'<|turn>model
+'
+0.07.664.905 E srv    send_error: task id = 2, error: Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)
+0.07.664.918 E srv  process_sing: failed to launch slot with task, id_task = 2
+0.07.664.943 W srv          stop: cancel task, id_task = 2
+0.07.672.325 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.07.672.602 E common_sampler_init: error initializing grammar sampler for grammar:
+dio ::= ("\"pumpa\"" | "\"grijač\"" | "\"termostat\"" | "\"remen\"" | "\"brtva\"" | "\"kompresor\"" | "\"elektronika\"" | "\"motor\"" | "\"ventil\"" | "\"ventilator\"" | "\"magnetron\"" | "\"senzor\"" | "\"nepoznato\"")
+dio-kv ::= "\"dio\"" space ":" space dio
+hitnost ::= ("\"niska\"" | "\"srednja\"" | "\"visoka\"")
+hitnost-kv ::= "\"hitnost\"" space ":" space hitnost
+kvar ::= ("\"ne izbacuje vodu\"" | "\"curi voda\"" | "\"ne grije\"" | "\"ne hladi\"" | "\"ne pali se\"" | "\"bučan rad\"" | "\"ne centrifugira\"" | "\"ne puni vodu\"" | "\"ne suši\"")
+kvar-kv ::= "\"kvar\"" space ":" space kvar
+root ::= "{" space uredaj-kv "," space kvar-kv "," space dio-kv "," space hitnost-kv space "}"
+space ::= | " " | "\n"{1,2} [ \t]{0,20}
+uredaj ::= ("\"perilica rublja\"" | "\"perilica posuđa\"" | "\"sušilica rublja\"" | "\"hladnjak\"" | "\"zamrzivač\"" | "\"pećnica\"" | "\"mikrovalna pećnica\"" | "\"bojler\"" | "\"napa\"")
+uredaj-kv ::= "\"uredaj\"" space ":" space uredaj
+
+
+Generation prompt:
+'<|turn>model
+'
+0.07.672.642 E srv    send_error: task id = 4, error: Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)
+0.07.672.654 E srv  process_sing: failed to launch slot with task, id_task = 4
+0.07.672.711 W srv          stop: cancel task, id_task = 4
+0.07.680.943 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.07.681.100 E common_sampler_init: error initializing grammar sampler for grammar:
+dio ::= ("\"pumpa\"" | "\"grijač\"" | "\"termostat\"" | "\"remen\"" | "\"brtva\"" | "\"kompresor\"" | "\"elektronika\"" | "\"motor\"" | "\"ventil\"" | "\"ventilator\"" | "\"magnetron\"" | "\"senzor\"" | "\"nepoznato\"")
+dio-kv ::= "\"dio\"" space ":" space dio
+hitnost ::= ("\"niska\"" | "\"srednja\"" | "\"visoka\"")
+hitnost-kv ::= "\"hitnost\"" space ":" space hitnost
+kvar ::= ("\"ne izbacuje vodu\"" | "\"curi voda\"" | "\"ne grije\"" | "\"ne hladi\"" | "\"ne pali se\"" | "\"bučan rad\"" | "\"ne centrifugira\"" | "\"ne puni vodu\"" | "\"ne suši\"")
+kvar-kv ::= "\"kvar\"" space ":" space kvar
+root ::= "{" space uredaj-kv "," space kvar-kv "," space dio-kv "," space hitnost-kv space "}"
+space ::= | " " | "\n"{1,2} [ \t]{0,20}
+uredaj ::= ("\"perilica rublja\"" | "\"perilica posuđa\"" | "\"sušilica rublja\"" | "\"hladnjak\"" | "\"zamrzivač\"" | "\"pećnica\"" | "\"mikrovalna pećnica\"" | "\"bojler\"" | "\"napa\"")
+uredaj-kv ::= "\"uredaj\"" space ":" space uredaj
+
+
+Generation prompt:
+'<|turn>model
+'
+0.07.681.127 E srv    send_error: task id = 6, error: Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)
+0.07.681.136 E srv  process_sing: failed to launch slot with task, id_task = 6
+0.07.681.160 W srv          stop: cancel task, id_task = 6
+0.07.687.336 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.07.688.110 E common_sampler_init: error initializing grammar sampler for grammar:
+dio ::= ("\"pumpa\"" | "\"grijač\"" | "\"termostat\"" | "\"remen\"" | "\"brtva\"" | "\"kompresor\"" | "\"elektronika\"" | "\"motor\"" | "\"ventil\"" | "\"ventilator\"" | "\"magnetron\"" | "\"senzor\"" | "\"nepoznato\"")
+dio-kv ::= "\"dio\"" space ":" space dio
+hitnost ::= ("\"niska\"" | "\"srednja\"" | "\"visoka\"")
+hitnost-kv ::= "\"hitnost\"" space ":" space hitnost
+kvar ::= ("\"ne izbacuje vodu\"" | "\"curi voda\"" | "\"ne grije\"" | "\"ne hladi\"" | "\"ne pali se\"" | "\"bučan rad\"" | "\"ne centrifugira\"" | "\"ne puni vodu\"" | "\"ne suši\"")
+kvar-kv ::= "\"kvar\"" space ":" space kvar
+root ::= "{" space uredaj-kv "," space kvar-kv "," space dio-kv "," space hitnost-kv space "}"
+space ::= | " " | "\n"{1,2} [ \t]{0,20}
+uredaj ::= ("\"perilica rublja\"" | "\"perilica posuđa\"" | "\"sušilica rublja\"" | "\"hladnjak\"" | "\"zamrzivač\"" | "\"pećnica\"" | "\"mikrovalna pećnica\"" | "\"bojler\"" | "\"napa\"")
+uredaj-kv ::= "\"uredaj\"" space ":" space uredaj
+
+
+Generation prompt:
+'<|turn>model
+'
+0.07.688.147 E srv    send_error: task id = 8, error: Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)
+0.07.688.155 E srv  process_sing: failed to launch slot with task, id_task = 8
+0.07.688.184 W srv          stop: cancel task, id_task = 8

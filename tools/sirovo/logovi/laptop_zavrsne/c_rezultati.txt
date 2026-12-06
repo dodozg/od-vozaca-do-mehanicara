@@ -1,0 +1,11 @@
+datum: 2026-12-06T19:11:27
+
+===== gemma_response_format_rea_off =====
+naredba: ./llama/llama-server -m models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf --port 8080 --reasoning off
+spreman za 10.3 s
+id 1: HTTP 200, 15.9 s, prema shemi=da, izlaz='{\n  "uredaj": "perilica posuđa",\n  "kvar": "curi voda",\n  "dio": "grijač",\n  "hitnost": "visoka"\n}'
+id 2: HTTP 200, 10.0 s, prema shemi=da, izlaz='{\n  "uredaj": "perilica rublja",\n  "kvar": "ne centrifugira",\n  "dio": "pumpa",\n  "hitnost": "srednja"\n}'
+id 3: HTTP 200, 10.3 s, prema shemi=da, izlaz='{\n  "uredaj": "hladnjak",\n  "kvar": "ne hladi",\n  "dio": "kompresor",\n  "hitnost": "visoka"\n}'
+id 4: HTTP 200, 9.5 s, prema shemi=da, izlaz='{\n  "uredaj": "sušilica rublja",\n  "kvar": "ne suši",\n  "dio": "grijač",\n  "hitnost": "srednja"\n}'
+id 5: HTTP 200, 9.6 s, prema shemi=da, izlaz='{\n  "uredaj": "mikrovalna pećnica",\n  "kvar": "ne grije",\n  "dio": "magnetron",\n  "hitnost": "srednja"\n}'
+gemma_response_format_rea_off: prema shemi 5/5

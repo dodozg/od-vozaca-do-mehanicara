@@ -1,0 +1,9 @@
+### pip izlazni kod 1, trajanje 21 s
+### drugi pokušaj: uv uz zstandard==0.23.0, izlazni kod 0, trajanje 16 s
+### gradnja llama.cpp: izlazni kod 0, trajanje 695 s
+### 04_trening: izlazni kod 0, trajanje 762 s, najveći VRAM (nvidia-smi -l 5) 8344 MiB
+### 05_spajanje: izlazni kod 0, trajanje 82 s, najveći VRAM (nvidia-smi -l 5) 16482 MiB
+### 08_pretvorba_lora: izlazni kod 0, trajanje 125 s, najveći VRAM (nvidia-smi -l 5) 0 MiB
+### 08_kvantizacija_lora: izlazni kod 0, trajanje 190 s, najveći VRAM (nvidia-smi -l 5) 3 MiB
+### 09_lora_Q4_K_M: izlazni kod 0, trajanje 79 s, najveći VRAM (nvidia-smi -l 5) 5956 MiB
+### 10_opterecenje: izlazni kod 0, trajanje 36 s, najveći VRAM (nvidia-smi -l 5) 5950 MiB

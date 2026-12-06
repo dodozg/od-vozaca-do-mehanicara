@@ -168,15 +168,13 @@ Naredba iz terminala dobra je za probu, ali tvoji alati ne razgovaraju s termina
 
 U PowerShellu svaki `\` na kraju retka zamijeni znakom `` ` ``. Model je bio spreman za 8,9 s pri prvom pokretanju, a pri drugom za 3,4 s jer je datoteka već bila u priručnoj memoriji sustava. Kad u ispisu vidiš `listening on http://127.0.0.1:8080`, ostavi taj prozor otvoren i prijeđi u drugi.
 
-U ispisu se pojavljuje i ovo upozorenje: `security: no API key is set and CORS allows all origins`. Poslužitelj ne traži ključ i pušta zahtjeve s bilo koje web stranice. Dok je `--host 127.0.0.1`, s drugih računala ne može mu se pristupiti. Ne otvaraj ga prema mreži bez ključa (`--api-key`) i ugasi ga kad završiš (Ctrl+C).
+U ispisu se pojavljuje i ovo upozorenje: `security: no API key is set and CORS allows all origins`. Poslužitelj ne traži ključ i pušta zahtjeve s bilo koje web stranice. Dok je `--host 127.0.0.1`, s drugih računala ne može mu se pristupiti. Ne otvaraj ga prema mreži bez ključa (`--api-key`) i ugasi ga kad završiš (Ctrl+C). S ključem poslužitelj zahtjev bez ključa ili s krivim ključem odbija pogreškom 401, a upozorenje `security` se ne ispisuje. Adresa `/health` odgovara i bez ključa.
 
 ### Razgovor u pregledniku
 
 Otvori `http://127.0.0.1:8080` i dobivaš prozor za razgovor sličan onima koje već koristiš, s ovim modelom iza njega.
 
-::: {.neprovjereno}
-Autor sučelje u pregledniku nije otvarao jer su mjerenja išla kroz `curl`. Da ga poslužitelj zadano nudi na istoj adresi, piše u dokumentaciji `llama-server` (stanje u studenom 2026.).
-:::
+Autor je stranicu otvorio 6. 12. 2026., uz naredbu iznad. Sučelje se zove llama-ui i izbornici su mu na engleskom. Na pitanje o perilici iz sljedećeg odjeljka odgovorilo je na hrvatskom, a ispod odgovora pokazuje broj tokena, trajanje i brzinu.
 
 ### Isti API koji već govore tvoji alati
 
@@ -230,13 +228,13 @@ klijent = OpenAI(base_url="http://127.0.0.1:8080/v1",
                  api_key="nije-potreban")
 odgovor = klijent.chat.completions.create(
     model="gemma",
-    messages=[{"role": "user", "content": "Reci dobar dan."}],
+    messages=[{"role": "user", "content": "Pozdravi me jednom rečenicom na hrvatskom."}],
 )
 print(odgovor.choices[0].message.content)
 ```
 
-::: {.neprovjereno}
-Autor ovaj isječak nije pokrenuo jer su mjerenja išla kroz `curl`. Oblik poziva je prema dokumentaciji `llama-server`.
+::: {.drugacije}
+Autor je isječak pokrenuo 6. 12. 2026. s bibliotekom openai 3.65.0, a prvo s porukom "Reci dobar dan.". Na nju je Gemma oba puta odgovorila na indonezijskom, pa je poruka ovdje promijenjena. S ovom je oba puta vratila `Dobar dan!`. Kad je ispis na Windowsu bio preusmjeren u datoteku, `print` je pao na emotikonu (`UnicodeEncodeError`), a pokretanje s `python -X utf8` to je riješilo.
 :::
 
 Isti API ne znači iste mogućnosti. Ovaj model pokrenut je kao čisto tekstualni (u ispisu `modalities : text`), a aplikacija koja očekuje slike ili pozive alata može zapeti. API i strukturirani izlaz obrađuje poglavlje 13.

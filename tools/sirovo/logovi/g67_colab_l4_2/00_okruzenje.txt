@@ -1,0 +1,28 @@
+### datum (UTC)
+Sun Dec  6 07:13:34 PM UTC 2026
+
+### kartica
+name, memory.total [MiB], memory.used [MiB], driver_version, compute_cap
+NVIDIA L4, 23034 MiB, 0 MiB, 580.82.07, 8.9
+
+### procesi na kartici (prije početka)
+pid, process_name, used_gpu_memory [MiB]
+
+### procesor
+CPU(s):                                  12
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+
+### RAM (MB)
+               total        used        free      shared  buff/cache   available
+Mem:           54229        1970         863           7       52037       52258
+Swap:              0           0           0
+
+### disk
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         236G   54G  183G  23% /
+
+### python
+Python 3.13.16
+
+### je li u ovom runtimeu prošao g5 (llama-server s CUDA-om)
+ls: cannot access '/content/g5/llama.cpp/build/bin/llama-server': No such file or directory

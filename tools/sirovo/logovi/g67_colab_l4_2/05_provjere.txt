@@ -1,0 +1,22 @@
+### nvidia-smi dok poslužitelj miruje
+memory.used [MiB], memory.total [MiB]
+20152 MiB, 23034 MiB
+
+### zahtjev s ključem
+{"id":"chatcmpl-89f211a9b891a5b3","object":"chat.completion","created":1796584852,"model":"./SmolLM3-3B-FP8-Dynamic","choices":[{"index":0,"message":{"role":"assistant","content":"Here are three main parts of a washing machine:\n\n1. **Drum**: The drum is the main compartment where the clothes are loaded and washed. It rotates to tumble the clothes and distribute water and detergent evenly.\n\n2. **Agitator**: The agitator is a rod or arm that","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"service_tier":null,"system_fingerprint":"vllm-0.33.0-5f765227","usage":{"prompt_tokens":76,"total_tokens":136,"completion_tokens":60,"prompt_tokens_details":null,"completion_tokens_details":null},"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}
+
+### što ključ štiti (HTTP kod)
+/v1/models bez ključa: 401
+/v1/models s ključem: 200
+/invocations bez ključa: 200
+    odgovor: {"id":"chatcmpl-a74b7a714bee6b4a","object":"chat.completion","created":1796584853,"model":"./SmolLM3-3B-FP8-Dynamic","choices":[{"index":0,"message":{"role":"assistant","content":"<think>\nOkay, the user just said","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,
+/metrics bez ključa: 200
+
+### metrike iz tablice poglavlja 18 (broj redaka na /metrics)
+  vllm:time_to_first_token_seconds: 26
+  vllm:inter_token_latency_seconds: 23
+  vllm:generation_tokens_total: 1
+  vllm:kv_cache_usage_perc: 1
+  vllm:num_requests_waiting: 3
+  vllm:e2e_request_latency_seconds: 25
+  vllm:num_requests_swapped: 0

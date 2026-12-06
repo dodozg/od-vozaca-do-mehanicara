@@ -1,0 +1,61 @@
+### najveći RAM procesa (time -v)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:46.25
+	Maximum resident set size (kbytes): 10084544
+
+### mapa
+total 3278648
+drwxr-xr-x  2 root root       4096 Dec  6 19:16 .
+drwxr-xr-x 11 root root       4096 Dec  6 19:16 ..
+-rw-r--r--  1 root root       5598 Dec  6 19:16 chat_template.jinja
+-rw-r--r--  1 root root       2916 Dec  6 19:16 config.json
+-rw-r--r--  1 root root        177 Dec  6 19:16 generation_config.json
+-rw-------  1 root root 3340085616 Dec  6 19:16 model.safetensors
+-rw-r--r--  1 root root        215 Dec  6 19:16 recipe.yaml
+-rw-r--r--  1 root root        356 Dec  6 19:16 tokenizer_config.json
+-rw-r--r--  1 root root   17208819 Dec  6 19:16 tokenizer.json
+
+### veličina: FP8 pa izvorni model
+3357303697	SmolLM3-3B-FP8-Dynamic
+6167865576	/root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1
+
+### quantization_config iz config.json
+{
+ "config_groups": {
+  "group_0": {
+   "format": "float-quantized",
+   "input_activations": {
+    "dynamic": true,
+    "group_size": null,
+    "num_bits": 8,
+    "strategy": "token",
+    "symmetric": true,
+    "type": "float"
+   },
+   "output_activations": null,
+   "targets": [
+    "Linear"
+   ],
+   "weights": {
+    "dynamic": false,
+    "group_size": null,
+    "num_bits": 8,
+    "observer": "memoryless_minmax",
+    "strategy": "channel",
+    "symmetric": true,
+    "type": "float"
+   }
+  }
+ },
+ "format": "float-quantized",
+ "global_compression_ratio": null,
+ "ignore": [
+  "lm_head"
+ ],
+ "kv_cache_scheme": null,
+ "moe_sparsity_config": null,
+ "quant_method": "compressed-tensors",
+ "quantization_status": "compressed",
+ "sparsity_config": {},
+ "transform_config": {},
+ "version": "0.20.1"
+}

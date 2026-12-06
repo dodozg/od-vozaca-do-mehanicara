@@ -43,8 +43,8 @@ Model na grafičkoj kartici (8):
 llama-server -m model.gguf -c 8192 -ngl all --port 8080
 ```
 
-::: {.neprovjereno}
-Traži GPU.
+::: {.drugacije}
+Pokrenuto na kartici T4 u Google Colabu s portom 8090 jer 8080 ondje zauzima Colab (poglavlje 8).
 :::
 
 | Zastavica | Značenje | Pogl. |
@@ -56,8 +56,8 @@ Traži GPU.
 | `--chat-template-file` | zamjenjuje predložak iz datoteke | 5, 10 |
 | `--api-key` | obvezno prije otvaranja prema mreži | 2 |
 
-::: {.neprovjereno}
-`--api-key` preuzet je iz dokumentacije, bez pokretanja. `--chat-template-file` pokrenut je samo s pokusnim predlošcima iz poglavlja 5.
+::: {.drugacije}
+`--api-key` isproban je s llama.cppom b12110: bez ključa i s krivim ključem odgovor je 401, s pravim 200, a `/health` odgovara i bez ključa. `--chat-template-file` pokrenut je samo s pokusnim predlošcima iz poglavlja 5.
 :::
 
 Četiri korisnika po 8192 tokena traže `-c 32768 -np 4` (8).

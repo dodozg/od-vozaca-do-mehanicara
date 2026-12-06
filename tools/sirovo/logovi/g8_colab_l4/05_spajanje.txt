@@ -1,0 +1,492 @@
+### naredba: axolotl merge-lora kvaka.yml --lora-model-dir=izlaz/kvaka-qlora
+
+     #@@ #@@      @@# @@#
+    @@  @@          @@  @@           =@@#                               @@                 #@    =@@#.
+    @@    #@@@@@@@@@    @@           #@#@=                              @@                 #@     .=@@
+      #@@@@@@@@@@@@@@@@@            =@# @#     ##=     ##    =####=+    @@      =#####+  =#@@###.   @@
+    @@@@@@@@@@/  +@@/  +@@          #@  =@=     #@=   @@   =@#+  +#@#   @@    =@#+  +#@#   #@.      @@
+    @@@@@@@@@@  ##@@  ##@@         =@#   @#      =@# @#    @@      @@   @@    @@      #@   #@       @@
+     @@@@@@@@@@@@@@@@@@@@          #@=+++#@=      =@@#     @@      @@   @@    @@      #@   #@       @@
+                                  =@#=====@@     =@# @#    @@      @@   @@    @@      #@   #@       @@
+    @@@@@@@@@@@@@@@@  @@@@        #@      #@=   #@=  +@@   #@#    =@#   @@.   =@#    =@#   #@.      @@
+                                 =@#       @#  #@=     #@   =#@@@@#=    +#@@=  +#@@@@#=    .##@@+   @@
+    @@@@  @@@@@@@@@@@@@@@@
+
+W1206 19:03:59.871000 11203 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1206 19:03:59.912000 11203 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2026-12-06 19:04:02,473] [INFO] [axolotl.integrations.base] Attempting to load plugin: axolotl.integrations.context_parallel.ContextParallelPlugin
+[2026-12-06 19:04:02,476] [INFO] [axolotl.integrations.base] Plugin loaded successfully: axolotl.integrations.context_parallel.ContextParallelPlugin
+[2026-12-06 19:04:02,476] [INFO] [axolotl.integrations.base] Attempting to load plugin: axolotl.integrations.expert_parallel.ExpertParallelPlugin
+[2026-12-06 19:04:02,479] [INFO] [axolotl.integrations.base] Plugin loaded successfully: axolotl.integrations.expert_parallel.ExpertParallelPlugin
+[2026-12-06 19:04:02,579] [WARNING] [axolotl.utils.schemas.config] Auto-enabling LoRA kernel optimizations for faster training. Please explicitly set `lora_*_kernel` config values to `false` to disable. See https://docs.axolotl.ai/docs/lora_optims.html for more info.
+[2026-12-06 19:04:02,670] [INFO] [axolotl.cli.config] config:
+{
+  "activation_offloading": false,
+  "adapter": "qlora",
+  "adapter_checkpoint_format": "gather",
+  "attn_decontaminates_packing": false,
+  "attn_needs_dtype_cast": false,
+  "attn_supports_packing": false,
+  "attn_uses_flash_lib": false,
+  "axolotl_config_path": "kvaka.yml",
+  "balance_labels": false,
+  "base_model": "Qwen/Qwen3-8B",
+  "base_model_config": "Qwen/Qwen3-8B",
+  "batch_size": 8,
+  "bf16": true,
+  "capabilities": {
+    "bf16": true,
+    "compute_capability": "sm_89",
+    "fp8": false,
+    "n_gpu": 1,
+    "n_node": 1,
+    "tf32": true
+  },
+  "chat_template": "tokenizer_default",
+  "context_parallel_size": 1,
+  "dataloader_num_workers": 1,
+  "dataloader_pin_memory": true,
+  "dataloader_prefetch_factor": 256,
+  "dataset_num_proc": 12,
+  "dataset_prepared_path": "izlaz/pripremljeno",
+  "datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/train.jsonl",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "ddp": false,
+  "device": "cuda:0",
+  "device_map": "auto",
+  "dion_rank_fraction": 1.0,
+  "dion_rank_multiple_of": 1,
+  "eaft_alpha": 1.0,
+  "eaft_k": 20,
+  "env_capabilities": {
+    "torch_version": "2.14.1"
+  },
+  "eval_batch_size": 2,
+  "eval_causal_lm_metrics": [
+    "sacrebleu",
+    "comet",
+    "ter",
+    "chrf"
+  ],
+  "eval_max_new_tokens": 128,
+  "eval_steps": 0.08333333333333333,
+  "eval_table_size": 0,
+  "evals_per_epoch": 4,
+  "experimental_skip_move_to_device": true,
+  "expert_parallel_backend": "auto",
+  "expert_parallel_dispatch_chunks": 1,
+  "expert_parallel_fallback_on_unsupported": true,
+  "expert_parallel_num_nvl_bytes": 268435456,
+  "expert_parallel_num_rdma_bytes": 0,
+  "expert_parallel_save_dispatch": false,
+  "expert_parallel_size": 1,
+  "fa_varlen_kwargs_in_collator": true,
+  "fp16": false,
+  "fsdp_version": 2,
+  "generate_samples": false,
+  "generation_do_sample": true,
+  "generation_max_new_tokens": 50,
+  "generation_prompt_ratio": 0.5,
+  "generation_temperature": 0.7,
+  "gradient_accumulation_steps": 4,
+  "gradient_checkpointing": true,
+  "gradient_checkpointing_kwargs": {
+    "use_reentrant": false
+  },
+  "include_tkps": true,
+  "label_balance_window_optim_steps": 1,
+  "layer_offloading": false,
+  "learning_rate": 0.0002,
+  "lisa_layers_attribute": "model.layers",
+  "load_best_model_at_end": false,
+  "load_in_4bit": true,
+  "load_in_8bit": false,
+  "local_rank": 0,
+  "logging_nan_inf_filter": true,
+  "logging_steps": 1,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_embedding_kernel": true,
+  "lora_fp32_gradients": false,
+  "lora_mlp_kernel": true,
+  "lora_model_dir": "izlaz/kvaka-qlora",
+  "lora_o_kernel": true,
+  "lora_qkv_kernel": true,
+  "lora_r": 16,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "loraplus_lr_embedding": 1e-06,
+  "lr_scheduler": "cosine",
+  "mean_resizing_embeddings": false,
+  "merge_compile": false,
+  "merge_compile_precision": "strict",
+  "merge_method": "legacy",
+  "merge_num_threads": 2,
+  "micro_batch_size": 2,
+  "mixlora_jitter_noise": 0.0,
+  "mixlora_num_experts": 8,
+  "mixlora_router_aux_loss_coef": 0.01,
+  "mixlora_router_init_range": 0.02,
+  "mixlora_top_k": 2,
+  "model_config_type": "qwen3",
+  "nf4_backend": "bitsandbytes",
+  "num_epochs": 3.0,
+  "num_generation_samples": 3,
+  "optimizer": "adamw_bnb_8bit",
+  "otel_metrics_host": "localhost",
+  "otel_metrics_port": 8000,
+  "output_dir": "izlaz/kvaka-qlora",
+  "ple_cpu_offload": false,
+  "pretrain_multipack_attn": true,
+  "profiler_steps_start": 0,
+  "qgalore_cos_threshold": 0.4,
+  "qgalore_gamma_proj": 2,
+  "qgalore_proj_bits": 4,
+  "qgalore_proj_group_size": 256,
+  "qgalore_proj_quant": true,
+  "qgalore_proj_type": "std",
+  "qgalore_queue_size": 5,
+  "qgalore_rank": 256,
+  "qgalore_scale": 0.25,
+  "qgalore_update_proj_gap": 200,
+  "qlora_sharded_model_loading": false,
+  "quantize_moe_experts": false,
+  "ray_num_workers": 1,
+  "relora_prune_method": "magnitude",
+  "resources_per_worker": {
+    "GPU": 1
+  },
+  "revision_of_model": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sample_packing_bin_size": 200,
+  "sample_packing_group_size": 100000,
+  "save_only_model": false,
+  "save_safetensors": true,
+  "save_steps": 0.16666666666666666,
+  "saves_per_epoch": 2,
+  "seed": 42,
+  "sequence_len": 1024,
+  "shuffle_before_merging_datasets": false,
+  "shuffle_merged_datasets": true,
+  "skip_prepare_dataset": false,
+  "streaming_multipack_buffer_size": 10000,
+  "strict": false,
+  "sync_profiler_start_step": 2,
+  "tensor_parallel_size": 1,
+  "test_datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/val.jsonl",
+      "split": "train",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "tf32": true,
+  "tiled_mlp_use_original_mlp": true,
+  "tokenizer_config": "Qwen/Qwen3-8B",
+  "tokenizer_save_jinja_files": true,
+  "torch_compile_regional": false,
+  "torch_dtype": "torch.bfloat16",
+  "train_on_inputs": false,
+  "trl": {
+    "async_prefetch": false,
+    "log_completions": false,
+    "mask_truncated_completions": false,
+    "ref_model_mixup_alpha": 0.9,
+    "ref_model_sync_steps": 64,
+    "replay_buffer_size": 0,
+    "replay_recompute_logps": true,
+    "reroll_max_groups": 1,
+    "reroll_start_fraction": 1.0,
+    "reward_num_workers": 1,
+    "scale_rewards": true,
+    "skip_zero_advantage_batches": true,
+    "sync_ref_model": false,
+    "use_data_producer": false,
+    "use_vllm": false,
+    "vllm_lora_sync": false,
+    "vllm_server_host": "0.0.0.0",
+    "vllm_server_port": 8000
+  },
+  "use_otel_metrics": false,
+  "use_ray": false,
+  "val_set_size": 0.0,
+  "vllm": {
+    "device": "auto",
+    "dtype": "auto",
+    "host": "0.0.0.0",
+    "port": 8000
+  },
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.0,
+  "world_size": 1
+}
+[2026-12-06 19:04:02,773] [WARNING] [axolotl.utils.schemas.config] Auto-enabling LoRA kernel optimizations for faster training. Please explicitly set `lora_*_kernel` config values to `false` to disable. See https://docs.axolotl.ai/docs/lora_optims.html for more info.
+[2026-12-06 19:04:02,799] [INFO] [axolotl.cli.config] config:
+{
+  "activation_offloading": false,
+  "adapter": "qlora",
+  "adapter_checkpoint_format": "gather",
+  "attn_decontaminates_packing": false,
+  "attn_needs_dtype_cast": false,
+  "attn_supports_packing": false,
+  "attn_uses_flash_lib": false,
+  "axolotl_config_path": "kvaka.yml",
+  "balance_labels": false,
+  "base_model": "Qwen/Qwen3-8B",
+  "base_model_config": "Qwen/Qwen3-8B",
+  "batch_size": 8,
+  "bf16": true,
+  "capabilities": {
+    "bf16": true,
+    "compute_capability": "sm_89",
+    "fp8": false,
+    "n_gpu": 1,
+    "n_node": 1,
+    "tf32": true
+  },
+  "chat_template": "tokenizer_default",
+  "context_parallel_size": 1,
+  "dataloader_num_workers": 1,
+  "dataloader_pin_memory": true,
+  "dataloader_prefetch_factor": 256,
+  "dataset_num_proc": 12,
+  "dataset_prepared_path": "izlaz/pripremljeno",
+  "datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/train.jsonl",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "ddp": false,
+  "device": "cuda:0",
+  "device_map": "auto",
+  "dion_rank_fraction": 1.0,
+  "dion_rank_multiple_of": 1,
+  "eaft_alpha": 1.0,
+  "eaft_k": 20,
+  "env_capabilities": {
+    "torch_version": "2.14.1"
+  },
+  "eval_batch_size": 2,
+  "eval_causal_lm_metrics": [
+    "sacrebleu",
+    "comet",
+    "ter",
+    "chrf"
+  ],
+  "eval_max_new_tokens": 128,
+  "eval_steps": 0.08333333333333333,
+  "eval_table_size": 0,
+  "evals_per_epoch": 4,
+  "experimental_skip_move_to_device": true,
+  "expert_parallel_backend": "auto",
+  "expert_parallel_dispatch_chunks": 1,
+  "expert_parallel_fallback_on_unsupported": true,
+  "expert_parallel_num_nvl_bytes": 268435456,
+  "expert_parallel_num_rdma_bytes": 0,
+  "expert_parallel_save_dispatch": false,
+  "expert_parallel_size": 1,
+  "fa_varlen_kwargs_in_collator": true,
+  "fp16": false,
+  "fsdp_version": 2,
+  "generate_samples": false,
+  "generation_do_sample": true,
+  "generation_max_new_tokens": 50,
+  "generation_prompt_ratio": 0.5,
+  "generation_temperature": 0.7,
+  "gradient_accumulation_steps": 4,
+  "gradient_checkpointing": true,
+  "gradient_checkpointing_kwargs": {
+    "use_reentrant": false
+  },
+  "include_tkps": true,
+  "label_balance_window_optim_steps": 1,
+  "layer_offloading": false,
+  "learning_rate": 0.0002,
+  "lisa_layers_attribute": "model.layers",
+  "load_best_model_at_end": false,
+  "load_in_4bit": false,
+  "load_in_8bit": false,
+  "local_rank": 0,
+  "logging_nan_inf_filter": true,
+  "logging_steps": 1,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_embedding_kernel": true,
+  "lora_fp32_gradients": false,
+  "lora_mlp_kernel": true,
+  "lora_model_dir": "izlaz/kvaka-qlora",
+  "lora_o_kernel": true,
+  "lora_qkv_kernel": true,
+  "lora_r": 16,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "loraplus_lr_embedding": 1e-06,
+  "lr_scheduler": "cosine",
+  "mean_resizing_embeddings": false,
+  "merge_compile": false,
+  "merge_compile_precision": "strict",
+  "merge_lora": true,
+  "merge_method": "legacy",
+  "merge_num_threads": 2,
+  "micro_batch_size": 2,
+  "mixlora_jitter_noise": 0.0,
+  "mixlora_num_experts": 8,
+  "mixlora_router_aux_loss_coef": 0.01,
+  "mixlora_router_init_range": 0.02,
+  "mixlora_top_k": 2,
+  "model_config_type": "qwen3",
+  "nf4_backend": "bitsandbytes",
+  "num_epochs": 3.0,
+  "num_generation_samples": 3,
+  "optimizer": "adamw_bnb_8bit",
+  "otel_metrics_host": "localhost",
+  "otel_metrics_port": 8000,
+  "output_dir": "izlaz/kvaka-qlora",
+  "ple_cpu_offload": false,
+  "pretrain_multipack_attn": true,
+  "profiler_steps_start": 0,
+  "qgalore_cos_threshold": 0.4,
+  "qgalore_gamma_proj": 2,
+  "qgalore_proj_bits": 4,
+  "qgalore_proj_group_size": 256,
+  "qgalore_proj_quant": true,
+  "qgalore_proj_type": "std",
+  "qgalore_queue_size": 5,
+  "qgalore_rank": 256,
+  "qgalore_scale": 0.25,
+  "qgalore_update_proj_gap": 200,
+  "qlora_sharded_model_loading": false,
+  "quantize_moe_experts": false,
+  "ray_num_workers": 1,
+  "relora_prune_method": "magnitude",
+  "resources_per_worker": {
+    "GPU": 1
+  },
+  "revision_of_model": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sample_packing_bin_size": 200,
+  "sample_packing_group_size": 100000,
+  "save_only_model": false,
+  "save_safetensors": true,
+  "save_steps": 0.16666666666666666,
+  "saves_per_epoch": 2,
+  "seed": 42,
+  "sequence_len": 1024,
+  "shuffle_before_merging_datasets": false,
+  "shuffle_merged_datasets": true,
+  "skip_prepare_dataset": false,
+  "streaming_multipack_buffer_size": 10000,
+  "strict": false,
+  "sync_profiler_start_step": 2,
+  "tensor_parallel_size": 1,
+  "test_datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/val.jsonl",
+      "split": "train",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "tf32": true,
+  "tiled_mlp_use_original_mlp": true,
+  "tokenizer_config": "Qwen/Qwen3-8B",
+  "tokenizer_save_jinja_files": true,
+  "torch_compile_regional": false,
+  "torch_dtype": "torch.bfloat16",
+  "train_on_inputs": false,
+  "trl": {
+    "async_prefetch": false,
+    "log_completions": false,
+    "mask_truncated_completions": false,
+    "ref_model_mixup_alpha": 0.9,
+    "ref_model_sync_steps": 64,
+    "replay_buffer_size": 0,
+    "replay_recompute_logps": true,
+    "reroll_max_groups": 1,
+    "reroll_start_fraction": 1.0,
+    "reward_num_workers": 1,
+    "scale_rewards": true,
+    "skip_zero_advantage_batches": true,
+    "sync_ref_model": false,
+    "use_data_producer": false,
+    "use_vllm": false,
+    "vllm_lora_sync": false,
+    "vllm_server_host": "0.0.0.0",
+    "vllm_server_port": 8000
+  },
+  "use_otel_metrics": false,
+  "use_ray": false,
+  "val_set_size": 0.0,
+  "vllm": {
+    "device": "auto",
+    "dtype": "auto",
+    "host": "0.0.0.0",
+    "port": 8000
+  },
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.0,
+  "world_size": 1
+}
+[2026-12-06 19:04:02,800] [INFO] [axolotl.cli.merge_lora] Using 2 CPU threads for LoRA merge
+[2026-12-06 19:04:02,801] [INFO] [axolotl.cli.utils.load] loading tokenizer... Qwen/Qwen3-8B
+[2026-12-06 19:04:04,281] [INFO] [axolotl.cli.utils.load] loading model...
+[2026-12-06 19:04:04,285] [INFO] [axolotl.monkeypatch.parallel_weight_conversion] Parallel weight conversion enabled (6 copy threads for stack/cat)
+[2026-12-06 19:04:04,296] [INFO] [axolotl.monkeypatch.peft.utils] patching prepare_model_for_kbit_training to allow for overrides
+[2026-12-06 19:04:06,985] [INFO] [axolotl.monkeypatch.lora_kernels] Patched attention class with LoRA optims: Qwen3Attention
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:48,  3.68it/s]Loading weights:   1%|          | 2/399 [00:00<02:00,  3.30it/s]Loading weights:   4%|▍         | 15/399 [00:00<00:13, 29.25it/s]Loading weights:   7%|▋         | 27/399 [00:00<00:07, 47.15it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:05, 60.46it/s]Loading weights:  13%|█▎        | 52/399 [00:01<00:04, 77.15it/s]Loading weights:  16%|█▌        | 64/399 [00:01<00:03, 87.81it/s]Loading weights:  19%|█▉        | 75/399 [00:01<00:03, 93.21it/s]Loading weights:  22%|██▏       | 87/399 [00:01<00:03, 98.47it/s]Loading weights:  25%|██▍       | 98/399 [00:01<00:02, 100.97it/s]Loading weights:  27%|██▋       | 109/399 [00:01<00:02, 100.97it/s]Loading weights:  31%|███       | 122/399 [00:01<00:02, 106.70it/s]Loading weights:  34%|███▎      | 134/399 [00:01<00:02, 110.27it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:02, 107.86it/s]Loading weights:  40%|███▉      | 159/399 [00:02<00:02, 103.95it/s]Loading weights:  43%|████▎     | 170/399 [00:02<00:02, 105.44it/s]Loading weights:  45%|████▌     | 181/399 [00:02<00:02, 106.55it/s]Loading weights:  48%|████▊     | 192/399 [00:02<00:01, 106.74it/s]Loading weights:  51%|█████     | 203/399 [00:02<00:01, 105.57it/s]Loading weights:  54%|█████▎    | 214/399 [00:02<00:01, 106.18it/s]Loading weights:  56%|█████▋    | 225/399 [00:02<00:01, 107.21it/s]Loading weights:  59%|█████▉    | 236/399 [00:02<00:01, 107.60it/s]Loading weights:  62%|██████▏   | 247/399 [00:02<00:01, 108.09it/s]Loading weights:  65%|██████▍   | 259/399 [00:02<00:01, 103.42it/s]Loading weights:  68%|██████▊   | 273/399 [00:03<00:01, 113.27it/s]Loading weights:  71%|███████▏  | 285/399 [00:03<00:01, 112.46it/s]Loading weights:  75%|███████▍  | 298/399 [00:03<00:00, 115.06it/s]Loading weights:  78%|███████▊  | 310/399 [00:03<00:00, 115.12it/s]Loading weights:  81%|████████  | 323/399 [00:03<00:00, 111.47it/s]Loading weights:  84%|████████▍ | 335/399 [00:03<00:00, 105.08it/s]Loading weights:  87%|████████▋ | 347/399 [00:03<00:00, 102.04it/s]Loading weights:  90%|█████████ | 361/399 [00:03<00:00, 111.65it/s]Loading weights:  93%|█████████▎| 373/399 [00:04<00:00, 111.77it/s]Loading weights:  96%|█████████▋| 385/399 [00:04<00:00, 111.59it/s]Loading weights: 100%|██████████| 399/399 [00:04<00:00, 94.64it/s] 
+[2026-12-06 19:04:12,529] [INFO] [axolotl.loaders.model] Converting modules to torch.bfloat16
+trainable params: 43,646,976 || all params: 8,234,382,336 || trainable%: 0.5301
+[2026-12-06 19:04:14,556] [INFO] [axolotl.monkeypatch.lora_kernels] LoRA kernels: dropout=0.05 enabled
+[2026-12-06 19:04:14,559] [INFO] [axolotl.cli.merge_lora] Running merge of LoRA with base model...
+Unloading and merging model:   0%|          | 0/547 [00:00<?, ?it/s]Unloading and merging model:   1%|▏         | 7/547 [00:00<00:09, 59.46it/s]Unloading and merging model: 100%|██████████| 547/547 [00:00<00:00, 2781.24it/s]
+[2026-12-06 19:04:14,770] [INFO] [axolotl.cli.merge_lora] Saving merged model to: izlaz/kvaka-qlora/merged...
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:56<00:00, 56.39s/it]Writing model shards: 100%|██████████| 1/1 [00:56<00:00, 56.69s/it]
+### 05_spajanje: izlazni kod 0, trajanje 82 s, najveći VRAM (nvidia-smi -l 5) 16482 MiB

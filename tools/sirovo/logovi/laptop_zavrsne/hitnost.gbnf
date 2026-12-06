@@ -1,0 +1,1 @@
+root ::= "hitnost: " ("niska" | "srednja" | "visoka")

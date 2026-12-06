@@ -1,0 +1,59 @@
+Actual environment location may have moved due to redirects, links or junctions.
+  Requested location: "D:\llm-vjezbe\models\venv_mk2\Scripts\python.exe"
+  Actual location:    "D:\llm-modeli\venv_mk2\Scripts\python.exe"
+Collecting annotated-types==0.8.0 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 3))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting click==8.5.0 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 4))
+  Using cached click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting colorama==0.4.6 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 5))
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting einops==0.8.2 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 6))
+  Using cached einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting mergekit==0.1.5 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 7))
+  Using cached mergekit-0.1.5-py3-none-any.whl.metadata (26 kB)
+Collecting numpy==2.5.4 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 8))
+  Using cached numpy-2.5.4-cp314-cp314-win_amd64.whl.metadata (6.6 kB)
+Collecting protobuf==7.36.2 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 9))
+  Using cached protobuf-7.36.2-cp310-abi3-win_amd64.whl.metadata (595 bytes)
+Collecting pydantic==2.14.2 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 10))
+  Using cached pydantic-2.14.2-py3-none-any.whl.metadata (137 kB)
+Collecting pydantic_core==2.50.2 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 11))
+  Using cached pydantic_core-2.50.2-cp314-cp314-win_amd64.whl.metadata (6.7 kB)
+Collecting PyYAML==6.0.3 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 12))
+  Using cached pyyaml-6.0.3-cp314-cp314-win_amd64.whl.metadata (2.4 kB)
+Collecting scipy==1.18.1 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 13))
+  Using cached scipy-1.18.1-cp314-cp314-win_amd64.whl.metadata (61 kB)
+Collecting sentencepiece==0.2.2 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 14))
+  Using cached sentencepiece-0.2.2-cp314-cp314-win_amd64.whl.metadata (34 kB)
+Collecting tqdm==4.70.1 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 15))
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-inspection==0.4.5 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 16))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r G:/My Drive/Code/llm-prirucnik/prilozi/okruzenje/requirements-mergekit.txt (line 17))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached click-8.5.0-py3-none-any.whl (125 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached einops-0.8.2-py3-none-any.whl (65 kB)
+Using cached mergekit-0.1.5-py3-none-any.whl (219 kB)
+Using cached numpy-2.5.4-cp314-cp314-win_amd64.whl (12.7 MB)
+Using cached protobuf-7.36.2-cp310-abi3-win_amd64.whl (456 kB)
+Using cached pydantic-2.14.2-py3-none-any.whl (490 kB)
+Using cached pydantic_core-2.50.2-cp314-cp314-win_amd64.whl (2.3 MB)
+Using cached pyyaml-6.0.3-cp314-cp314-win_amd64.whl (156 kB)
+Using cached scipy-1.18.1-cp314-cp314-win_amd64.whl (37.4 MB)
+Using cached sentencepiece-0.2.2-cp314-cp314-win_amd64.whl (1.4 MB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-inspection, typing_extensions, tqdm, sentencepiece, scipy, PyYAML, pydantic_core, pydantic, protobuf, numpy, mergekit, einops, colorama, click, annotated-types
+
+Successfully installed PyYAML-6.0.3 annotated-types-0.8.0 click-8.5.0 colorama-0.4.6 einops-0.8.2 mergekit-0.1.5 numpy-2.5.4 protobuf-7.36.2 pydantic-2.14.2 pydantic_core-2.50.2 scipy-1.18.1 sentencepiece-0.2.2 tqdm-4.70.1 typing-inspection-0.4.5 typing_extensions-4.16.0
+
+[notice] A new release of pip is available: 26.1.1 -> 26.3
+[notice] To update, run: D:\llm-vjezbe\models\venv_mk2\Scripts\python.exe -m pip install --upgrade pip
+pip exit 0
+Usage: mergekit-yaml [OPTIONS] CONFIG_FILE OUT_PATH
+
+Dangerous Options:
+  --allow-crimes / --no-allow-crimes

@@ -1,0 +1,3 @@
+
+[notice] A new release of pip is available: 26.1.1 -> 26.3
+[notice] To update, run: D:\llm-vjezbe\venv\Scripts\python.exe -m pip install --upgrade pip
