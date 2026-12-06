@@ -1,0 +1,28 @@
+### datum (UTC)
+Sun Dec  6 11:21:17 AM UTC 2026
+
+### kartica
+name, memory.total [MiB], memory.used [MiB], driver_version, compute_cap
+Tesla T4, 15360 MiB, 0 MiB, 580.82.07, 7.5
+
+### procesi na kartici (prije početka)
+pid, process_name, used_gpu_memory [MiB]
+
+### procesor
+CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz
+
+### RAM (MB)
+               total        used        free      shared  buff/cache   available
+Mem:           52214        1730       47854           2        3245       50483
+Swap:              0           0           0
+
+### disk
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         236G   83M  236G   1% /
+
+### python
+Python 3.13.16
+
+### je li u ovom runtimeu prošao g5 (llama-server s CUDA-om)
+ls: cannot access '/content/g5/llama.cpp/build/bin/llama-server': No such file or directory

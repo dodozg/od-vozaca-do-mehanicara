@@ -1,0 +1,12 @@
+### okruženje llmcompressor: izlazni kod 0, trajanje 25 s
+### okruženje vllm: izlazni kod 0, trajanje 16 s
+### 04_fp8: izlazni kod 0, trajanje 30 s, najveći VRAM (nvidia-smi -l 5) 1704 MiB
+### vllm serve iz knjige: spreman=0 nakon 115 s
+### vllm serve iz knjige: najveći VRAM (nvidia-smi -l 5) 5824 MiB
+### 06_opterecenje_vllm_FP8: izlazni kod 1, trajanje 93 s, najveći VRAM (nvidia-smi -l 5) 5824 MiB
+### 06_zlatni_vllm_FP8: izlazni kod 1, trajanje 75 s, najveći VRAM (nvidia-smi -l 5) 5082 MiB
+### 06_zlatni_vllm_BF16: izlazni kod 1, trajanje 70 s, najveći VRAM (nvidia-smi -l 5) 8018 MiB
+### 06_zlatni_vllm_FP8_kvfp8: izlazni kod 1, trajanje 91 s, najveći VRAM (nvidia-smi -l 5) 5824 MiB
+### 07_pretvorba_Q8_0: izlazni kod 0, trajanje 66 s, najveći VRAM (nvidia-smi -l 5) 0 MiB
+### 07_opterecenje_llama_Q8_0: izlazni kod 0, trajanje 27 s, najveći VRAM (nvidia-smi -l 5) 4014 MiB
+### 07_zlatni_llama_Q8_0: izlazni kod 0, trajanje 87 s, najveći VRAM (nvidia-smi -l 5) 4016 MiB

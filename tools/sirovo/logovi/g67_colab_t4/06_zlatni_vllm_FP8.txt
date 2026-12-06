@@ -1,0 +1,25 @@
+### naredba: python3 -X utf8 skripte_vllm/l8_tocnost.py SmolLM3-3B-FP8-Dynamic SmolLM3-3B-FP8-vLLM podaci logovi/06_server_zlatni_FP8.txt logovi/tocnost_zlatni.csv --no-rea --port 8095 --ispis 3
+### SmolLM3-3B-FP8-vLLM: ucitavanje 89.1 s
+Traceback (most recent call last):
+  File "/content/g67/skripte_vllm/l8_tocnost.py", line 34, in <module>
+    r = s.post("/v1/chat/completions", tijelo)
+  File "/content/g67/skripte_vllm/posluzitelj.py", line 49, in post
+    with urllib.request.urlopen(z, timeout=vrijeme) as r: o = json.loads(r.read().decode("utf-8"))
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+### 06_zlatni_vllm_FP8: izlazni kod 1, trajanje 91 s, najveći VRAM (nvidia-smi -l 5) 13479 MiB

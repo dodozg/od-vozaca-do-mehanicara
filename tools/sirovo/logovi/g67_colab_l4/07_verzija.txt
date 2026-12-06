@@ -1,0 +1,6 @@
+version: 0.9.0-dev (build 1, commit cd959ba)
+built with GNU 13.3.0 for Linux x86_64
+total 3198816
+drwxr-xr-x  2 root root       4096 Dec  5 19:27 .
+drwxr-xr-x 12 root root       4096 Dec  5 19:26 ..
+-rw-r--r--  1 root root 3275575200 Dec  5 19:27 SmolLM3-3B-Q8_0.gguf

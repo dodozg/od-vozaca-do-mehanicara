@@ -1,0 +1,10 @@
+### naredba: python3 -X utf8 skripte_vllm/l8_tocnost.py SmolLM3-3B-FP8-Dynamic SmolLM3-3B-FP8-kvFP8-vLLM podaci logovi/06_server_zlatni_FP8_kvfp8.txt logovi/tocnost_zlatni.csv --no-rea --port 8095 --ispis 3
+Traceback (most recent call last):
+  File "/content/g67/skripte_vllm/l8_tocnost.py", line 26, in <module>
+    with Posluzitelj(a.model, a.log, port=a.port, args=args) as s:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/g67/skripte_vllm/posluzitelj.py", line 37, in __enter__
+    if self.p.poll() is not None: raise RuntimeError(f"posluzitelj je stao, exit={self.p.returncode}")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: posluzitelj je stao, exit=1
+### 06_zlatni_vllm_FP8_kvfp8: izlazni kod 1, trajanje 91 s, najveći VRAM (nvidia-smi -l 5) 5824 MiB

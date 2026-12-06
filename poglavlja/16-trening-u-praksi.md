@@ -13,7 +13,7 @@ Mehanizam iz poglavlja 15 sada dobiva naredbe. Poglavlje ima tri razine i svaka 
 
 - **Razina 1, simulator `CPU`:** stvarno pokrenuto, sve brojke su izmjerene.
 - **Razina 2, cijeli lanac `CPU`:** stvarno pokrenuto, od adaptera do kvantiziranog modela.
-- **Razina 3, pravi trening `najam GPU-a`:** autor ovo nije pokrenuo. Sintaksa je provjerena prema dokumentaciji, a rezultati su tvoji.
+- **Razina 3, pravi trening `najam GPU-a`:** pokrenuto na unajmljenim karticama u Google Colabu, s Qwen3-8B, od treninga do zlatnog skupa. Cijene i drugi strojevi nisu mjereni.
 
 Mjerni stroj je laptop s i5-10210U, 16 GB RAM-a i bez GPU-a, uz 4 dretve, torch 2.15.0, transformers 5.22.1 i peft 0.21.2. Tvoje će vrijeme biti drukčije, pa izmjeri svoje.
 
@@ -149,7 +149,7 @@ Ponavlja sistemsku poruku, petlja i prelazi na češki. Nakon treninga, na zlatn
 
 Model je naučio oblik: ključeve, njihov redoslijed, JSON i kraj odgovora. "peščenici" dolazi iz adrese, a "gospa" iz načina obraćanja. Takvih riječi u sintetičkom treningu nema, pa je jaz između 81,7 % na validaciji i 43,8 % na zlatnom skupu cijena podataka koji ne liče na stvarnost. Greška je ona ista iz poglavlja 14.
 
-**Ovo dokazuje samo mehanizam, kvalitetu još ne.** Oblik je naučen, a Kvakin cilj od 90 % točnosti po polju ovaj model ne doseže ni izdaleka. Cilj nije dosegnut ni na jednom izmjerenom modelu: najbolja je Gemma 4 E2B sa shemom i bez treninga, sa 74,4 %. Ni ta usporedba nije čista jer je Gemma dobila punu sistemsku poruku s dopuštenim vrijednostima. Na 40 primjera jedno polje vrijedi 0,625 boda, pa male razlike ništa ne znače.
+**Ovo dokazuje samo mehanizam, kvalitetu još ne.** Oblik je naučen, a Kvakin cilj od 90 % točnosti po polju ovaj model ne doseže ni izdaleka. Na laptopu cilj nije dosegnut ni na jednom modelu: najbolja je Gemma 4 E2B sa shemom i bez treninga, sa 74,4 %. Ni ta usporedba nije čista jer je Gemma dobila punu sistemsku poruku s dopuštenim vrijednostima. Cilj je dosegnut tek s mnogo većim modelom na unajmljenoj kartici (razina 3, „Cijeli lanac na kartici”). Na 40 primjera jedno polje vrijedi 0,625 boda, pa male razlike ništa ne znače.
 
 ## Razina 2: cijeli lanac `CPU`
 
@@ -278,7 +278,7 @@ Ako baza odbije, a podešeni model odgovori, zaustavi isporuku dok ne doznaš za
 
 ## Razina 3: pravi trening `najam GPU-a`
 
-Na ovoj razini izmjerena su tri recepta na unajmljenim karticama u Google Colabu, sva s modelom Qwen3-8B, istim podacima i istim batchom: QLoRA kroz PEFT na kartici T4 (poglavlje 15) te Axolotl i Unsloth na kartici L4, 5. 12. 2026. Axolotl v0.21.1 (27. 10. 2026.) i Unsloth 2026.11.2 (4. 11. 2026.) pokrenuti su s konfiguracijom i skriptom iz ovog odjeljka. Objašnjenja ključeva potječu iz dokumentacije i izvornog koda od 5. 11. 2026. Spojeni modeli nisu pretvoreni u GGUF ni provjereni zlatnim skupom. Prije plaćanja provjeri ključeve za svoju inačicu.
+Na ovoj razini izmjerena su tri recepta na unajmljenim karticama u Google Colabu, sva s modelom Qwen3-8B, istim podacima i istim batchom: QLoRA kroz PEFT na kartici T4 (poglavlje 15) te Axolotl i Unsloth na kartici L4, 5. 12. 2026. Axolotl v0.21.1 (27. 10. 2026.) i Unsloth 2026.11.2 (4. 11. 2026.) pokrenuti su s konfiguracijom i skriptom iz ovog odjeljka. Objašnjenja ključeva potječu iz dokumentacije i izvornog koda od 5. 11. 2026. Trening s Axolotlom zatim je ponovljen i prošao je cijeli lanac do Q4_K_M i zlatnog skupa (odjeljak „Cijeli lanac na kartici”). Modeli iz PEFT-a i Unslotha nisu pretvoreni u GGUF ni provjereni zlatnim skupom. Prije plaćanja provjeri ključeve za svoju inačicu.
 
 ### Izbor alata
 
@@ -479,6 +479,50 @@ Skripta radi kao cjelina. Ispisani primjer počinje s `<|im_start|>system`, bez 
 
 Unsloth ima i `save_pretrained_gguf` s `quantization_method="q4_k_m"`, jednu naredbu umjesto tri. Vlastiti lanac je bolji za prvi put jer između koraka možeš mjeriti.
 
+### Cijeli lanac na kartici
+
+Razina 2 prošla je lanac s malim modelom na CPU-u. Ovdje je isti lanac pokrenut s pravim treningom, na kartici L4 u Google Colabu, 5. 12. 2026.:
+
+1. trening YAML-om za Axolotl iz ovog poglavlja (Qwen3-8B) i `axolotl merge-lora`;
+2. pretvorba spojenog modela u F16 GGUF i kvantizacija u Q4_K_M, naredbama iz razine 2, llama.cppom b12110 izgrađenim s CUDA-om;
+3. ista pretvorba za bazu bez treninga, da se vidi koliko donosi LoRA;
+4. zlatni skup skriptom `l8_tocnost.py` kroz `llama-server` na kartici, s punom sistemskom porukom `sustav.txt`, `--reasoning off` i temperaturom 0.
+
+To su isti uvjeti pod kojima je Gemma na laptopu dala 74,4 %. Bilježnica je `prilozi/vjezbe_gpu/g5_cijeli_lanac.ipynb`.
+
+| Model | Način | Točnost | `uredaj`/`kvar`/`dio`/`hitnost` | Cijeli zapisnik | p95 |
+|---|---|---:|---|---:|---:|
+| baza, Q4_K_M | shema | 83,1 % (133/160) | 37/34/33/29 | 18/40 | 1,1 s |
+| baza, Q4_K_M | bez sheme | 78,7 % (126/160) | 37/30/30/29 | 15/40 | 1,1 s |
+| LoRA, F16 | shema | 92,5 % (148/160) | 39/39/37/33 | 28/40 | 2,6 s |
+| LoRA, Q4_K_M | shema | 91,9 % (147/160) | 39/38/37/33 | 28/40 | 0,9 s |
+| LoRA, Q4_K_M | bez sheme | 91,9 % (147/160) | 39/38/37/33 | 28/40 | 0,9 s |
+
+JSON je valjan u svih 40 odgovora u svakom retku. Latencija je izmjerena na kartici, jedan zapisnik za drugim, pa nije usporediva s laptopom.
+
+- **Cilj od 90 % je dosegnut**, ali tijesno. Za 90 % treba 144 polja, a LoRA Q4_K_M ima 147. Rezerva su 3 polja, a jedno polje vrijedi 0,625 boda.
+- **Pola skoka dala je veća baza, a pola LoRA.** Qwen3-8B bez treninga ima 133 polja, 14 više od Gemme na laptopu. LoRA dodaje još 14 polja (izračun: 147 − 133).
+- **Q4_K_M gubi jedno polje** prema F16, u polju `kvar`. To je unutar tolerancije iz poglavlja 12.
+- **Shema više ništa ne dodaje.** LoRA daje isti rezultat sa shemom i bez nje jer je oblik naučen. Bazi bez sheme nedostaje 7 polja, u poljima `kvar` i `dio`.
+- **`hitnost` je i dalje najslabija:** 33/40.
+
+Brojke iz lanca:
+
+| Korak | Trajanje | Vrh VRAM-a |
+|---|---:|---:|
+| trening, 90 koraka (`train_runtime`) | 632,6 s | 8344 MiB |
+| `axolotl merge-lora` | 88 s | 16 482 MiB |
+| pretvorba u F16 GGUF | 132 s | – |
+| kvantizacija u Q4_K_M | 192 s | – |
+| `llama-server`, LoRA Q4_K_M | – | 5956 MiB |
+| `llama-server`, LoRA F16 | – | 15 950 MiB |
+
+F16 GGUF ima 16 388 043 712 B, a Q4_K_M 5 027 783 616 B. Pretvorba i kvantizacija rade na procesoru, pa kartica tada miruje. Predložak je isti u sva četiri GGUF-a, s bazom i bez nje, i jednak je datoteci `chat_template.jinja` spojenog modela (4168 znakova).
+
+Ponovljeni trening nije dao iste brojke kao prvi s istim YAML-om. Validacijski gubitak na kraju bio je 0,0137, a u prvom treningu 0,0059. Najmanji je bio 0,0071, nakon prve epohe, a spojen je završni adapter. Spremljene međutočke nisu provjerene zlatnim skupom.
+
+Dvije ograde. Nijedan od 40 tekstova zlatnog skupa ne pojavljuje se doslovno u `train.jsonl` ni u `val.jsonl`, ali slični zapisnici nisu traženi. I trening i zlatni skup su izmišljeni podaci Kvake. Kod malog modela jaz između sintetičke validacije i zlatnog skupa bio je golem (81,7 % prema 43,8 %), a za Qwen3-8B točnost na validaciji nije mjerena. Na stvarnim zapisnicima ništa od ovoga nije provjereno.
+
 ### Što sačuvati
 
 Najmljeni stroj nestaje. Na vlastiti disk spremi:
@@ -526,14 +570,14 @@ Nakon treninga:
 
 ## Što bi Kvaki trebalo za 90 %
 
-Ovo je neizmjerena procjena i ništa ne obećava.
+Prvo izdanje ovog odjeljka bilo je neizmjerena procjena. Jedan od prijedloga, QLoRA na većoj bazi na unajmljenoj kartici, sada je izmjeren i dao je 91,9 % (odjeljak „Cijeli lanac na kartici”). Ostatak je i dalje procjena.
 
-**Stvarni podaci prije svega.** Najveći izmjereni jaz je onaj između sintetičke validacije i zlatnog skupa, 81,7 % prema 43,8 %. Trebaju pravi zapisnici s adresama, obraćanjima, kraticama i pogreškama, označeni pažljivo i složeni prema poglavlju 14, vjerojatno nekoliko puta više od 240 primjera. `hitnost` je najslabija i kod Gemme (26/40), a tu ni ljudi možda nemaju jasno pravilo. Bez dogovorene definicije nijedan model neće sustići oznake.
+**Veća baza.** SmolLM2 s 135 milijuna parametara u bazi na hrvatsko pitanje petlja i prelazi na češki. Gemma 4 E2B bez ikakvog treninga daje 74,4 % (119 polja), a Qwen3-8B bez treninga 83,1 % (133 polja). S LoRA-om Qwen3-8B dolazi do 147 polja, a za cilj treba 144. Ovo je najveći pomak koji je izmjeren: veća baza i LoRA na istim podacima.
 
-**Veća baza.** SmolLM2 s 135 milijuna parametara u bazi na hrvatsko pitanje petlja i prelazi na češki. Gemma 4 E2B bez ikakvog treninga daje 74,4 %. Razuman sljedeći pokus je QLoRA na bazi takve veličine, na najmljenom GPU-u, uz shemu iz poglavlja 13, jer shema jamči oblik i LoRA više ne mora učiti JSON. Do 90 % na 160 polja treba 144 točna, a Gemma ih ima 119. Tih 25 polja uglavnom su pogreške značenja, gdje LoRA ima najmanje jamstva (poglavlje 15).
+**Stvarni podaci.** Izmišljeni zlatni skup ne zamjenjuje stvarne zapisnike s adresama, obraćanjima, kraticama i pogreškama. Prije isporuke trebaju pravi zapisnici, označeni pažljivo i složeni prema poglavlju 14, i novi zlatni skup iz njih. `hitnost` je najslabija i kod Gemme (26/40) i kod Qwena s LoRA-om (33/40), a tu ni ljudi možda nemaju jasno pravilo. Bez dogovorene definicije nijedan model neće sustići oznake.
 
-**Plan izlaza.** Moguće je da ni tada cilj ne bude dosegnut. Onda treba odlučiti: niži cilj, ljudska provjera nesigurnih zapisnika ili napuštanje ideje. Provjeri i latenciju: Gemma na ovom laptopu ima p95 od 6,7 s, iznad cilja od 5 s.
+**Plan izlaza.** Rezerva od 3 polja na 40 zapisnika je mala, pa na stvarnim podacima cilj može pasti. Onda treba odlučiti: niži cilj, ljudska provjera nesigurnih zapisnika ili napuštanje ideje. Provjeri i stroj: Qwen3-8B Q4_K_M ima p95 od 0,9 s na kartici L4, a na laptopu iz ove knjige nije mjeren. Gemma na laptopu ima p95 od 6,7 s, iznad cilja od 5 s.
 
 ## Sažetak
 
-Simulator na SmolLM2 stvarno je pokrenuo LoRA trening na CPU-u, u 1531 s za 921 600 parametara, i pokazao da se oblik uči dok vrijednosti ostaju loše: 43,8 % na zlatnom skupu, daleko od Kvakinih 90 %. Prenaučenost se pojavila kao golem jaz (0,0011 prema 0,59) uz gotovo ravnu validaciju, a krivulja U nije se pojavila. Lanac od spajanja preko GGUF-a do kvantizacije radi, a Q4_K_M i Q8_0 tu su jednaki, dok Q2_K ruši model. Nakon svakog koraka ponovi zlatni skup i provjeri predložak, a na kraju i sigurnost. Pravi trening na najmljenom GPU-u ostaje neprovjeren kod autora, pa prije plaćanja prikvači inačice, pogledaj podatke kao tekst i izmjeri prvih 20 koraka.
+Simulator na SmolLM2 stvarno je pokrenuo LoRA trening na CPU-u, u 1531 s za 921 600 parametara, i pokazao da se oblik uči dok vrijednosti ostaju loše: 43,8 % na zlatnom skupu, daleko od Kvakinih 90 %. Prenaučenost se pojavila kao golem jaz (0,0011 prema 0,59) uz gotovo ravnu validaciju, a krivulja U nije se pojavila. Lanac od spajanja preko GGUF-a do kvantizacije radi, a Q4_K_M i Q8_0 tu su jednaki, dok Q2_K ruši model. Nakon svakog koraka ponovi zlatni skup i provjeri predložak, a na kraju i sigurnost. Na unajmljenoj kartici L4 QLoRA na Qwen3-8B prošla je isti lanac i na zlatnom skupu dala 91,9 %: cilj je dosegnut tijesno, na izmišljenim podacima, a pola skoka od Gemmine osnovice dala je veća baza. Prije plaćanja prikvači inačice, pogledaj podatke kao tekst i izmjeri prvih 20 koraka.

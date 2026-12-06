@@ -6,6 +6,16 @@ Broj izdanja upisuje se samo ovdje: naslovnica i objava uzimaju najgornji zapis.
 - **Ispravak** (`2026.11.1`, treći broj): ispravljene greške, a inačice i mjerenja ostaju isti. Datum stanja nasljeđuje se od prethodnog zapisa.
 - Novo izdanje u mjesecu koji već ima izdanje dobiva treći broj (`2026.12.1`) i vlastiti redak `Stanje alata i mjerenja`.
 
+## 2026.12.4
+
+Novo mjerenje: cijeli lanac s pravim QLoRA treningom (Qwen3-8B, kartica L4) te FP8 i vLLM iz poglavlja 18 na karticama L4, A100 i T4, sve u Google Colabu. Stanje alata i mjerenja: 6. 12. 2026. Alati: axolotl 0.21.1 i llama.cpp b12110 kao dosad; llmcompressor 0.15.0 (uz compressed-tensors 0.20.1, transformers 5.21.0) i vllm 0.33.0 (uz compressed-tensors 0.17.0, transformers 5.20.2), svaki u svom okruženju; ostala mjerenja nisu mijenjana.
+
+- Poglavlje 16, novi odjeljak „Cijeli lanac na kartici”: trening, spajanje, pretvorba u F16 GGUF i Q4_K_M, zlatni skup. Qwen3-8B s LoRA-om daje 91,9 % u Q4_K_M i 92,5 % u F16, baza bez treninga 83,1 %. Cilj od 90 % dosegnut je s rezervom od 3 polja, na izmišljenim podacima. Predložak je isti u sva četiri GGUF-a. Uvod poglavlja, razina 1, „Što bi Kvaki trebalo za 90 %” i sažetak to sada kažu.
+- Poglavlje 19: uvod, „LoRA za zapisnike”, „Spajanje, pretvorba i kvantizacija”, „Mjerenje štete”, „Posluživanje”, „Gdje Kvaka stvarno stoji” (zasebna tablica za karticu L4), sljedeći koraci i sažetak dopunjeni rezultatima s kartice L4. Na laptopu ciljevi i dalje nisu dosegnuti.
+- Poglavlje 18: umjesto četiri okvira „Nije pokrenuto” mjerenja. Naredba `vllm serve` radi doslovno na A100 i T4, a na L4 je stala jer FlashInfer traži `ninja`; log pokazuje koliko memorije ide modelu, a koliko KV cacheu. Recept za FP8 radi doslovno, za pola minute i uglavnom u RAM-u, pa oznaka vježbe sada kaže RAM 12 GB i VRAM 2 GB. Novi odjeljak „Rezultat vježbe” sa zlatnim skupom i testom opterećenja. FP8 KV cache izmjeren na A100, a na T4 ga vLLM odbija. Odjeljak „Zamka” sada ima tri kartice: na A100 nema nikakvog retka o FP8 jezgri, a na T4 FP8 model daje besmislicu i uz shemu ruši poslužitelj; `grep` je proširen riječju `selected`. Izmjereno je i što štiti `--api-key` i koje metrike postoje; dva nova retka u okviru „Simptom → uzrok”.
+- `mjerenja.md`: dvije dopune, od 5. 12. (cijeli lanac) i od 5. i 6. 12. 2026. (FP8 i vLLM).
+- Colab bilježnice `prilozi/vjezbe_gpu/g5_cijeli_lanac.ipynb` i `g6_g7_fp8_vllm.ipynb` (generatori `tools/colab/napravi_g5.py` i `napravi_g67.py`); sirovi logovi u `tools/sirovo/logovi/g5_colab_l4/`, `g67_colab_l4/`, `g67_colab_a100/` i `g67_colab_t4/`.
+
 ## 2026.12.3
 
 Novo mjerenje: Axolotl i Unsloth iz poglavlja 16 pokrenuti na grafičkoj kartici (NVIDIA L4 u Google Colabu), s Qwen3-8B. Stanje alata i mjerenja: 5. 12. 2026. Alati: axolotl 0.21.1 (uz transformers 5.20.1, peft 0.21.2, trl 1.14.1) i unsloth 2026.11.2 (uz transformers 5.17.0, trl 1.15.0), oba uz bitsandbytes 0.50.2 i Colabov torch 2.14.1; ostala mjerenja nisu mijenjana.

@@ -1,0 +1,6 @@
+podaci/zlatni.jsonl: OK
+podaci/sustav.txt: OK
+podaci/shema.json: OK
+skripte/l8_tocnost.py: OK
+skripte/l11_opterecenje.py: OK
+skripte/posluzitelj.py: OK

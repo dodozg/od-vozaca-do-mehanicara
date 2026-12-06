@@ -1,0 +1,10 @@
+### naredba: python3 -X utf8 skripte_vllm/l8_tocnost.py /root/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM3-3B/snapshots/a07cc9a04f16550a088caea529712d1d335b0ac1 SmolLM3-3B-BF16-vLLM podaci logovi/06_server_zlatni_BF16.txt logovi/tocnost_zlatni.csv --no-rea --port 8095 --ispis 3
+Traceback (most recent call last):
+  File "/content/g67/skripte_vllm/l8_tocnost.py", line 26, in <module>
+    with Posluzitelj(a.model, a.log, port=a.port, args=args) as s:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/g67/skripte_vllm/posluzitelj.py", line 37, in __enter__
+    if self.p.poll() is not None: raise RuntimeError(f"posluzitelj je stao, exit={self.p.returncode}")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: posluzitelj je stao, exit=1
+### 06_zlatni_vllm_BF16: izlazni kod 1, trajanje 70 s, najveći VRAM (nvidia-smi -l 5) 8018 MiB

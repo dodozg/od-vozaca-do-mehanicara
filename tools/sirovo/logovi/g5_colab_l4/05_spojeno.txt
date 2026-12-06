@@ -1,0 +1,9 @@
+total 16008764
+drwxr-xr-x 2 root root        4096 Dec  5 18:59 .
+drwxr-xr-x 7 root root        4096 Dec  5 18:58 ..
+-rw-r--r-- 1 root root        4168 Dec  5 18:59 chat_template.jinja
+-rw-r--r-- 1 root root        1593 Dec  5 18:58 config.json
+-rw-r--r-- 1 root root         214 Dec  5 18:58 generation_config.json
+-rw------- 1 root root 16381517208 Dec  5 18:59 model.safetensors
+-rw-r--r-- 1 root root         694 Dec  5 18:59 tokenizer_config.json
+-rw-r--r-- 1 root root    11422650 Dec  5 18:59 tokenizer.json

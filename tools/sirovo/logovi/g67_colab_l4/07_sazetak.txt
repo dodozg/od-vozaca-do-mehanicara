@@ -1,0 +1,14 @@
+### opterećenje, llama-server, Q8_0
+parallel  klijenti  kvu  n_ctx_slot  ttft_p50_s  ttft_p95_s  lat_p50_s  lat_p95_s  tps_po_klijentu_medijan  tps_ukupno  peakWS_MB
+1         1              8192        0.05        0.05        0.74       0.74       68.06                    65.44       2814
+1         4              8192        2.19        2.19        2.88       2.88       68.19                    66.65       2814
+2         2              4096        0.07        0.07        0.82       0.82       62.59                    117.43      3456
+2         4              4096        0.87        0.87        1.62       1.62       62.77                    118.71      3456
+4         4              2048        0.12        0.14        0.94       0.96       57.83                    204.93      3456
+4         8              2048        1.0         1.0         1.81       1.81       58.11                    211.9       3456
+4         4         ne   2048        0.12        0.15        0.94       0.96       58.21                    205.9       3456
+
+### zlatni skup (svi)
+model                         nacin   n   valjan_json  tocnost_polje  uredaj  kvar  dio  hitnost  cijeli  p50_s  p95_s
+SmolLM3-3B-Q8_0-llama-server  shema   40  40           0.319          26      5     5    15       0       0.8    0.9
+SmolLM3-3B-Q8_0-llama-server  prompt  40  3            0.006          1       0     0    0        0       1.3    1.3
