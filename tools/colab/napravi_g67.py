@@ -197,7 +197,8 @@ cd /content/g67
 unset HF_TOKEN HUGGING_FACE_HUB_TOKEN   # bez tokena, i ako je u Colabu spremljen
 export PYTHONUNBUFFERED=1
 export VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1   # vLLM bez slanja statistike korištenja
-export PATH=/content/g67/bin:$PATH            # u bin/ je samo poveznica na vllm iz njegovog okruženja
+export PATH=/content/g67/bin:$PATH            # u bin/ su samo poveznice na vllm i ninja iz njegovog okruženja
+export CUDA_HOME=/usr/local/cuda              # FlashInfer (uzorkovanje u vLLM-u) pri prvom pokretanju prevodi jezgre: treba nvcc i ninja
 # mjeri IME naredba...: pokreće naredbu uz "nvidia-smi ... -l 5" i bilježi izlazni kod, trajanje i najveći VRAM.
 # Neuspjeh je nalaz, pa ćelija ne staje.
 mjeri () {
@@ -251,6 +252,8 @@ if ! v_vllm/bin/python -c "import torch, sys; sys.exit(0 if torch.cuda.is_availa
   echo "### vllm: CUDA se nije vidjela, drugi pokušaj uz --torch-backend=auto: izlazni kod $?, trajanje $(( $(date +%s) - t0 )) s" | tee -a logovi/00_nalazi.txt
 fi
 ln -sf /content/g67/v_vllm/bin/vllm bin/vllm
+# Prvo pokretanje 5. 12. 2026. palo je jer ninja iz okruženja nije bio na PATH-u: FlashInfer ga traži za JIT prevođenje.
+ln -sf /content/g67/v_vllm/bin/ninja bin/ninja
 for o in v_llmc v_vllm; do
   echo "### $o"
   $o/bin/python - <<'PY' 2>&1
