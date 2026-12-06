@@ -1,0 +1,78 @@
+datum: 2026-12-06T19:15:43+01:00 | HF_HOME=D:/llm-vjezbe/hf_proba
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe version
+Hint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.
+version=2.6.0
+[izlaz 0, 4 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe auth whoami
+Error: Not logged in. Run `hf auth login` first.
+[izlaz 1, 3 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe download unsloth/gemma-4-E2B-it-GGUF --revision 0314792d7f1f7e229411f620751375812bb9faf2 --include *Q4_K_M*.gguf
+D:\llm-vjezbe\venv_hf\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in D:\llm-vjezbe\hf_proba\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+D:\llm-vjezbe\venv_hf\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in D:\llm-vjezbe\hf_proba\hub\models--unsloth--gemma-4-E2B-it-GGUF. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+path=D:\llm-vjezbe\hf_proba\hub\models--unsloth--gemma-4-E2B-it-GGUF\snapshots\0314792d7f1f7e229411f620751375812bb9faf2
+[izlaz 0, 250 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe cache verify unsloth/gemma-4-E2B-it-GGUF --revision 0314792d7f1f7e229411f620751375812bb9faf2
+Warning: 32 remote file(s) are missing locally. Use --fail-on-missing-files for details.
+repo_id=unsloth/gemma-4-E2B-it-GGUF repo_type=model checked=1 path=D:\llm-vjezbe\hf_proba\hub\models--unsloth--gemma-4-E2B-it-GGUF\snapshots\0314792d7f1f7e229411f620751375812bb9faf2
+[izlaz 0, 21 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe cache ls
+id	size	last_accessed	last_modified	refs
+model/unsloth/gemma-4-E2B-it-GGUF	3.1G	a few seconds ago	24 seconds ago	[]
+Found 1 repo(s) for a total of 1 revision(s) and 3.1G on disk.
+[izlaz 0, 2 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe cache ls --revisions
+id	revision	size	last_modified	refs
+model/unsloth/gemma-4-E2B-it-GGUF	0314792d7f1f7e229411f620751375812bb9faf2	3.1G	26 seconds ago	[]
+Found 1 repo(s) for a total of 1 revision(s) and 3.1G on disk.
+[izlaz 0, 2 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe cache rm model/unsloth/gemma-4-E2B-it-GGUF --dry-run
+About to delete 1 repo(s) totalling 3.1G.
+  - model/unsloth/gemma-4-E2B-it-GGUF (entire repo)
+dry_run=True repos=1 revisions=1 size=3.1G
+[izlaz 0, 2 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe cache prune --dry-run
+About to delete 1 unreferenced revision(s) (3.1G total).
+  - model/unsloth/gemma-4-E2B-it-GGUF (entire repo)
+dry_run=True revisions=1 incomplete=0 shared_blobs=0 size=3.1G
+[izlaz 0, 2 s]
+
+$ /d/llm-vjezbe/venv_hf/Scripts/hf.exe cache verify unsloth/gemma-4-E2B-it-GGUF
+Warning: 32 remote file(s) are missing locally. Use --fail-on-missing-files for details.
+repo_id=unsloth/gemma-4-E2B-it-GGUF repo_type=model checked=1 path=D:\llm-vjezbe\hf_proba\hub\models--unsloth--gemma-4-E2B-it-GGUF\snapshots\0314792d7f1f7e229411f620751375812bb9faf2
+[izlaz 0, 16 s]
+
+datoteka: D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf
+$ sha256sum D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf
+740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8 *D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf
+[izlaz 0, 25 s]
+
+očekivani sha256 (verzije.json): 740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8
+$ du -sh D:/llm-vjezbe/hf_proba
+2.9G	D:/llm-vjezbe/hf_proba
+[izlaz 0, 0 s]
+
+$ find D:/llm-vjezbe/hf_proba/hub -maxdepth 4
+D:/llm-vjezbe/hf_proba/hub
+D:/llm-vjezbe/hf_proba/hub/.locks
+D:/llm-vjezbe/hf_proba/hub/.locks/models--unsloth--gemma-4-E2B-it-GGUF
+D:/llm-vjezbe/hf_proba/hub/CACHEDIR.TAG
+D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF
+D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/blobs
+D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots
+D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2
+D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf
+D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/trees
+D:/llm-vjezbe/hf_proba/hub/models--unsloth--gemma-4-E2B-it-GGUF/trees/0314792d7f1f7e229411f620751375812bb9faf2.json
+[izlaz 0, 1 s]
+

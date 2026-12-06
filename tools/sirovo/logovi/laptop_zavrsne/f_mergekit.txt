@@ -1,0 +1,57 @@
+datum: 2026-12-06T19:26:02+01:00
+=== passthrough.yml ===
+slices:
+  - sources:
+      - model: models/l9/spojeno
+        layer_range: [0, 15]
+  - sources:
+      - model: models/l9/spojeno_prenaucen
+        layer_range: [15, 30]
+merge_method: passthrough
+dtype: float16
+[mergekit-yaml izlaz 0, 17 s]
+total 266220
+drwxr-xr-x 1 korisnik         0 Dec  6 19:26 .
+drwxr-xr-x 1 korisnik         0 Dec  6 19:26 ..
+-rw-r--r-- 1 korisnik       766 Dec  6 19:26 README.md
+-rw-r--r-- 1 korisnik       373 Dec  6 19:26 chat_template.jinja
+-rw-r--r-- 1 korisnik       945 Dec  6 19:26 config.json
+-rw-r--r-- 1 korisnik       139 Dec  6 19:26 generation_config.json
+-rw-r--r-- 1 korisnik       219 Dec  6 19:26 mergekit_config.yml
+-rw-r--r-- 1 korisnik 269060280 Dec  6 19:26 model.safetensors
+-rw-r--r-- 1 korisnik   3522871 Dec  6 19:26 tokenizer.json
+-rw-r--r-- 1 korisnik       471 Dec  6 19:26 tokenizer_config.json
+  "dtype": "float16",
+  "num_hidden_layers": 30,
+tenzora 272 | slojeva u tenzorima 30 | najveći indeks 29
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 52/272 [00:00<00:00, 485.26it/s]Loading weights:  37%|███▋      | 101/272 [00:00<00:00, 435.36it/s]Loading weights:  53%|█████▎    | 145/272 [00:00<00:00, 392.92it/s]Loading weights:  72%|███████▏  | 196/272 [00:00<00:00, 433.39it/s]Loading weights:  89%|████████▊ | 241/272 [00:00<00:00, 438.58it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 443.21it/s]
+izlaz_passthrough val gubitak (30 primjera) 0.4675 | odgovor: '{"uredaj": "hladnjak", "kvar": "ne hladi", "dio": "kompresor", "hitnost": "niska"}'
+[provjera 37 s]
+=== passthrough_preklop.yml ===
+slices:
+  - sources:
+      - model: models/l9/spojeno
+        layer_range: [0, 20]
+  - sources:
+      - model: models/l9/spojeno_prenaucen
+        layer_range: [10, 30]
+merge_method: passthrough
+dtype: float16
+[mergekit-yaml izlaz 0, 16 s]
+total 335372
+drwxr-xr-x 1 korisnik         0 Dec  6 19:27 .
+drwxr-xr-x 1 korisnik         0 Dec  6 19:27 ..
+-rw-r--r-- 1 korisnik       774 Dec  6 19:27 README.md
+-rw-r--r-- 1 korisnik       373 Dec  6 19:27 chat_template.jinja
+-rw-r--r-- 1 korisnik       945 Dec  6 19:27 config.json
+-rw-r--r-- 1 korisnik       139 Dec  6 19:27 generation_config.json
+-rw-r--r-- 1 korisnik       219 Dec  6 19:27 mergekit_config.yml
+-rw-r--r-- 1 korisnik 339872280 Dec  6 19:27 model.safetensors
+-rw-r--r-- 1 korisnik   3522871 Dec  6 19:27 tokenizer.json
+-rw-r--r-- 1 korisnik       471 Dec  6 19:27 tokenizer_config.json
+  "dtype": "float16",
+  "num_hidden_layers": 40,
+tenzora 362 | slojeva u tenzorima 40 | najveći indeks 39
+Loading weights:   0%|          | 0/362 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 57/362 [00:00<00:00, 514.64it/s]Loading weights:  31%|███       | 111/362 [00:00<00:00, 519.42it/s]Loading weights:  45%|████▌     | 163/362 [00:00<00:00, 501.88it/s]Loading weights:  59%|█████▉    | 214/362 [00:00<00:00, 483.42it/s]Loading weights:  73%|███████▎  | 263/362 [00:00<00:00, 478.27it/s]Loading weights:  86%|████████▌ | 311/362 [00:00<00:00, 461.99it/s]Loading weights: 100%|██████████| 362/362 [00:00<00:00, 482.90it/s]
+izlaz_passthrough_preklop val gubitak (30 primjera) 0.6527 | odgovor: '{"uredaj": "hladnjak", "kvar": "ne hladi", "dio": "curi voda", "hitnost": "srednja"}'
+[provjera 41 s]

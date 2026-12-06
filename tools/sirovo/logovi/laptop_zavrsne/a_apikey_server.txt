@@ -1,0 +1,22 @@
+0.00.008.309 I srv  llama_server: initializing ...
+0.00.671.114 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.692.462 I srv    load_model: loading model 'models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf'
+0.02.338.943 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.338.992 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.339.086 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.415.026 W load: '</s>' is a normal token here, removing it from EOG list
+0.09.996.837 I cmn          init: llama threadpool init, n_threads = 4
+0.11.107.210 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'true'
+0.11.168.199 I srv  server_run_i: model loaded
+0.11.168.229 I srv  server_on_li: listening on http://127.0.0.1:8080
+0.11.201.471 W srv    operator(): unauthorized: Invalid API Key
+0.11.203.921 W srv    operator(): unauthorized: Invalid API Key
+0.11.206.357 W srv    operator(): unauthorized: Invalid API Key
+0.11.223.724 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.11.224.615 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.14.886.789 I slot print_timing: id  0 | task 0 | prompt eval time =    1333.15 ms /    15 tokens (   88.88 ms per token,    11.25 tokens per second)
+0.14.886.808 I slot print_timing: id  0 | task 0 |        eval time =    2328.91 ms /    16 tokens (  155.26 ms per token,     6.44 tokens per second)
+0.14.886.814 I slot print_timing: id  0 | task 0 |       total time =    3662.05 ms /    31 tokens
+0.14.886.816 I slot print_timing: id  0 | task 0 |    graphs reused =         15
+0.14.886.818 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.14.886.866 I slot      release: id  0 | task 0 | stop processing: n_tokens = 30, truncated = 0

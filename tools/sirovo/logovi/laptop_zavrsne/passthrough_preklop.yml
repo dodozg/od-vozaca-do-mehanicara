@@ -1,0 +1,9 @@
+slices:
+  - sources:
+      - model: models/l9/spojeno
+        layer_range: [0, 20]
+  - sources:
+      - model: models/l9/spojeno_prenaucen
+        layer_range: [10, 30]
+merge_method: passthrough
+dtype: float16

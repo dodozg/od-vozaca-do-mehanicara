@@ -140,9 +140,16 @@ root ::= "hitnost: " ("niska" | "srednja" | "visoka")
   -jf podaci/shema.json
 ```
 
-::: {.neprovjereno}
-Autor ove dvije naredbe i gramatiku nije pokrenuo jer su mjerenja koristila `response_format`. Zastavice navodi README `llama-servera`. Dokumentacija upozorava da se nepodržane značajke sheme tiho preskaču, zato izlaz provjeri.
-:::
+Autor je obje naredbe pokrenuo 6. 12. 2026. s llama.cppom b12110 i Gemmom 4 E2B. Gramatika radi: na pet zapisnika iz zlatnog skupa svaki je odgovor imao točno taj oblik, na primjer `hitnost: visoka`. Tri vrijednosti bile su točne, a dvije nisu: gramatika čuva oblik, a ne značenje.
+
+Naredba s `-jf` u toj inačici ne radi. Poslužitelj se pokrene, ali svaki zahtjev vrati pogrešku 400:
+
+```text
+Failed to initialize samplers: Unexpected empty grammar stack
+after accepting piece: <|turn> (105)
+```
+
+Isto je bilo uz `--reasoning off` i s Qwen3-4B, kod kojeg poruka navodi `<|im_start|>`. Uzrok nije utvrđen. Shemu zato šalji u zahtjevu, kao gore: uz `--reasoning off` svih pet odgovora odgovaralo je shemi, a bez te zastavice `content` je bio prazan. Druga mogućnost je gramatika. Nakon te pogreške poslužitelj u log ispiše shemu pretvorenu u GBNF, a ta datoteka uz `--grammar-file` dala je pet od pet odgovora prema shemi. Dokumentacija upozorava da se nepodržane značajke sheme tiho preskaču, zato izlaz provjeri.
 
 ### Izmjereni učinak
 
@@ -396,6 +403,7 @@ Naredbu iz koraka 3 pokrenuli smo s porukom `sustav2.txt`, u kojoj je poruka `su
 
 - Valjan JSON, netočne vrijednosti → maska čuva oblik, a ne značenje. Popravi prompt, a zatim mjeri.
 - Prekinut JSON uz shemu → `finish_reason: length`. Povećaj `max_tokens` ili isključi razmišljanje.
+- Svaki zahtjev vraća 400 `Unexpected empty grammar stack` → shema zadana s `-jf` u llama.cppu b12110. Pošalji je u zahtjevu (`response_format`).
 - Model popunjava polja naslijepo → shema nije u promptu. Opiši polja u sistemskoj poruci.
 - Odgovor sigurnim tonom na pitanje koje dokumenti ne pokrivaju → dohvat uvijek nešto vrati. Traži navod i testiraj pitanja bez odgovora.
 - Točan komad je nađen, a zbroja nema → model prepisuje. Račun prepusti kodu.

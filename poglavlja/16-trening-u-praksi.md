@@ -153,7 +153,7 @@ Model je naučio oblik: ključeve, njihov redoslijed, JSON i kraj odgovora. "pe�
 
 ## Razina 2: cijeli lanac `CPU`
 
-Slijedi redoslijed iz poglavlja 15. Simulator nikad nije bio u NF4, pa je pravilo o punoj preciznosti ovdje ispunjeno samo po sebi. Spajanje nakon pravog QLoRA treninga nije isprobano i o njemu piše razina 3.
+Slijedi redoslijed iz poglavlja 15. Simulator nikad nije bio u NF4, pa je pravilo o punoj preciznosti ovdje ispunjeno samo po sebi. Spajanje nakon pravog QLoRA treninga isprobano je na kartici i o njemu piše razina 3.
 
 ::: {.vjezba}
 **Vježba: od adaptera do GGUF-a** `CPU` · RAM 16 GB · disk 2 GB · 5 min
@@ -500,7 +500,7 @@ To su isti uvjeti pod kojima je Gemma na laptopu dala 74,4 %. Bilježnica je `pr
 
 JSON je valjan u svih 40 odgovora u svakom retku. Latencija je izmjerena na kartici, jedan zapisnik za drugim, pa nije usporediva s laptopom.
 
-- **Cilj od 90 % je dosegnut**, ali tijesno. Za 90 % treba 144 polja, a LoRA Q4_K_M ima 147. Rezerva su 3 polja, a jedno polje vrijedi 0,625 boda.
+- **Cilj od 90 % je dosegnut**, ali tijesno. Za 90 % treba 144 polja, a LoRA Q4_K_M ima 147. Rezerva su 3 polja, a jedno polje vrijedi 0,625 boda. Treći trening istim receptom dao je 154 polja (niže).
 - **Pola skoka dala je veća baza, a pola LoRA.** Qwen3-8B bez treninga ima 133 polja, 14 više od Gemme na laptopu. LoRA dodaje još 14 polja (izračun: 147 − 133).
 - **Q4_K_M gubi jedno polje** prema F16, u polju `kvar`. To je unutar tolerancije iz poglavlja 12.
 - **Shema više ništa ne dodaje.** LoRA daje isti rezultat sa shemom i bez nje jer je oblik naučen. Bazi bez sheme nedostaje 7 polja, u poljima `kvar` i `dio`.
@@ -520,6 +520,8 @@ Brojke iz lanca:
 F16 GGUF ima 16 388 043 712 B, a Q4_K_M 5 027 783 616 B. Pretvorba i kvantizacija rade na procesoru, pa kartica tada miruje. Predložak je isti u sva četiri GGUF-a, s bazom i bez nje, i jednak je datoteci `chat_template.jinja` spojenog modela (4168 znakova).
 
 Ponovljeni trening nije dao iste brojke kao prvi s istim YAML-om. Validacijski gubitak na kraju bio je 0,0137, a u prvom treningu 0,0059. Najmanji je bio 0,0071, nakon prve epohe, a spojen je završni adapter. Spremljene međutočke nisu provjerene zlatnim skupom.
+
+Treći trening, u bilježnici `prilozi/vjezbe_gpu/g8_opterecenje_lora.ipynb`, ponovio je cijeli lanac 6. 12. 2026. na L4, istim YAML-om, istim inačicama Axolotla, PyTorcha i Transformersa te istim llama.cppom. Validacijski gubitak na kraju bio je 0,0014. LoRA Q4_K_M dala je 96,3 % (154/160), po poljima 40/39/40/35 i 34/40 cijelih zapisnika, isto sa shemom i bez nje, uz p95 od 0,9 s. Q4_K_M datoteka imala je isti broj bajtova, a predložak isti sažetak. Dva treninga istim receptom razlikuju se za 7 polja (izračun: 154 − 147), više nego što je bila rezerva. Jedan trening zato ne kaže koliko recept vrijedi. Prije odluke treniraj barem dvaput i gledaj lošiji rezultat.
 
 Dvije ograde. Nijedan od 40 tekstova zlatnog skupa ne pojavljuje se doslovno u `train.jsonl` ni u `val.jsonl`, ali slični zapisnici nisu traženi. I trening i zlatni skup su izmišljeni podaci Kvake. Kod malog modela jaz između sintetičke validacije i zlatnog skupa bio je golem (81,7 % prema 43,8 %), a za Qwen3-8B točnost na validaciji nije mjerena. Na stvarnim zapisnicima ništa od ovoga nije provjereno.
 
@@ -570,7 +572,7 @@ Nakon treninga:
 
 ## Što bi Kvaki trebalo za 90 %
 
-Prvo izdanje ovog odjeljka bilo je neizmjerena procjena. Jedan od prijedloga, QLoRA na većoj bazi na unajmljenoj kartici, sada je izmjeren i dao je 91,9 % (odjeljak „Cijeli lanac na kartici”). Ostatak je i dalje procjena.
+Prvo izdanje ovog odjeljka bilo je neizmjerena procjena. Jedan od prijedloga, QLoRA na većoj bazi na unajmljenoj kartici, sada je izmjeren i dao je 91,9 %, a u ponovljenom treningu 96,3 % (odjeljak „Cijeli lanac na kartici”). Ostatak je i dalje procjena.
 
 **Veća baza.** SmolLM2 s 135 milijuna parametara u bazi na hrvatsko pitanje petlja i prelazi na češki. Gemma 4 E2B bez ikakvog treninga daje 74,4 % (119 polja), a Qwen3-8B bez treninga 83,1 % (133 polja). S LoRA-om Qwen3-8B dolazi do 147 polja, a za cilj treba 144. Ovo je najveći pomak koji je izmjeren: veća baza i LoRA na istim podacima.
 

@@ -228,11 +228,9 @@ merge_method: passthrough
 dtype: float16
 ```
 
-::: {.neprovjereno}
-Autor ovu konfiguraciju nije pokrenuo. Sintaksa slijedi primjere iz repozitorija Mergekita. Poslije provjeri `num_hidden_layers` u izlaznom nacrtu.
-:::
+Autor je konfiguraciju pokrenuo 6. 12. 2026. s Mergekitom 0.1.5, u okruženju opisanom niže. Spajanje je trajalo 17 s, a izlaz ima `num_hidden_layers: 30`, kao i ulazi. Gubitak na 30 validacijskih primjera bio je 0,4675, između dobrog modela (0,0511) i prenaučenog (0,6653), a odgovor na probni zapisnik bio je valjan JSON. Poslije spajanja uvijek provjeri `num_hidden_layers` u izlaznoj mapi.
 
-Preklopljeni rasponi, recimo `[0, 20]` i `[10, 30]`, daju dublji model od 40 slojeva. Više slojeva znači više memorije, a za bolju kvalitetu to samo po sebi nije nikakav dokaz.
+Preklopljeni rasponi, recimo `[0, 20]` i `[10, 30]`, daju dublji model od 40 slojeva. Više slojeva znači više memorije, a za bolju kvalitetu to samo po sebi nije nikakav dokaz. Izmjereno: datoteka je narasla s 269 MB na 340 MB, gubitak je bio 0,6527, a u odgovoru je polje `dio` dobilo vrijednost `curi voda`, koja pripada polju `kvar`.
 
 Metoda je mnogo i popis raste. Stanje u studenom 2026.: linear, slerp, nuslerp, multislerp, karcher, task_arithmetic, ties, dare_linear, dare_ties, della, della_linear, breadcrumbs, breadcrumbs_ties, sce, model_stock, nearswap, arcee_fusion, passthrough. Parametre svake čitaj u README-u i dokumentaciji svoje inačice jer se mijenjaju.
 

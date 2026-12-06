@@ -237,9 +237,7 @@ hf download unsloth/gemma-4-E2B-it-GGUF \
 hf cache verify unsloth/gemma-4-E2B-it-GGUF --revision <hash_commita>
 ```
 
-::: {.neprovjereno}
-Autor naredbe `hf` u ovom poglavlju nije pokrenuo jer je modele preuzimao skriptom, bez Hub cachea. Sintaksa je prema dokumentaciji `huggingface_hub`, stanje u studenom 2026. Provjeri inačicu alata.
-:::
+Autor je obje naredbe pokrenuo 6. 12. 2026. s huggingface_hub 2.6.0, bez tokena i s hashom commita koji su koristila mjerenja. Preuzimanje 3,1 GB trajalo je 250 s, a SHA256 datoteke bio je jednak zapisanom. `hf cache verify` provjerio je jednu preuzetu datoteku i upozorio da 32 datoteke repozitorija nema lokalno. To je očekivano jer je `--include` uzeo samo jednu. Provjeri inačicu svog alata.
 
 Sažetak datoteke ručno računaš naredbom `sha256sum datoteka` na Linuxu ili `Get-FileHash datoteka` u PowerShellu. Na stranici datoteke na Hubu vrijednost stoji uz oznaku SHA256. Jednak sažetak dokazuje samo da imaš istu datoteku. O njezinoj bezopasnosti ne govori ništa.
 
@@ -265,8 +263,8 @@ export HF_HOME=/mnt/brzi-ssd/huggingface     # Linux, macOS
 setx HF_HOME D:\huggingface                  # Windows, novi terminal
 ```
 
-::: {.neprovjereno}
-Autor ove naredbe nije pokrenuo da ne promijeni postavke računala na kojem se izvode mjerenja.
+::: {.drugacije}
+Autor je `export` isprobao u Git Bashu na Windowsu, samo za jednu sesiju, i cache je završio u mapi `hub` unutar zadane mape. `setx` nije pokrenuo da ne promijeni postavke računala na kojem se izvode mjerenja.
 :::
 
 ### Modeli ne idu na sinkronizirani disk
@@ -289,13 +287,11 @@ Cache sam od sebe ne briše ništa: kad preuzmeš noviju reviziju, stara ostaje.
 hf cache ls                     # repozitoriji i veličine
 hf cache ls --revisions         # svaka revizija zasebno
 hf cache rm model/organizacija/model --dry-run
-hf cache prune --dry-run        # stare revizije, prekinuta preuzimanja
+hf cache prune --dry-run        # revizije bez reference, prekinuta preuzimanja
 hf cache verify organizacija/model
 ```
 
-::: {.neprovjereno}
-Autor ove naredbe nije pokrenuo jer je modele preuzimao skriptom, bez Hub cachea. Bez `--dry-run` naredbe stvarno brišu.
-:::
+Autor je ove naredbe pokrenuo 6. 12. 2026. s huggingface_hub 2.6.0 i 2.4.0, na probnom cacheu s jednim modelom. `ls`, `rm --dry-run` i `verify` radili su kako je opisano. Iznenadio je `prune`: predložio je brisanje jedine, upravo preuzete revizije (`About to delete 1 unreferenced revision(s)`). Preuzimanje s `--revision <hash_commita>` ne ostavlja referencu poput `main`, pa je stupac `refs` prazan, a `prune` takvu reviziju smatra viškom. Ako preuzimaš prikvačeno na hash, kao što preporučuje ovo poglavlje, `prune` bez `--dry-run` obrisao bi ti i modele koje koristiš. Briši zato ciljano, naredbom `hf cache rm`. Bez `--dry-run` obje naredbe stvarno brišu.
 
 Na Windowsu bez uključenog načina za razvojne programere (Developer Mode) cache radi bez simboličkih poveznica, pa ista datoteka iz dviju revizija zauzima dvostruko više mjesta.
 
@@ -303,7 +299,7 @@ Na Windowsu bez uključenog načina za razvojne programere (Developer Mode) cach
 **Simptom → uzrok**
 
 - Greška o neispravnom zaglavlju, datoteka ima 0 B ili je premala → prekinuto preuzimanje ili sinkronizacija. Pokreni `hf cache verify`, zatim preuzmi ponovno na lokalni disk.
-- Disk se puni, a koristiš jedan model → stare revizije i prekinuta preuzimanja u cacheu. Pokreni `hf cache ls --revisions`, zatim `hf cache prune`.
+- Disk se puni, a koristiš jedan model → stare revizije i prekinuta preuzimanja u cacheu. Pokreni `hf cache ls --revisions`, zatim `hf cache prune --dry-run` i pročitaj popis, jer revizije preuzete po hashu nemaju referencu pa bi i one bile obrisane.
 - Datoteka s dodatkom "(1)" ili "conflicted copy" u imenu → sukob sinkronizacije. Premjesti modele na lokalni disk.
 - Traži se `trust_remote_code` → arhitektura nije u tvojoj inačici biblioteke. Ažuriraj Transformers ili pročitaj kod i prikvači reviziju.
 - Isti naziv modela odjednom daje drukčije rezultate → `main` se pomaknuo. Prikvači reviziju na hash commita.

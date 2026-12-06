@@ -1,0 +1,41 @@
+datum: 2026-12-06T19:07:57
+
+===== gemma_jf_reasoning_off =====
+naredba: ./llama/llama-server -m models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf --port 8080 -jf podaci/shema.json --reasoning off
+spreman za 7.7 s
+id 1: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)","type":"invalid_re'
+id 2: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)","type":"invalid_re'
+id 3: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)","type":"invalid_re'
+id 4: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)","type":"invalid_re'
+id 5: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)","type":"invalid_re'
+gemma_jf_reasoning_off: prema shemi 0/5
+
+===== gemma_grammar_file_iz_sheme =====
+naredba: ./llama/llama-server -m models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf --port 8080 --grammar-file shema_iz_loga.gbnf
+spreman za 8.6 s
+id 1: HTTP 200, 13.9 s, prema shemi=da, izlaz='{"uredaj": "perilica posuđa", "kvar": "curi voda", "dio": "grijač", "hitnost": "visoka"}'
+id 2: HTTP 200, 6.9 s, prema shemi=da, izlaz='{"uredaj": "perilica rublja", "kvar": "ne puni vodu", "dio": "pumpa", "hitnost": "srednja"}'
+id 3: HTTP 200, 7.6 s, prema shemi=da, izlaz='{"uredaj": "hladnjak", "kvar": "ne hladi", "dio": "kompresor", "hitnost": "visoka"}'
+id 4: HTTP 200, 7.5 s, prema shemi=da, izlaz='{"uredaj": "sušilica rublja", "kvar": "ne suši", "dio": "grijač", "hitnost": "srednja"}'
+id 5: HTTP 200, 8.2 s, prema shemi=da, izlaz='{"uredaj": "mikrovalna pećnica", "kvar": "ne grije", "dio": "magnetron", "hitnost": "visoka"}'
+gemma_grammar_file_iz_sheme: prema shemi 5/5
+
+===== gemma_response_format =====
+naredba: ./llama/llama-server -m models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf --port 8080
+spreman za 6.6 s
+id 1: HTTP 200, 18.6 s, prema shemi=NE, izlaz=''
+id 2: HTTP 200, 12.5 s, prema shemi=NE, izlaz=''
+id 3: HTTP 200, 13.8 s, prema shemi=NE, izlaz=''
+id 4: HTTP 200, 13.5 s, prema shemi=NE, izlaz=''
+id 5: HTTP 200, 12.3 s, prema shemi=NE, izlaz=''
+gemma_response_format: prema shemi 0/5
+
+===== qwen_jf =====
+naredba: ./llama/llama-server -m models/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf --port 8080 -jf podaci/shema.json --reasoning off
+spreman za 36.3 s
+id 1: HTTP 400, 0.1 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|im_start|> (151644)","type":"in'
+id 2: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|im_start|> (151644)","type":"in'
+id 3: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|im_start|> (151644)","type":"in'
+id 4: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|im_start|> (151644)","type":"in'
+id 5: HTTP 400, 0.0 s, prema shemi=NE, izlaz='{"error":{"code":400,"message":"Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|im_start|> (151644)","type":"in'
+qwen_jf: prema shemi 0/5

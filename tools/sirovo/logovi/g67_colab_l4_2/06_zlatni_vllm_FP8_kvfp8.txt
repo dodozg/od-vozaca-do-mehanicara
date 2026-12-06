@@ -1,0 +1,17 @@
+### naredba: python3 -X utf8 skripte_vllm/l8_tocnost.py SmolLM3-3B-FP8-Dynamic SmolLM3-3B-FP8-kvFP8-vLLM podaci logovi/06_server_zlatni_FP8_kvfp8.txt logovi/tocnost_zlatni.csv --no-rea --port 8095 --ispis 3
+### SmolLM3-3B-FP8-kvFP8-vLLM: ucitavanje 157.1 s
+
+== SmolLM3-3B-FP8-kvFP8-vLLM / shema: n=40 valjan JSON 40/40  tocnost po polju 21.2 %  cijeli zapisnik 0/40
+   po polju: {'uredaj': '11/40', 'kvar': '5/40', 'dio': '3/40', 'hitnost': '15/40'}
+   latencija p50 0.8 s, p95 0.8 s, ukupno 32 s, generiranje medijan nan tok/s, peak WS 8003 MB
+   primjer 1 0/4 '{\n  "uredaj": "perilica rublja",\n  "kvar": "ne izbacuje vodu",\n  "dio": "pumpa",\n  "hitnost": "niska"\n}'
+   primjer 2 3/4 '{\n  "uredaj": "perilica rublja",\n  "kvar": "ne izbacuje vodu",\n  "dio": "pumpa",\n  "hitnost": "niska"\n}'
+   primjer 3 0/4 '{\n  "uredaj": "perilica rublja",\n  "kvar": "ne suši",\n  "dio": "motor",\n  "hitnost": "niska"\n}'
+
+== SmolLM3-3B-FP8-kvFP8-vLLM / prompt: n=40 valjan JSON 2/40  tocnost po polju 2.5 %  cijeli zapisnik 0/40
+   po polju: {'uredaj': '2/40', 'kvar': '1/40', 'dio': '1/40', 'hitnost': '0/40'}
+   latencija p50 1.5 s, p95 1.5 s, ukupno 57 s, generiranje medijan nan tok/s, peak WS 8003 MB
+   primjer 1 0/4 '```json\n{\n  "uredaj": {\n    "perilica_rublja": "pustio je ispod vrata",\n    "perilica_posuđa": "pustio je ispod vrata",\n    "sušilica_rublja": "pustio je ispod vrata",\n    "hladnjak": "pustio je ispod vrata",\n   
+   primjer 2 3/4 '```json\n{\n  "uredaj": "perilica rublja",\n  "kvar": "ne izbacuje vodu",\n  "dio": "pumpa",\n  "hitnost": "niska"\n}\n```'
+   primjer 3 0/4 '```json\n{\n  "uredaj": {\n    "perilica_rublja": "perilica rublja",\n    "perilica_posuđa": "perilica posuđa",\n    "sušilica_rublja": "sušilica rublja",\n    "hladnjak": "hladnjak",\n    "zamrzivač": "zamrzivač'
+### 06_zlatni_vllm_FP8_kvfp8: izlazni kod 0, trajanje 247 s, najveći VRAM (nvidia-smi -l 5) 20552 MiB

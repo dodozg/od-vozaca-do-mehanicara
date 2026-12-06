@@ -1961,3 +1961,174 @@ Isti runtime kao bilježnica g5 (llama.cpp b12110 s CUDA-om). `convert_hf_to_ggu
 | 4, `--no-kv-unified` | 4 | 2048 | 0.12 s | 0.96 s | 58.21 | 205.9 |
 
 Zlatni skup: shema 0.319 (26, 5, 5, 15), valjan JSON 40/40, p95 0.9 s; prompt 0.006, valjan JSON 3/40. Na laptopu (poglavlje 12) SmolLM3 Q8_0 sa shemom imao je istih 0.319 i iste brojeve po poljima. Vrh VRAM-a 4014 do 4016 MiB.
+
+---
+
+## Dopuna (6. 12. 2026.): provjere na laptopu bez GPU-a (poglavlja 2, 10, 13, 17 i dodatak B)
+
+**Status: IZVEDENO.** Okviri "Nije pokrenuto" koji ne traže GPU, pokrenuti na mjernom laptopu (Intel i5-10210U, Windows 11, Git Bash). llama.cpp b12110 (CPU), Gemma 4 E2B Q4_K_M i Qwen3-4B Q4_K_M iz `verzije.json`. Logovi i skripte: `tools/sirovo/logovi/laptop_zavrsne/`. Brzine nisu mjerene; trajanja u logovima samo su orijentir jer su neki koraci išli usporedno.
+
+### `--api-key` (poglavlje 2, dodatak B)
+
+Naredba iz poglavlja 2 uz `--api-key proba-kljuc-123` (`a_rezultati.txt`, `a_apikey_server.txt`):
+
+| Zahtjev | HTTP |
+|---|---:|
+| `GET /health` bez ključa | 200 |
+| `GET /v1/models` bez ključa | 401 (`Invalid API Key`) |
+| `POST /v1/chat/completions` bez ključa | 401 |
+| isto, s krivim ključem | 401 |
+| isto, s pravim ključem | 200 |
+
+Uz ključ u logu nema retka `security: no API key is set` (u logovima bez ključa ima ga). Odgovor na "Reci dobar dan." s pravim ključem bio je na indonezijskom (`Tentu, ada beberapa cara ...`).
+
+### Gramatika i shema pri pokretanju (poglavlje 13)
+
+`hitnost.gbnf` doslovno iz knjige, `--grammar-file hitnost.gbnf`, pet prvih zapisnika zlatnog skupa, bez sistemske poruke: svih pet odgovora točno oblika `hitnost: X`; vrijednosti točne 3/5 (`a_rezultati.txt`).
+
+`-jf podaci/shema.json` doslovno: poslužitelj se pokrene, a svaki zahtjev vrati HTTP 400 `Failed to initialize samplers: Unexpected empty grammar stack after accepting piece: <|turn> (105)`. Neposredno prije pogreške log ispisuje `Generation prompt: '<|turn>model'` i gramatiku pretvorenu iz sheme (`a_shema_server.txt`). Uzrok nije utvrđen.
+
+| Varijanta (5 zapisnika, sistemska poruka `sustav.txt`) | Rezultat | Izvor |
+|---|---|---|
+| Gemma, `-jf`, uz `--reasoning off` | 0/5, HTTP 400 kao gore | `b_rezultati.txt` |
+| Qwen3-4B, `-jf`, uz `--reasoning off` | 0/5, HTTP 400, `<\|im_start\|> (151644)` | `b_rezultati.txt` |
+| Gemma, `--grammar-file` s gramatikom iz loga (`shema_iz_loga.gbnf`) | 5/5 prema shemi | `b_rezultati.txt` |
+| Gemma, `response_format` u zahtjevu, bez `--reasoning off` | HTTP 200, `content` prazan 5/5 | `b_rezultati.txt` |
+| Gemma, `response_format` u zahtjevu, uz `--reasoning off` | 5/5 prema shemi | `c_rezultati.txt` |
+
+"Prema shemi" znači: točno četiri ključa i sve vrijednosti iz popisa `enum`.
+
+### Sučelje u pregledniku i isječak u Pythonu (poglavlje 2)
+
+Naredba iz poglavlja 2 (`-c 4096 -t 4 --port 8080 --host 127.0.0.1 --reasoning off`). Stranica `http://127.0.0.1:8080` otvorena u pregledniku: naslov `llama-ui`, izbornici na engleskom; pitanje o perilici iz poglavlja 2 dobilo je odgovor na hrvatskom, a ispod odgovora stoje broj tokena, trajanje i brzina (`d_ui_snimka.jpg`). Bez zaglavlja `Accept-Encoding: gzip` (Python `urllib`) ista adresa vraća 415 `gzip is not supported by this browser` (`a_rezultati.txt`).
+
+Isječak s bibliotekom openai 3.65.0 doslovno (`klijent.py`): poziv uspio; odgovor na "Reci dobar dan." bio je na indonezijskom (`d_openai_isjecak.txt`). Pri preusmjerenom izlazu `print` je pao s `UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f60a'` (cp1250); s `python -X utf8` prošao. S porukom "Pozdravi me jednom rečenicom na hrvatskom." (`klijent2.py`) dva pokretanja vratila su `Dobar dan!` (`d_openai_isjecak2.txt`). Knjiga sada koristi tu poruku.
+
+### Naredbe `hf` (poglavlje 10)
+
+huggingface_hub 2.6.0 (`venv_hf`), bez tokena (`hf auth whoami`: `Not logged in`), `HF_HOME=D:/llm-vjezbe/hf_proba` postavljen s `export` samo za tu sesiju; cache je završio u `hf_proba/hub` (`e_hf.txt`):
+
+| Naredba | Rezultat |
+|---|---|
+| `hf download unsloth/gemma-4-E2B-it-GGUF --revision 0314792d… --include "*Q4_K_M*.gguf"` | izlaz 0, 250 s; `UserWarning` o simboličkim poveznicama (Windows bez Developer Mode) |
+| `sha256sum` preuzete datoteke | `740185b2…34b8`, jednak onom u `verzije.json` |
+| `hf cache verify … --revision …` i bez `--revision` | izlaz 0, `checked=1`, upozorenje `32 remote file(s) are missing locally` |
+| `hf cache ls` / `ls --revisions` | 1 repozitorij, 1 revizija, 3.1G, `refs` prazan |
+| `hf cache rm model/unsloth/gemma-4-E2B-it-GGUF --dry-run` | `About to delete 1 repo(s) totalling 3.1G` |
+| `hf cache prune --dry-run` | `About to delete 1 unreferenced revision(s) (3.1G total)` |
+
+Isto s huggingface_hub 2.4.0 iz `requirements.txt` (`e_hf_240.txt`): isti ispis za `cache ls --revisions`, `rm --dry-run`, `prune --dry-run` i `verify`. Zaključak: revizija preuzeta po hashu nema referencu, pa je `prune` smatra viškom. `setx HF_HOME` nije pokrenut.
+
+### Mergekit `passthrough` (poglavlje 17)
+
+Okruženje složeno iznova po receptu iz poglavlja 17: `venv` iz `requirements.txt` (torch 2.15.0+cpu, transformers 5.22.1), `venv_mk2` s `pip install --no-deps -r requirements-mergekit.txt` (mergekit 0.1.5), `immutables` 0.21 kao čisti Python na `PYTHONPATH` (`f_venv_mk.txt`). Staro okruženje `venv_mk` upućivalo je na obrisanu privremenu mapu i nije radilo. Provjera skriptom `l10_provjera_spoja.py` (`f_mergekit.txt`):
+
+| Konfiguracija | Trajanje | `num_hidden_layers` | Tenzora | `model.safetensors` | Val gubitak (30) | Odgovor na probni zapisnik |
+|---|---:|---:|---:|---:|---:|---|
+| `passthrough.yml`, doslovno iz knjige (`[0, 15]` + `[15, 30]`) | 17 s | 30 | 272 | 269060280 B | 0.4675 | `{"uredaj": "hladnjak", "kvar": "ne hladi", "dio": "kompresor", "hitnost": "niska"}` |
+| `passthrough_preklop.yml` (`[0, 20]` + `[10, 30]`) | 16 s | 40 | 362 | 339872280 B | 0.6527 | `{"uredaj": "hladnjak", "kvar": "ne hladi", "dio": "curi voda", "hitnost": "srednja"}` |
+
+Za usporedbu iz L10: `spojeno` 0.0511, `spojeno_prenaucen` 0.6653, `izlaz_linear` 0.3037. Spojeni modeli nisu pretvoreni u GGUF ni pušteni kroz zlatni skup.
+
+### Što je ostalo
+
+Ollama, LM Studio, naredba sa slikom (poglavlje 9), `trust_remote_code` (poglavlje 10), YaRN (poglavlje 17) i `setx` nisu pokrenuti.
+
+---
+
+## Dopuna (6. 12. 2026.): Kvaka s četiri klijenta na L4 (poglavlja 16 i 19)
+
+**Status: IZVEDENO.** Bilježnica `prilozi/vjezbe_gpu/g8_opterecenje_lora.ipynb` (generator `tools/colab/napravi_g8.py`) ponovila je lanac iz g5 i zatim pokrenula `l11_opterecenje.py` doslovno. Logovi: `tools/sirovo/logovi/g8_colab_l4/`.
+
+| Stavka | Vrijednost | Izvor |
+|---|---|---|
+| Kartica | NVIDIA L4, 23034 MiB, upravljački program 580.82.07, compute capability 8.9; 12 vCPU | `00_okruzenje.txt` |
+| Datum | 6. 12. 2026., od 18:48 UTC | `00_okruzenje.txt` |
+| llama.cpp | b12110, `cd959bae99ff4bed22bef2604f45241c09bbb8c8`, gradnja s CUDA-om 695 s | `01_llama_commit.txt`, `00_nalazi.txt` |
+| Paketi | axolotl 0.21.1, transformers 5.20.1, peft 0.21.2, trl 1.14.1, bitsandbytes 0.50.2, torch 2.14.1+cu130; isti kao u g5 (g5 je imao još i ostatke Unslotha u runtimeu) | `02_inacice.txt`, `inacice.txt` |
+| Podaci i skripte | SHA256 svih osam datoteka OK, commit `f3a0f2d` | `03_podaci.txt` |
+| Instalacija Axolotla | `pip` pada (zstandard), `uv` uz `zstandard==0.23.0` prolazi, kao u g3 i g5 | `02_pip.txt`, `02_pip_uv.txt` |
+
+Lanac (`00_nalazi.txt`, `06_sazetak_treninga.json`):
+
+| Korak | Trajanje | Vrh VRAM-a (nvidia-smi -l 5) |
+|---|---:|---:|
+| trening, `train_runtime` | 647.7 s (naredba 762 s) | 8344 MiB |
+| `axolotl merge-lora` | 82 s | 16482 MiB |
+| pretvorba u F16 GGUF | 125 s | 0 |
+| kvantizacija u Q4_K_M | 190 s | 3 MiB |
+
+Gubitak: korak 1 0.1206, zadnji 9.775e-05, `train_loss` 0.01838. Validacijski (60 primjera): 0.2058 na početku, 0.00952 nakon prve epohe, najmanji 0.001141 (epoha 1.867), na kraju 0.001396. Za usporedbu, g3: 0.0059 na kraju; g5: 0.0137 na kraju, najmanji 0.0071.
+
+GGUF (`08_gguf.txt`): `kvaka-F16.gguf` 16388043712 B, `kvaka-Q4_K_M.gguf` 5027783616 B (isti broj bajtova kao u g5); predložak 4168 znakova, sha256 `a55ee1b1660128b7…` u oba, jednak `chat_template.jinja` spojenog modela i onom iz g5.
+
+Zlatni skup, `l8_tocnost.py` doslovno, `--no-rea`, port 8095 (`tocnost_zlatni.csv`):
+
+| Model | Način | Valjan JSON | Točnost | uredaj/kvar/dio/hitnost | Cijeli | p50 / p95 |
+|---|---|---:|---:|---|---:|---|
+| Qwen3-8B LoRA Q4_K_M (g8) | shema | 40 | 0.963 (154/160) | 40/39/40/35 | 34 | 0.8 / 0.9 s |
+| Qwen3-8B LoRA Q4_K_M (g8) | prompt | 40 | 0.963 (154/160) | 40/39/40/35 | 34 | 0.8 / 0.9 s |
+| Qwen3-8B LoRA Q4_K_M (g5, za usporedbu) | shema | 40 | 0.919 (147/160) | 39/38/37/33 | 28 | 0.9 s |
+
+Razlika između dvaju treninga istim receptom: 7 polja (izračun: 154 − 147).
+
+Test opterećenja, `l11_opterecenje.py` doslovno, model LoRA Q4_K_M iz g8, zahtjevi od 48 tokena (`opterecenje_lora_Q4_K_M.csv`, `10_sazetak.txt`; cijeli test 36 s, vrh VRAM-a 5950 MiB):
+
+| parallel | Klijenti | n_ctx po slotu | TTFT p50 | TTFT p95 | Lat. p50 | Lat. p95 | Po klijentu tok/s | Ukupno tok/s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 8192 | 0.06 s | 0.06 s | 1.04 s | 1.04 s | 48.17 | 46.59 |
+| 1 | 4 | 8192 | 3.11 s | 3.12 s | 4.09 s | 4.09 s | 48.09 | 46.94 |
+| 2 | 2 | 4096 | 0.1 s | 0.1 s | 1.15 s | 1.15 s | 44.8 | 83.79 |
+| 2 | 4 | 4096 | 1.18 s | 1.18 s | 2.22 s | 2.23 s | 44.76 | 86.3 |
+| 4 | 4 | 2048 | 0.17 s | 0.18 s | 1.47 s | 1.47 s | 36.73 | 132.75 |
+| 4 | 8 | 2048 | 1.61 s | 1.61 s | 2.9 s | 2.9 s | 36.23 | 132.44 |
+| 4, `--no-kv-unified` | 4 | 2048 | 0.16 s | 0.16 s | 1.44 s | 1.44 s | 36.62 | 133.6 |
+
+Kvakina granica (p95 ≤ 5 s uz 4 klijenta) ispunjena je u sve četiri postavke s 4 klijenta. Stupac `peakWS_MB` (5116) je vršni RSS procesa iz zamjenskog `mjeri.py`, ne VRAM. p95 je na najviše 8 zahtjeva; zahtjevi su opći (popis koraka za uređaj, `ignore_eos`), ne zapisnici.
+
+---
+
+## Dopuna (6. 12. 2026.): FP8 i vLLM na L4, drugi pokušaj (poglavlje 18)
+
+**Status: IZVEDENO.** Bilježnica `g6_g7_fp8_vllm.ipynb` (commit `f3a0f2d`, s ispravkom za `ninja` i `CUDA_HOME`) izvedena je u istom runtimeu odmah nakon g8, ćelijom koja bilježnicu preuzme iz repozitorija, provjeri SHA256 i izvodi njezine ćelije redom. Logovi: `tools/sirovo/logovi/g67_colab_l4_2/`. Kartica NVIDIA L4, 23034 MiB, 0 MiB zauzeto na početku, od 19:13 UTC. Inačice kao na A100 i T4: llmcompressor 0.15.0 (compressed-tensors 0.20.1, transformers 5.21.0) i vllm 0.33.0 (compressed-tensors 0.17.0, transformers 5.20.2). Odjeljak 7 (`llama-server`) preskočen jer nema llama.cppa iz g5; SmolLM3 Q8_0 kroz `llama-server` na L4 izmjeren je 5. 12. 2026.
+
+| Stavka | Vrijednost | Izvor |
+|---|---|---|
+| Recept za FP8 | 46.25 s (time -v), vrh RSS 10084544 kB, vrh VRAM-a 1704 MiB; `model.safetensors` 3340085616 B | `04_fp8_rezultat.txt`, `00_nalazi.txt` |
+| `vllm serve` iz knjige | spreman nakon 241 s; `init engine` 178.46 s (compilation 49.96 s); `Model loading took 3.17 GiB memory and 8.07 s` | `00_nalazi.txt`, `05_vllm_knjiga.txt` |
+| Jezgra | `Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8`; pažnja `FLASH_ATTN` | `05_grep.txt` |
+| KV cache | `Available KV cache memory: 15.53 GiB`, `GPU KV cache size: 226,096 tokens` (27.60x) | `05_vllm_knjiga.txt` |
+| `nvidia-smi` u mirovanju | 20152 od 23034 MiB | `05_provjere.txt` |
+| Ključ | `/v1/models` bez ključa 401, s ključem 200; `/invocations` bez ključa 200 s odgovorom; `/metrics` bez ključa 200 | `05_provjere.txt` |
+| Metrike | šest metrika iz tablice postoji, `vllm:num_requests_swapped` 0 redaka | `05_provjere.txt` |
+| Sljedeća pokretanja FP8 | 89.0 do 108.1 s (`#MJERI ucitavanje_s`) | `06_server_*.txt` |
+| KV FP8 | `Using fp8 data type to store kv cache ...`; pažnja `FLASHINFER` (JIT); 441,952 tokena (53.95x); spreman nakon 157.1 s | `06_server_zlatni_FP8_kvfp8.txt` |
+
+`grep -iE "warn|fallback|marlin|backend"` iz knjige nalazi retke o pažnji i torch.compile te nevezana upozorenja; redak `Selected …` nalazi tek prošireni `grep` sa `selected` (`05_grep.txt`).
+
+Zlatni skup (`tocnost_zlatni.csv`):
+
+| Model | Način | Valjan JSON | Točnost | uredaj/kvar/dio/hitnost | Cijeli | p50 / p95 |
+|---|---|---:|---:|---|---:|---|
+| SmolLM3-3B FP8 | shema | 40 | 0.275 (44/160) | 20/5/4/15 | 0 | 0.8 / 0.9 s |
+| SmolLM3-3B FP8 | prompt | 3 | 0.006 | 1/0/0/0 | 0 | 1.5 / 1.5 s |
+| SmolLM3-3B BF16 | shema | 40 | 0.300 (48/160) | 25/4/4/15 | 0 | 1.2 / 1.3 s |
+| SmolLM3-3B BF16 | prompt | 3 | 0.013 | 1/0/0/1 | 0 | 2.3 / 2.3 s |
+| SmolLM3-3B FP8, KV FP8 | shema | 40 | 0.212 (34/160) | 11/5/3/15 | 0 | 0.8 / 0.8 s |
+| SmolLM3-3B FP8, KV FP8 | prompt | 2 | 0.025 | 2/1/1/0 | 0 | 1.5 / 1.5 s |
+
+Prema A100 (BF16 49, FP8 43, KV FP8 39 polja): BF16 na L4 ima jedno polje manje (`kvar` 4 prema 5). FP8 prema BF16 na L4: −4 ukupno, `uredaj` −5, `kvar` +1 (Kvakino pravilo: ne prolazi, više od 3 u jednom polju).
+
+Test opterećenja, FP8 (`opterecenje_vllm_FP8.csv`; stupac `parallel` vLLM ne koristi, svaka vrijednost je novo pokretanje):
+
+| parallel | Klijenti | TTFT p50 | Lat. p95 | Po klijentu tok/s | Ukupno tok/s |
+|---|---:|---:|---:|---:|---:|
+| 1 | 1 | 3.5 s | 4.24 s | 62.89 | 19.12 |
+| 1 | 4 | 3.03 s | 3.78 s | 62.04 | 83.58 |
+| 2 | 2 | 0.11 s | 0.86 s | 62.69 | 115.78 |
+| 2 | 4 | 0.05 s | 0.81 s | 61.75 | 237.62 |
+| 4 | 4 | 0.12 s | 0.88 s | 61.98 | 227.85 |
+| 4 | 8 | 0.06 s | 0.84 s | 60.14 | 455.19 |
+| 4, `--no-kv-unified` | 4 | 0.11 s | 0.87 s | 62.01 | 228.17 |
+
+U prvom pokretanju log javlja `Triton kernel JIT compilation during inference` (`06_server_opterecenje_vllm.txt`). Usporedba s `llama-server` SmolLM3 Q8_0 na L4 (5. 12. 2026.), 8 klijenata: 455.19 prema 211.9 tok/s ukupno (izračun: 2.15 puta), p95 0.84 prema 1.81 s; formati nisu isti.

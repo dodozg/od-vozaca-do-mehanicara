@@ -1,0 +1,4 @@
+Dobar dan!
+--- exit 0
+Dobar dan!
+--- exit 0

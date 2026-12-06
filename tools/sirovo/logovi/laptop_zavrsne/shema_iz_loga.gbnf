@@ -1,0 +1,10 @@
+dio ::= ("\"pumpa\"" | "\"grijač\"" | "\"termostat\"" | "\"remen\"" | "\"brtva\"" | "\"kompresor\"" | "\"elektronika\"" | "\"motor\"" | "\"ventil\"" | "\"ventilator\"" | "\"magnetron\"" | "\"senzor\"" | "\"nepoznato\"")
+dio-kv ::= "\"dio\"" space ":" space dio
+hitnost ::= ("\"niska\"" | "\"srednja\"" | "\"visoka\"")
+hitnost-kv ::= "\"hitnost\"" space ":" space hitnost
+kvar ::= ("\"ne izbacuje vodu\"" | "\"curi voda\"" | "\"ne grije\"" | "\"ne hladi\"" | "\"ne pali se\"" | "\"bučan rad\"" | "\"ne centrifugira\"" | "\"ne puni vodu\"" | "\"ne suši\"")
+kvar-kv ::= "\"kvar\"" space ":" space kvar
+root ::= "{" space uredaj-kv "," space kvar-kv "," space dio-kv "," space hitnost-kv space "}"
+space ::= | " " | "\n"{1,2} [ \t]{0,20}
+uredaj ::= ("\"perilica rublja\"" | "\"perilica posuđa\"" | "\"sušilica rublja\"" | "\"hladnjak\"" | "\"zamrzivač\"" | "\"pećnica\"" | "\"mikrovalna pećnica\"" | "\"bojler\"" | "\"napa\"")
+uredaj-kv ::= "\"uredaj\"" space ":" space uredaj

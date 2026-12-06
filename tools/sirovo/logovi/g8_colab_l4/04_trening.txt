@@ -1,0 +1,1033 @@
+### naredba: axolotl train kvaka.yml
+
+     #@@ #@@      @@# @@#
+    @@  @@          @@  @@           =@@#                               @@                 #@    =@@#.
+    @@    #@@@@@@@@@    @@           #@#@=                              @@                 #@     .=@@
+      #@@@@@@@@@@@@@@@@@            =@# @#     ##=     ##    =####=+    @@      =#####+  =#@@###.   @@
+    @@@@@@@@@@/  +@@/  +@@          #@  =@=     #@=   @@   =@#+  +#@#   @@    =@#+  +#@#   #@.      @@
+    @@@@@@@@@@  ##@@  ##@@         =@#   @#      =@# @#    @@      @@   @@    @@      #@   #@       @@
+     @@@@@@@@@@@@@@@@@@@@          #@=+++#@=      =@@#     @@      @@   @@    @@      #@   #@       @@
+                                  =@#=====@@     =@# @#    @@      @@   @@    @@      #@   #@       @@
+    @@@@@@@@@@@@@@@@  @@@@        #@      #@=   #@=  +@@   #@#    =@#   @@.   =@#    =@#   #@.      @@
+                                 =@#       @#  #@=     #@   =#@@@@#=    +#@@=  +#@@@@#=    .##@@+   @@
+    @@@@  @@@@@@@@@@@@@@@@
+
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--mixed_precision` was set to a value of `'no'`
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+W1206 18:51:59.747000 5049 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1206 18:51:59.809000 5049 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2026-12-06 18:52:09,578] [INFO] [axolotl.integrations.base] Attempting to load plugin: axolotl.integrations.context_parallel.ContextParallelPlugin
+[2026-12-06 18:52:09,604] [INFO] [axolotl.integrations.base] Plugin loaded successfully: axolotl.integrations.context_parallel.ContextParallelPlugin
+[2026-12-06 18:52:09,604] [INFO] [axolotl.integrations.base] Attempting to load plugin: axolotl.integrations.expert_parallel.ExpertParallelPlugin
+[2026-12-06 18:52:09,638] [INFO] [axolotl.integrations.base] Plugin loaded successfully: axolotl.integrations.expert_parallel.ExpertParallelPlugin
+[2026-12-06 18:52:09,950] [WARNING] [axolotl.utils.schemas.config] Auto-enabling LoRA kernel optimizations for faster training. Please explicitly set `lora_*_kernel` config values to `false` to disable. See https://docs.axolotl.ai/docs/lora_optims.html for more info.
+[2026-12-06 18:52:10,335] [INFO] [axolotl.cli.config] config:
+{
+  "activation_offloading": false,
+  "adapter": "qlora",
+  "adapter_checkpoint_format": "gather",
+  "attn_decontaminates_packing": false,
+  "attn_needs_dtype_cast": false,
+  "attn_supports_packing": false,
+  "attn_uses_flash_lib": false,
+  "axolotl_config_path": "kvaka.yml",
+  "balance_labels": false,
+  "base_model": "Qwen/Qwen3-8B",
+  "base_model_config": "Qwen/Qwen3-8B",
+  "batch_size": 8,
+  "bf16": true,
+  "capabilities": {
+    "bf16": true,
+    "compute_capability": "sm_89",
+    "fp8": false,
+    "n_gpu": 1,
+    "n_node": 1,
+    "tf32": true
+  },
+  "chat_template": "tokenizer_default",
+  "context_parallel_size": 1,
+  "dataloader_num_workers": 1,
+  "dataloader_pin_memory": true,
+  "dataloader_prefetch_factor": 256,
+  "dataset_num_proc": 12,
+  "dataset_prepared_path": "izlaz/pripremljeno",
+  "datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/train.jsonl",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "ddp": false,
+  "device": "cuda:0",
+  "dion_rank_fraction": 1.0,
+  "dion_rank_multiple_of": 1,
+  "eaft_alpha": 1.0,
+  "eaft_k": 20,
+  "env_capabilities": {
+    "torch_version": "2.14.1"
+  },
+  "eval_batch_size": 2,
+  "eval_causal_lm_metrics": [
+    "sacrebleu",
+    "comet",
+    "ter",
+    "chrf"
+  ],
+  "eval_max_new_tokens": 128,
+  "eval_steps": 0.08333333333333333,
+  "eval_table_size": 0,
+  "evals_per_epoch": 4,
+  "experimental_skip_move_to_device": true,
+  "expert_parallel_backend": "auto",
+  "expert_parallel_dispatch_chunks": 1,
+  "expert_parallel_fallback_on_unsupported": true,
+  "expert_parallel_num_nvl_bytes": 268435456,
+  "expert_parallel_num_rdma_bytes": 0,
+  "expert_parallel_save_dispatch": false,
+  "expert_parallel_size": 1,
+  "fa_varlen_kwargs_in_collator": true,
+  "fp16": false,
+  "fsdp_version": 2,
+  "generate_samples": false,
+  "generation_do_sample": true,
+  "generation_max_new_tokens": 50,
+  "generation_prompt_ratio": 0.5,
+  "generation_temperature": 0.7,
+  "gradient_accumulation_steps": 4,
+  "gradient_checkpointing": true,
+  "gradient_checkpointing_kwargs": {
+    "use_reentrant": false
+  },
+  "include_tkps": true,
+  "label_balance_window_optim_steps": 1,
+  "layer_offloading": false,
+  "learning_rate": 0.0002,
+  "lisa_layers_attribute": "model.layers",
+  "load_best_model_at_end": false,
+  "load_in_4bit": true,
+  "load_in_8bit": false,
+  "local_rank": 0,
+  "logging_nan_inf_filter": true,
+  "logging_steps": 1,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_embedding_kernel": true,
+  "lora_fp32_gradients": false,
+  "lora_mlp_kernel": true,
+  "lora_o_kernel": true,
+  "lora_qkv_kernel": true,
+  "lora_r": 16,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "loraplus_lr_embedding": 1e-06,
+  "lr_scheduler": "cosine",
+  "mean_resizing_embeddings": false,
+  "merge_compile": false,
+  "merge_compile_precision": "strict",
+  "merge_method": "legacy",
+  "merge_num_threads": 2,
+  "micro_batch_size": 2,
+  "mixlora_jitter_noise": 0.0,
+  "mixlora_num_experts": 8,
+  "mixlora_router_aux_loss_coef": 0.01,
+  "mixlora_router_init_range": 0.02,
+  "mixlora_top_k": 2,
+  "model_config_type": "qwen3",
+  "nf4_backend": "bitsandbytes",
+  "num_epochs": 3.0,
+  "num_generation_samples": 3,
+  "optimizer": "adamw_bnb_8bit",
+  "otel_metrics_host": "localhost",
+  "otel_metrics_port": 8000,
+  "output_dir": "izlaz/kvaka-qlora",
+  "ple_cpu_offload": false,
+  "pretrain_multipack_attn": true,
+  "profiler_steps_start": 0,
+  "qgalore_cos_threshold": 0.4,
+  "qgalore_gamma_proj": 2,
+  "qgalore_proj_bits": 4,
+  "qgalore_proj_group_size": 256,
+  "qgalore_proj_quant": true,
+  "qgalore_proj_type": "std",
+  "qgalore_queue_size": 5,
+  "qgalore_rank": 256,
+  "qgalore_scale": 0.25,
+  "qgalore_update_proj_gap": 200,
+  "qlora_sharded_model_loading": false,
+  "quantize_moe_experts": false,
+  "ray_num_workers": 1,
+  "relora_prune_method": "magnitude",
+  "resources_per_worker": {
+    "GPU": 1
+  },
+  "revision_of_model": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sample_packing_bin_size": 200,
+  "sample_packing_group_size": 100000,
+  "save_only_model": false,
+  "save_safetensors": true,
+  "save_steps": 0.16666666666666666,
+  "saves_per_epoch": 2,
+  "seed": 42,
+  "sequence_len": 1024,
+  "shuffle_before_merging_datasets": false,
+  "shuffle_merged_datasets": true,
+  "skip_prepare_dataset": false,
+  "streaming_multipack_buffer_size": 10000,
+  "strict": false,
+  "sync_profiler_start_step": 2,
+  "tensor_parallel_size": 1,
+  "test_datasets": [
+    {
+      "chat_template": "tokenizer_default",
+      "ds_type": "json",
+      "field_messages": "messages",
+      "message_property_mappings": {
+        "content": "content",
+        "role": "role"
+      },
+      "path": "podaci/val.jsonl",
+      "split": "train",
+      "trust_remote_code": false,
+      "type": "chat_template"
+    }
+  ],
+  "tf32": true,
+  "tiled_mlp_use_original_mlp": true,
+  "tokenizer_config": "Qwen/Qwen3-8B",
+  "tokenizer_save_jinja_files": true,
+  "torch_compile_regional": false,
+  "torch_dtype": "torch.bfloat16",
+  "train_on_inputs": false,
+  "trl": {
+    "async_prefetch": false,
+    "log_completions": false,
+    "mask_truncated_completions": false,
+    "ref_model_mixup_alpha": 0.9,
+    "ref_model_sync_steps": 64,
+    "replay_buffer_size": 0,
+    "replay_recompute_logps": true,
+    "reroll_max_groups": 1,
+    "reroll_start_fraction": 1.0,
+    "reward_num_workers": 1,
+    "scale_rewards": true,
+    "skip_zero_advantage_batches": true,
+    "sync_ref_model": false,
+    "use_data_producer": false,
+    "use_vllm": false,
+    "vllm_lora_sync": false,
+    "vllm_server_host": "0.0.0.0",
+    "vllm_server_port": 8000
+  },
+  "use_otel_metrics": false,
+  "use_ray": false,
+  "val_set_size": 0.0,
+  "vllm": {
+    "device": "auto",
+    "dtype": "auto",
+    "host": "0.0.0.0",
+    "port": 8000
+  },
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.0,
+  "world_size": 1
+}
+[2026-12-06 18:52:10,342] [WARNING] [axolotl.cli.checks] Error verifying HuggingFace token. Remember to log in using `hf auth login` and get your access token from https://huggingface.co/settings/tokens if you want to use gated models or datasets.
+[2026-12-06 18:52:18,377] [INFO] [axolotl.utils.data.shared] Unable to find prepared dataset in izlaz/pripremljeno/56f036414a37738302a0bb7366f6f918
+[2026-12-06 18:52:18,381] [INFO] [axolotl.utils.data.sft] Loading raw datasets...
+[2026-12-06 18:52:18,381] [WARNING] [axolotl.utils.data.sft] Processing datasets during training can lead to VRAM instability. Please pre-process your dataset using `axolotl preprocess path/to/config.yml`.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 240 examples [00:00, 11996.44 examples/s]
+[2026-12-06 18:52:19,405] [INFO] [axolotl.utils.data.wrappers] Loading dataset: podaci/train.jsonl with base_type: chat_template and prompt_style: None
+[2026-12-06 18:52:19,461] [INFO] [axolotl.prompt_strategies.chat_template] Using chat template:
+---
+{%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0].role == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
+        {%- set ns.multi_step_tool = false %}
+        {%- set ns.last_query_index = index %}
+    {%- endif %}
+{%- endfor %}
+{%- for message in messages %}
+    {%- if message.content is string %}
+        {%- set content = message.content %}
+    {%- else %}
+        {%- set content = '' %}
+    {%- endif %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set reasoning_content = '' %}
+        {%- if message.reasoning_content is string %}
+            {%- set reasoning_content = message.reasoning_content %}
+        {%- else %}
+            {%- if '</think>' in content %}
+                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
+                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
+            {%- endif %}
+        {%- endif %}
+        {%- if loop.index0 > ns.last_query_index %}
+            {%- if loop.last or (not loop.last and reasoning_content) %}
+                {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content.strip('\n') + '\n</think>\n\n' + content.lstrip('\n') }}
+            {%- else %}
+                {{- '<|im_start|>' + message.role + '\n' + content }}
+            {%- endif %}
+        {%- else %}
+            {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- endif %}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- endif %}
+{%- endif %}
+---
+[2026-12-06 18:52:23,887] [INFO] [axolotl.utils.data.work_queue] Caching tokenized dataset at /root/.cache/huggingface/datasets/json/default-237db7aa4f3f8a24/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/cache-d87139f4faac13b8.arrow
+[2026-12-06 18:52:23,888] [INFO] [axolotl.utils.data.work_queue] Tokenizing 240 examples with 12 workers (30 chunks)
+Tokenizing Prompts:   0%|          | 0/240 [00:00<?, ? examples/s]Tokenizing Prompts:   3%|▎         | 8/240 [00:00<00:15, 15.25 examples/s]Tokenizing Prompts:   7%|▋         | 16/240 [00:00<00:08, 25.89 examples/s]Tokenizing Prompts: 100%|██████████| 240/240 [00:00<00:00, 257.25 examples/s]
+[2026-12-06 18:52:24,981] [INFO] [axolotl.utils.data.utils] min_input_len: 295
+[2026-12-06 18:52:24,982] [INFO] [axolotl.utils.data.utils] max_input_len: 345
+Dropping Invalid Sequences (<None or >1024) (num_proc=12):   0%|          | 0/240 [00:00<?, ? examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12):   8%|▊         | 20/240 [00:00<00:09, 22.22 examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12): 100%|██████████| 240/240 [00:01<00:00, 195.00 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/240 [00:00<?, ? examples/s]Saving the dataset (0/1 shards): 100%|██████████| 240/240 [00:02<00:00, 97.51 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 240/240 [00:02<00:00, 97.51 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 240/240 [00:02<00:00, 92.93 examples/s]
+[2026-12-06 18:52:28,892] [INFO] [axolotl.utils.data.shared] Unable to find prepared dataset in izlaz/pripremljeno/901e4f240c36c0e57dbac5cf05bc209b
+[2026-12-06 18:52:28,893] [INFO] [axolotl.utils.data.sft] Loading raw datasets...
+[2026-12-06 18:52:28,893] [WARNING] [axolotl.utils.data.sft] Processing datasets during training can lead to VRAM instability. Please pre-process your dataset using `axolotl preprocess path/to/config.yml`.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 60 examples [00:00, 15666.95 examples/s]
+[2026-12-06 18:52:29,632] [INFO] [axolotl.utils.data.wrappers] Loading dataset: podaci/val.jsonl with base_type: chat_template and prompt_style: None
+[2026-12-06 18:52:29,635] [INFO] [axolotl.prompt_strategies.chat_template] Using chat template:
+---
+{%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0].role == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
+        {%- set ns.multi_step_tool = false %}
+        {%- set ns.last_query_index = index %}
+    {%- endif %}
+{%- endfor %}
+{%- for message in messages %}
+    {%- if message.content is string %}
+        {%- set content = message.content %}
+    {%- else %}
+        {%- set content = '' %}
+    {%- endif %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set reasoning_content = '' %}
+        {%- if message.reasoning_content is string %}
+            {%- set reasoning_content = message.reasoning_content %}
+        {%- else %}
+            {%- if '</think>' in content %}
+                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
+                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
+            {%- endif %}
+        {%- endif %}
+        {%- if loop.index0 > ns.last_query_index %}
+            {%- if loop.last or (not loop.last and reasoning_content) %}
+                {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content.strip('\n') + '\n</think>\n\n' + content.lstrip('\n') }}
+            {%- else %}
+                {{- '<|im_start|>' + message.role + '\n' + content }}
+            {%- endif %}
+        {%- else %}
+            {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- endif %}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- endif %}
+{%- endif %}
+---
+[2026-12-06 18:52:34,778] [INFO] [axolotl.utils.data.work_queue] Caching tokenized dataset at /root/.cache/huggingface/datasets/json/default-e4f3f7d9034ee7a3/0.0.0/915409a0dcfcf3c0e0e2b1d1e761f7eaf823c9e638ed16d3c75e0a940a971aa3/cache-d385062f344de05a.arrow
+[2026-12-06 18:52:34,779] [INFO] [axolotl.utils.data.work_queue] Tokenizing 60 examples with 12 workers (8 chunks)
+Tokenizing Prompts:   0%|          | 0/60 [00:00<?, ? examples/s]Tokenizing Prompts:  13%|█▎        | 8/60 [00:00<00:03, 14.49 examples/s]Tokenizing Prompts: 100%|██████████| 60/60 [00:00<00:00, 96.48 examples/s]
+[2026-12-06 18:52:35,511] [INFO] [axolotl.utils.data.utils] min_input_len: 299
+[2026-12-06 18:52:35,515] [INFO] [axolotl.utils.data.utils] max_input_len: 346
+Dropping Invalid Sequences (<None or >1024) (num_proc=12):   0%|          | 0/60 [00:00<?, ? examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12):   8%|▊         | 5/60 [00:00<00:08,  6.78 examples/s]Dropping Invalid Sequences (<None or >1024) (num_proc=12): 100%|██████████| 60/60 [00:01<00:00, 57.27 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/60 [00:00<?, ? examples/s]Saving the dataset (0/1 shards): 100%|██████████| 60/60 [00:02<00:00, 23.09 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 60/60 [00:02<00:00, 23.09 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 60/60 [00:02<00:00, 21.68 examples/s]
+[2026-12-06 18:52:39,644] [INFO] [axolotl.utils.data.sft] Maximum number of steps set at 90
+[2026-12-06 18:52:41,769] [INFO] [axolotl.monkeypatch.parallel_weight_conversion] Parallel weight conversion enabled (6 copy threads for stack/cat)
+[2026-12-06 18:52:41,820] [INFO] [axolotl.monkeypatch.peft.utils] patching prepare_model_for_kbit_training to allow for overrides
+[2026-12-06 18:52:43,851] [INFO] [axolotl.monkeypatch.lora_kernels] Patched attention class with LoRA optims: Qwen3Attention
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<03:51,  1.72it/s]Loading weights:   1%|          | 2/399 [00:01<03:17,  2.01it/s]Loading weights:   1%|          | 4/399 [00:01<01:49,  3.61it/s]Loading weights:   3%|▎         | 12/399 [00:01<00:27, 14.18it/s]Loading weights:   4%|▍         | 17/399 [00:01<00:19, 19.86it/s]Loading weights:   7%|▋         | 28/399 [00:01<00:10, 34.56it/s]Loading weights:  10%|▉         | 38/399 [00:01<00:07, 47.42it/s]Loading weights:  12%|█▏        | 48/399 [00:01<00:06, 57.45it/s]Loading weights:  15%|█▍        | 58/399 [00:01<00:05, 67.44it/s]Loading weights:  17%|█▋        | 67/399 [00:02<00:04, 68.41it/s]Loading weights:  19%|█▉        | 75/399 [00:02<00:04, 68.78it/s]Loading weights:  21%|██        | 83/399 [00:02<00:05, 62.93it/s]Loading weights:  24%|██▎       | 94/399 [00:02<00:04, 68.84it/s]Loading weights:  26%|██▌       | 104/399 [00:02<00:03, 75.52it/s]Loading weights:  29%|██▊       | 114/399 [00:02<00:03, 77.12it/s]Loading weights:  31%|███       | 122/399 [00:02<00:03, 77.42it/s]Loading weights:  33%|███▎      | 130/399 [00:02<00:03, 77.35it/s]Loading weights:  35%|███▍      | 138/399 [00:03<00:03, 71.04it/s]Loading weights:  37%|███▋      | 149/399 [00:03<00:03, 75.36it/s]Loading weights:  40%|████      | 160/399 [00:03<00:03, 78.36it/s]Loading weights:  43%|████▎     | 171/399 [00:03<00:02, 80.65it/s]Loading weights:  46%|████▌     | 182/399 [00:03<00:02, 82.02it/s]Loading weights:  48%|████▊     | 193/399 [00:03<00:02, 82.92it/s]Loading weights:  51%|█████     | 203/399 [00:03<00:02, 85.59it/s]Loading weights:  54%|█████▎    | 214/399 [00:03<00:02, 85.88it/s]Loading weights:  56%|█████▋    | 225/399 [00:04<00:02, 86.34it/s]Loading weights:  59%|█████▉    | 236/399 [00:04<00:01, 86.77it/s]Loading weights:  62%|██████▏   | 247/399 [00:04<00:01, 87.40it/s]Loading weights:  65%|██████▍   | 258/399 [00:04<00:01, 88.01it/s]Loading weights:  67%|██████▋   | 269/399 [00:04<00:01, 87.63it/s]Loading weights:  70%|███████   | 280/399 [00:04<00:01, 88.06it/s]Loading weights:  73%|███████▎  | 290/399 [00:04<00:01, 89.06it/s]Loading weights:  75%|███████▍  | 299/399 [00:04<00:01, 89.04it/s]Loading weights:  77%|███████▋  | 308/399 [00:05<00:01, 86.12it/s]Loading weights:  79%|███████▉  | 317/399 [00:05<00:00, 83.78it/s]Loading weights:  82%|████████▏ | 326/399 [00:05<00:00, 80.87it/s]Loading weights:  84%|████████▍ | 336/399 [00:05<00:00, 79.60it/s]Loading weights:  87%|████████▋ | 347/399 [00:05<00:00, 80.72it/s]Loading weights:  90%|████████▉ | 358/399 [00:05<00:00, 82.11it/s]Loading weights:  92%|█████████▏| 368/399 [00:05<00:00, 77.41it/s]Loading weights:  95%|█████████▍| 378/399 [00:05<00:00, 80.72it/s]Loading weights:  97%|█████████▋| 389/399 [00:06<00:00, 82.21it/s]Loading weights: 100%|██████████| 399/399 [00:06<00:00, 65.01it/s]
+[2026-12-06 18:52:52,472] [INFO] [axolotl.loaders.model] converting PEFT model w/ prepare_model_for_kbit_training
+[2026-12-06 18:52:52,487] [INFO] [axolotl.loaders.model] Converting modules to torch.bfloat16
+trainable params: 43,646,976 || all params: 8,234,382,336 || trainable%: 0.5301
+[2026-12-06 18:52:56,189] [INFO] [axolotl.monkeypatch.lora_kernels] LoRA kernels: dropout=0.05 enabled
+[2026-12-06 18:52:57,493] [INFO] [axolotl.train] Pre-saving adapter config to izlaz/kvaka-qlora...
+[2026-12-06 18:52:57,497] [INFO] [axolotl.train] Pre-saving tokenizer to izlaz/kvaka-qlora...
+[2026-12-06 18:52:57,769] [INFO] [axolotl.train] Pre-saving model config to izlaz/kvaka-qlora...
+[2026-12-06 18:52:57,774] [INFO] [axolotl.train] Starting trainer...
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 151643}.
+[2026-12-06 18:52:58,517] [INFO] [axolotl.core.trainers.mixins.optimizer] optimizer param group 0: lr=0.0002 weight_decay=0.0 tensors=504 numel=43646976 kinds={'lora': 504}
+[2026-12-06 18:52:58,518] [INFO] [axolotl.core.trainers.mixins.optimizer] optimizer param group 1: lr=0.0002 weight_decay=0.0 tensors=0 numel=0 kinds={}
+  0%|          | 0/90 [00:00<?, ?it/s][2026-12-06 18:52:58,761] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:03,  7.26it/s]
+ 10%|█         | 3/30 [00:00<00:06,  4.34it/s]
+ 13%|█▎        | 4/30 [00:00<00:06,  3.90it/s]
+ 17%|█▋        | 5/30 [00:01<00:07,  3.31it/s]
+ 20%|██        | 6/30 [00:01<00:07,  3.21it/s]
+ 23%|██▎       | 7/30 [00:01<00:07,  3.12it/s]
+ 27%|██▋       | 8/30 [00:02<00:07,  3.04it/s]
+ 30%|███       | 9/30 [00:02<00:07,  2.87it/s]
+ 33%|███▎      | 10/30 [00:03<00:06,  2.94it/s]
+ 37%|███▋      | 11/30 [00:03<00:06,  2.96it/s]
+ 40%|████      | 12/30 [00:03<00:06,  2.93it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.78it/s]
+ 47%|████▋     | 14/30 [00:04<00:05,  2.88it/s]
+ 50%|█████     | 15/30 [00:04<00:05,  2.91it/s]
+ 53%|█████▎    | 16/30 [00:05<00:04,  2.90it/s]
+ 57%|█████▋    | 17/30 [00:05<00:04,  2.84it/s]
+ 60%|██████    | 18/30 [00:05<00:04,  2.90it/s]
+ 63%|██████▎   | 19/30 [00:06<00:03,  2.92it/s]
+ 67%|██████▋   | 20/30 [00:06<00:03,  2.91it/s]
+ 70%|███████   | 21/30 [00:06<00:03,  2.77it/s]
+ 73%|███████▎  | 22/30 [00:07<00:02,  2.85it/s]
+ 77%|███████▋  | 23/30 [00:07<00:02,  2.87it/s]
+ 80%|████████  | 24/30 [00:07<00:02,  2.83it/s]
+ 83%|████████▎ | 25/30 [00:08<00:01,  2.77it/s]
+ 87%|████████▋ | 26/30 [00:08<00:01,  2.79it/s]
+ 90%|█████████ | 27/30 [00:09<00:01,  2.87it/s]
+ 93%|█████████▎| 28/30 [00:09<00:00,  2.87it/s]
+ 97%|█████████▋| 29/30 [00:09<00:00,  2.36it/s]
+100%|██████████| 30/30 [00:10<00:00,  2.28it/s]                                      
+                                               {'eval_loss': '0.2058', 'eval_runtime': '21.69', 'eval_samples_per_second': '2.766', 'eval_steps_per_second': '1.383', 'eval_ppl': '1.229', 'memory/max_active (GiB)': '6.92', 'memory/max_allocated (GiB)': '6.92', 'memory/device_reserved (GiB)': '7.05', 'epoch': 0}
+  0%|          | 0/90 [00:21<?, ?it/s]
+100%|██████████| 30/30 [00:10<00:00,  2.28it/s]
+                                                 1%|          | 1/90 [00:28<42:54, 28.92s/it]                                              {'loss': '0.1206', 'grad_norm': '2.216', 'learning_rate': '0', 'ppl': '1.128', 'memory/max_active (GiB)': '7.52', 'memory/max_allocated (GiB)': '7.52', 'memory/device_reserved (GiB)': '7.89', 'tokens/trainable': 299, 'tokens/total': 2944, 'epoch': '0.03333'}
+  1%|          | 1/90 [00:28<42:54, 28.92s/it]  2%|▏         | 2/90 [00:35<22:44, 15.50s/it]                                              {'loss': '0.2307', 'grad_norm': '2.23', 'learning_rate': '2.222e-05', 'ppl': '1.26', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '53.87', 'tokens/trainable': 627, 'tokens/total': 5760, 'epoch': '0.06667'}
+  2%|▏         | 2/90 [00:35<22:44, 15.50s/it]  3%|▎         | 3/90 [00:40<16:03, 11.07s/it]                                              {'loss': '0.07886', 'grad_norm': '1.738', 'learning_rate': '4.444e-05', 'ppl': '1.082', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '54', 'tokens/trainable': 940, 'tokens/total': 8832, 'epoch': '0.1'}
+  3%|▎         | 3/90 [00:40<16:03, 11.07s/it]  4%|▍         | 4/90 [00:46<12:35,  8.79s/it]                                              {'loss': '0.1407', 'grad_norm': '2.084', 'learning_rate': '6.667e-05', 'ppl': '1.151', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '60.5', 'tokens/trainable': 1260, 'tokens/total': 11904, 'epoch': '0.1333'}
+  4%|▍         | 4/90 [00:46<12:35,  8.79s/it]  6%|▌         | 5/90 [00:51<10:39,  7.53s/it]                                              {'loss': '0.1005', 'grad_norm': '1.542', 'learning_rate': '8.889e-05', 'ppl': '1.106', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '57.71', 'tokens/trainable': 1565, 'tokens/total': 14976, 'epoch': '0.1667'}
+  6%|▌         | 5/90 [00:51<10:39,  7.53s/it]  7%|▋         | 6/90 [00:56<09:24,  6.72s/it]                                              {'loss': '0.05599', 'grad_norm': '1.061', 'learning_rate': '0.0001111', 'ppl': '1.058', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '62.21', 'tokens/trainable': 1885, 'tokens/total': 17920, 'epoch': '0.2'}
+  7%|▋         | 6/90 [00:56<09:24,  6.72s/it]  8%|▊         | 7/90 [01:02<08:48,  6.37s/it]                                              {'loss': '0.1268', 'grad_norm': '1.479', 'learning_rate': '0.0001333', 'ppl': '1.135', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '54.74', 'tokens/trainable': 2194, 'tokens/total': 20864, 'epoch': '0.2333'}
+  8%|▊         | 7/90 [01:02<08:48,  6.37s/it]  9%|▉         | 8/90 [01:07<08:09,  5.97s/it]                                              {'loss': '0.02376', 'grad_norm': '0.9106', 'learning_rate': '0.0001556', 'ppl': '1.024', 'memory/max_active (GiB)': '7.35', 'memory/max_allocated (GiB)': '7.35', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '61.69', 'tokens/trainable': 2510, 'tokens/total': 23424, 'epoch': '0.2667'}
+  9%|▉         | 8/90 [01:07<08:09,  5.97s/it][2026-12-06 18:54:06,079] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:04,  6.33it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.63it/s]
+ 13%|█▎        | 4/30 [00:01<00:08,  3.24it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  3.11it/s]
+ 20%|██        | 6/30 [00:01<00:07,  3.03it/s]
+ 23%|██▎       | 7/30 [00:02<00:07,  2.94it/s]
+ 27%|██▋       | 8/30 [00:02<00:07,  2.82it/s]
+ 30%|███       | 9/30 [00:02<00:07,  2.73it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.76it/s]
+ 37%|███▋      | 11/30 [00:03<00:06,  2.76it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.78it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.44it/s]
+ 47%|████▋     | 14/30 [00:04<00:05,  2.69it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.70it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.69it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.45it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.64it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.68it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.69it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.64it/s]
+ 73%|███████▎  | 22/30 [00:07<00:03,  2.60it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.69it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.71it/s]
+ 83%|████████▎ | 25/30 [00:09<00:02,  2.43it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.60it/s]
+ 90%|█████████ | 27/30 [00:09<00:01,  2.57it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.67it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.63it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.36it/s]                                              
+                                               {'eval_loss': '0.09866', 'eval_runtime': '11.83', 'eval_samples_per_second': '5.073', 'eval_steps_per_second': '2.537', 'eval_ppl': '1.104', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '0.2667'}
+  9%|▉         | 8/90 [01:19<08:09,  5.97s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.36it/s]
+                                                10%|█         | 9/90 [01:25<13:07,  9.72s/it]                                              {'loss': '0.0167', 'grad_norm': '0.8085', 'learning_rate': '0.0001778', 'ppl': '1.017', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '17.59', 'tokens/trainable': 2826, 'tokens/total': 26368, 'epoch': '0.3'}
+ 10%|█         | 9/90 [01:25<13:07,  9.72s/it] 11%|█         | 10/90 [01:31<11:19,  8.49s/it]                                               {'loss': '0.03023', 'grad_norm': '0.6841', 'learning_rate': '0.0002', 'ppl': '1.031', 'memory/max_active (GiB)': '7.44', 'memory/max_allocated (GiB)': '7.44', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '53.68', 'tokens/trainable': 3134, 'tokens/total': 29056, 'epoch': '0.3333'}
+ 11%|█         | 10/90 [01:31<11:19,  8.49s/it] 12%|█▏        | 11/90 [01:35<09:45,  7.41s/it]                                               {'loss': '0.1472', 'grad_norm': '1.543', 'learning_rate': '0.0001999', 'ppl': '1.159', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '63.53', 'tokens/trainable': 3450, 'tokens/total': 31872, 'epoch': '0.3667'}
+ 12%|█▏        | 11/90 [01:35<09:45,  7.41s/it] 13%|█▎        | 12/90 [01:41<08:52,  6.83s/it]                                               {'loss': '0.06707', 'grad_norm': '1.275', 'learning_rate': '0.0001997', 'ppl': '1.069', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '55.22', 'tokens/trainable': 3753, 'tokens/total': 34688, 'epoch': '0.4'}
+ 13%|█▎        | 12/90 [01:41<08:52,  6.83s/it] 14%|█▍        | 13/90 [01:46<08:06,  6.31s/it]                                               {'loss': '0.0347', 'grad_norm': '0.7286', 'learning_rate': '0.0001993', 'ppl': '1.035', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '62.25', 'tokens/trainable': 4072, 'tokens/total': 37504, 'epoch': '0.4333'}
+ 14%|█▍        | 13/90 [01:46<08:06,  6.31s/it] 16%|█▌        | 14/90 [01:52<07:43,  6.10s/it]                                               {'loss': '0.08451', 'grad_norm': '1.115', 'learning_rate': '0.0001988', 'ppl': '1.088', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '56.18', 'tokens/trainable': 4388, 'tokens/total': 40320, 'epoch': '0.4667'}
+ 16%|█▌        | 14/90 [01:52<07:43,  6.10s/it] 17%|█▋        | 15/90 [01:57<07:16,  5.82s/it]                                               {'loss': '0.02383', 'grad_norm': '0.4137', 'learning_rate': '0.0001981', 'ppl': '1.024', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '58.68', 'tokens/trainable': 4690, 'tokens/total': 43264, 'epoch': '0.5'}
+ 17%|█▋        | 15/90 [01:57<07:16,  5.82s/it][2026-12-06 18:54:56,191] [INFO] [axolotl.core.trainers.base] Saving model checkpoint to izlaz/kvaka-qlora/checkpoint-15
+ 18%|█▊        | 16/90 [02:06<08:14,  6.69s/it]                                               {'loss': '0.005706', 'grad_norm': '0.1955', 'learning_rate': '0.0001973', 'ppl': '1.006', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '36.72', 'tokens/trainable': 5010, 'tokens/total': 46336, 'epoch': '0.5333'}
+ 18%|█▊        | 16/90 [02:06<08:14,  6.69s/it][2026-12-06 18:55:04,855] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:04,  6.70it/s]
+ 10%|█         | 3/30 [00:00<00:06,  4.07it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.38it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.89it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.82it/s]
+ 23%|██▎       | 7/30 [00:02<00:09,  2.48it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.63it/s]
+ 30%|███       | 9/30 [00:03<00:08,  2.49it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.50it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.57it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.59it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.52it/s]
+ 47%|████▋     | 14/30 [00:05<00:06,  2.54it/s]
+ 50%|█████     | 15/30 [00:05<00:06,  2.46it/s]
+ 53%|█████▎    | 16/30 [00:06<00:06,  2.18it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.31it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.43it/s]
+ 63%|██████▎   | 19/30 [00:07<00:04,  2.32it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.53it/s]
+ 70%|███████   | 21/30 [00:08<00:03,  2.33it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.50it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.51it/s]
+ 80%|████████  | 24/30 [00:09<00:02,  2.54it/s]
+ 83%|████████▎ | 25/30 [00:09<00:02,  2.50it/s]
+ 87%|████████▋ | 26/30 [00:10<00:01,  2.54it/s]
+ 90%|█████████ | 27/30 [00:10<00:01,  2.54it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.35it/s]
+ 97%|█████████▋| 29/30 [00:11<00:00,  2.35it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.46it/s]                                               
+                                               {'eval_loss': '0.02089', 'eval_runtime': '12.7', 'eval_samples_per_second': '4.725', 'eval_steps_per_second': '2.363', 'eval_ppl': '1.021', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '0.5333'}
+ 18%|█▊        | 16/90 [02:18<08:14,  6.69s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.46it/s]
+                                                19%|█▉        | 17/90 [02:24<12:19, 10.14s/it]                                               {'loss': '0.00901', 'grad_norm': '0.2095', 'learning_rate': '0.0001963', 'ppl': '1.009', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '17.07', 'tokens/trainable': 5320, 'tokens/total': 49024, 'epoch': '0.5667'}
+ 19%|█▉        | 17/90 [02:24<12:19, 10.14s/it] 20%|██        | 18/90 [02:30<10:45,  8.97s/it]                                               {'loss': '0.03347', 'grad_norm': '0.5542', 'learning_rate': '0.0001952', 'ppl': '1.034', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '48.79', 'tokens/trainable': 5625, 'tokens/total': 51968, 'epoch': '0.6'}
+ 20%|██        | 18/90 [02:30<10:45,  8.97s/it] 21%|██        | 19/90 [02:35<09:17,  7.85s/it]                                               {'loss': '0.02361', 'grad_norm': '0.5792', 'learning_rate': '0.000194', 'ppl': '1.024', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '61.46', 'tokens/trainable': 5948, 'tokens/total': 55040, 'epoch': '0.6333'}
+ 21%|██        | 19/90 [02:35<09:17,  7.85s/it] 22%|██▏       | 20/90 [02:41<08:17,  7.11s/it]                                               {'loss': '0.01105', 'grad_norm': '0.1608', 'learning_rate': '0.0001926', 'ppl': '1.011', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '56.81', 'tokens/trainable': 6253, 'tokens/total': 58112, 'epoch': '0.6667'}
+ 22%|██▏       | 20/90 [02:41<08:17,  7.11s/it] 23%|██▎       | 21/90 [02:47<07:48,  6.78s/it]                                               {'loss': '0.01617', 'grad_norm': '0.3273', 'learning_rate': '0.000191', 'ppl': '1.016', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '49.8', 'tokens/trainable': 6553, 'tokens/total': 60928, 'epoch': '0.7'}
+ 23%|██▎       | 21/90 [02:47<07:48,  6.78s/it] 24%|██▍       | 22/90 [02:52<07:13,  6.38s/it]                                               {'loss': '0.008334', 'grad_norm': '0.3831', 'learning_rate': '0.0001894', 'ppl': '1.008', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '55.12', 'tokens/trainable': 6853, 'tokens/total': 63872, 'epoch': '0.7333'}
+ 24%|██▍       | 22/90 [02:52<07:13,  6.38s/it] 26%|██▌       | 23/90 [02:58<06:48,  6.09s/it]                                               {'loss': '0.01265', 'grad_norm': '0.2375', 'learning_rate': '0.0001876', 'ppl': '1.013', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '59.76', 'tokens/trainable': 7177, 'tokens/total': 66944, 'epoch': '0.7667'}
+ 26%|██▌       | 23/90 [02:58<06:48,  6.09s/it] 27%|██▋       | 24/90 [03:03<06:32,  5.95s/it]                                               {'loss': '0.0007636', 'grad_norm': '0.02529', 'learning_rate': '0.0001856', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '54.37', 'tokens/trainable': 7483, 'tokens/total': 69632, 'epoch': '0.8'}
+ 27%|██▋       | 24/90 [03:03<06:32,  5.95s/it][2026-12-06 18:56:02,402] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:04,  5.77it/s]
+ 10%|█         | 3/30 [00:00<00:06,  3.88it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.31it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.88it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.84it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.77it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.72it/s]
+ 30%|███       | 9/30 [00:03<00:08,  2.59it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.58it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.57it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.61it/s]
+ 43%|████▎     | 13/30 [00:04<00:07,  2.19it/s]
+ 47%|████▋     | 14/30 [00:05<00:06,  2.44it/s]
+ 50%|█████     | 15/30 [00:05<00:06,  2.48it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.53it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.52it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.41it/s]
+ 63%|██████▎   | 19/30 [00:07<00:04,  2.63it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.58it/s]
+ 70%|███████   | 21/30 [00:08<00:03,  2.32it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.51it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.48it/s]
+ 80%|████████  | 24/30 [00:09<00:02,  2.54it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.51it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.47it/s]
+ 90%|█████████ | 27/30 [00:10<00:01,  2.60it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.62it/s]
+ 97%|█████████▋| 29/30 [00:11<00:00,  2.48it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.20it/s]                                               
+                                               {'eval_loss': '0.01213', 'eval_runtime': '12.44', 'eval_samples_per_second': '4.823', 'eval_steps_per_second': '2.411', 'eval_ppl': '1.012', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.91', 'epoch': '0.8'}
+ 27%|██▋       | 24/90 [03:16<06:32,  5.95s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.20it/s]
+                                                28%|██▊       | 25/90 [03:22<10:32,  9.73s/it]                                               {'loss': '0.04856', 'grad_norm': '0.4066', 'learning_rate': '0.0001835', 'ppl': '1.05', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '16.98', 'tokens/trainable': 7798, 'tokens/total': 72576, 'epoch': '0.8333'}
+ 28%|██▊       | 25/90 [03:22<10:32,  9.73s/it] 29%|██▉       | 26/90 [03:27<08:56,  8.39s/it]                                               {'loss': '0.01195', 'grad_norm': '0.2679', 'learning_rate': '0.0001814', 'ppl': '1.012', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '58.13', 'tokens/trainable': 8103, 'tokens/total': 75264, 'epoch': '0.8667'}
+ 29%|██▉       | 26/90 [03:27<08:56,  8.39s/it] 30%|███       | 27/90 [03:33<08:06,  7.73s/it]                                               {'loss': '0.01126', 'grad_norm': '0.1802', 'learning_rate': '0.000179', 'ppl': '1.011', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '51.41', 'tokens/trainable': 8421, 'tokens/total': 78208, 'epoch': '0.9'}
+ 30%|███       | 27/90 [03:33<08:06,  7.73s/it] 31%|███       | 28/90 [03:38<07:10,  6.95s/it]                                               {'loss': '0.02924', 'grad_norm': '0.963', 'learning_rate': '0.0001766', 'ppl': '1.03', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '62', 'tokens/trainable': 8739, 'tokens/total': 81280, 'epoch': '0.9333'}
+ 31%|███       | 28/90 [03:38<07:10,  6.95s/it] 32%|███▏      | 29/90 [03:43<06:27,  6.36s/it]                                               {'loss': '0.01309', 'grad_norm': '0.3473', 'learning_rate': '0.0001741', 'ppl': '1.013', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '62.11', 'tokens/trainable': 9049, 'tokens/total': 84224, 'epoch': '0.9667'}
+ 32%|███▏      | 29/90 [03:43<06:27,  6.36s/it] 33%|███▎      | 30/90 [03:49<06:13,  6.22s/it]                                               {'loss': '0.02585', 'grad_norm': '0.828', 'learning_rate': '0.0001714', 'ppl': '1.026', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '52.03', 'tokens/trainable': 9356, 'tokens/total': 87168, 'epoch': '1'}
+ 33%|███▎      | 30/90 [03:49<06:13,  6.22s/it][2026-12-06 18:56:48,459] [INFO] [axolotl.core.trainers.base] Saving model checkpoint to izlaz/kvaka-qlora/checkpoint-30
+ 34%|███▍      | 31/90 [03:58<07:01,  7.14s/it]                                               {'loss': '0.001206', 'grad_norm': '0.02725', 'learning_rate': '0.0001686', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '32.59', 'tokens/trainable': 9659, 'tokens/total': 89984, 'epoch': '1.033'}
+ 34%|███▍      | 31/90 [03:58<07:01,  7.14s/it] 36%|███▌      | 32/90 [04:04<06:21,  6.58s/it]                                               {'loss': '0.005343', 'grad_norm': '0.1214', 'learning_rate': '0.0001658', 'ppl': '1.005', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '59.47', 'tokens/trainable': 9972, 'tokens/total': 93056, 'epoch': '1.067'}
+ 36%|███▌      | 32/90 [04:04<06:21,  6.58s/it][2026-12-06 18:57:02,965] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:04,  6.45it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.55it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.33it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.85it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.79it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.73it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.52it/s]
+ 30%|███       | 9/30 [00:03<00:09,  2.31it/s]
+ 33%|███▎      | 10/30 [00:03<00:08,  2.49it/s]
+ 37%|███▋      | 11/30 [00:04<00:07,  2.42it/s]
+ 40%|████      | 12/30 [00:04<00:07,  2.54it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.54it/s]
+ 47%|████▋     | 14/30 [00:05<00:06,  2.60it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.55it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.61it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.54it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.51it/s]
+ 63%|██████▎   | 19/30 [00:07<00:04,  2.55it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.57it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.52it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.58it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.57it/s]
+ 80%|████████  | 24/30 [00:09<00:02,  2.60it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.55it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.58it/s]
+ 90%|█████████ | 27/30 [00:10<00:01,  2.58it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.60it/s]
+ 97%|█████████▋| 29/30 [00:11<00:00,  2.54it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.57it/s]                                               
+                                               {'eval_loss': '0.00952', 'eval_runtime': '12.3', 'eval_samples_per_second': '4.879', 'eval_steps_per_second': '2.439', 'eval_ppl': '1.01', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '1.067'}
+ 36%|███▌      | 32/90 [04:16<06:21,  6.58s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.57it/s]
+                                                37%|███▋      | 33/90 [04:21<09:17,  9.79s/it]                                               {'loss': '0.01118', 'grad_norm': '0.1953', 'learning_rate': '0.0001628', 'ppl': '1.011', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '18.01', 'tokens/trainable': 10283, 'tokens/total': 96128, 'epoch': '1.1'}
+ 37%|███▋      | 33/90 [04:21<09:17,  9.79s/it] 38%|███▊      | 34/90 [04:26<07:44,  8.30s/it]                                               {'loss': '0.002363', 'grad_norm': '0.0537', 'learning_rate': '0.0001597', 'ppl': '1.002', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '65.95', 'tokens/trainable': 10601, 'tokens/total': 99072, 'epoch': '1.133'}
+ 38%|███▊      | 34/90 [04:26<07:44,  8.30s/it] 39%|███▉      | 35/90 [04:31<06:39,  7.27s/it]                                               {'loss': '0.004995', 'grad_norm': '0.1359', 'learning_rate': '0.0001566', 'ppl': '1.005', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '61.98', 'tokens/trainable': 10902, 'tokens/total': 102144, 'epoch': '1.167'}
+ 39%|███▉      | 35/90 [04:31<06:39,  7.27s/it] 40%|████      | 36/90 [04:36<06:00,  6.68s/it]                                               {'loss': '0.001381', 'grad_norm': '0.05996', 'learning_rate': '0.0001533', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '60.48', 'tokens/trainable': 11223, 'tokens/total': 105216, 'epoch': '1.2'}
+ 40%|████      | 36/90 [04:36<06:00,  6.68s/it] 41%|████      | 37/90 [04:42<05:48,  6.58s/it]                                               {'loss': '0.004006', 'grad_norm': '0.1886', 'learning_rate': '0.00015', 'ppl': '1.004', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '48.65', 'tokens/trainable': 11532, 'tokens/total': 108160, 'epoch': '1.233'}
+ 41%|████      | 37/90 [04:42<05:48,  6.58s/it] 42%|████▏     | 38/90 [04:47<05:19,  6.15s/it]                                               {'loss': '0.01002', 'grad_norm': '0.8045', 'learning_rate': '0.0001466', 'ppl': '1.01', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '59.53', 'tokens/trainable': 11838, 'tokens/total': 111232, 'epoch': '1.267'}
+ 42%|████▏     | 38/90 [04:47<05:19,  6.15s/it] 43%|████▎     | 39/90 [04:53<05:00,  5.90s/it]                                               {'loss': '0.006368', 'grad_norm': '0.169', 'learning_rate': '0.0001431', 'ppl': '1.006', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '61', 'tokens/trainable': 12162, 'tokens/total': 114176, 'epoch': '1.3'}
+ 43%|████▎     | 39/90 [04:53<05:00,  5.90s/it] 44%|████▍     | 40/90 [04:58<04:41,  5.62s/it]                                               {'loss': '0.006491', 'grad_norm': '0.2273', 'learning_rate': '0.0001396', 'ppl': '1.007', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '62.4', 'tokens/trainable': 12473, 'tokens/total': 117248, 'epoch': '1.333'}
+ 44%|████▍     | 40/90 [04:58<04:41,  5.62s/it][2026-12-06 18:57:57,006] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:05,  5.56it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.77it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.28it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.85it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.82it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.74it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.71it/s]
+ 30%|███       | 9/30 [00:03<00:07,  2.63it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.62it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.63it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.65it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.58it/s]
+ 47%|████▋     | 14/30 [00:05<00:06,  2.61it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.61it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.62it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.59it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.61it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.61it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.63it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.59it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.61it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.61it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.62it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.57it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.60it/s]
+ 90%|█████████ | 27/30 [00:10<00:01,  2.58it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.61it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.50it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.41it/s]                                               
+                                               {'eval_loss': '0.012', 'eval_runtime': '11.88', 'eval_samples_per_second': '5.052', 'eval_steps_per_second': '2.526', 'eval_ppl': '1.012', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '1.333'}
+ 44%|████▍     | 40/90 [05:10<04:41,  5.62s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.41it/s]
+                                                46%|████▌     | 41/90 [05:15<07:31,  9.22s/it]                                               {'loss': '0.0009868', 'grad_norm': '0.03646', 'learning_rate': '0.000136', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '17.5', 'tokens/trainable': 12781, 'tokens/total': 120192, 'epoch': '1.367'}
+ 46%|████▌     | 41/90 [05:15<07:31,  9.22s/it] 47%|████▋     | 42/90 [05:21<06:28,  8.10s/it]                                               {'loss': '0.002387', 'grad_norm': '0.287', 'learning_rate': '0.0001324', 'ppl': '1.002', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '59.78', 'tokens/trainable': 13109, 'tokens/total': 123264, 'epoch': '1.4'}
+ 47%|████▋     | 42/90 [05:21<06:28,  8.10s/it] 48%|████▊     | 43/90 [05:26<05:42,  7.29s/it]                                               {'loss': '0.001029', 'grad_norm': '0.03161', 'learning_rate': '0.0001287', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '57.36', 'tokens/trainable': 13419, 'tokens/total': 126208, 'epoch': '1.433'}
+ 48%|████▊     | 43/90 [05:26<05:42,  7.29s/it] 49%|████▉     | 44/90 [05:33<05:22,  7.00s/it]                                               {'loss': '0.009366', 'grad_norm': '0.2003', 'learning_rate': '0.0001249', 'ppl': '1.009', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '49.56', 'tokens/trainable': 13733, 'tokens/total': 129024, 'epoch': '1.467'}
+ 49%|████▉     | 44/90 [05:33<05:22,  7.00s/it] 50%|█████     | 45/90 [05:39<05:00,  6.68s/it]                                               {'loss': '0.00185', 'grad_norm': '0.2723', 'learning_rate': '0.0001212', 'ppl': '1.002', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '50.38', 'tokens/trainable': 14032, 'tokens/total': 131712, 'epoch': '1.5'}
+ 50%|█████     | 45/90 [05:39<05:00,  6.68s/it][2026-12-06 18:58:37,793] [INFO] [axolotl.core.trainers.base] Saving model checkpoint to izlaz/kvaka-qlora/checkpoint-45
+ 51%|█████     | 46/90 [05:48<05:29,  7.49s/it]                                               {'loss': '0.004329', 'grad_norm': '0.8582', 'learning_rate': '0.0001174', 'ppl': '1.004', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '32.99', 'tokens/trainable': 14341, 'tokens/total': 134656, 'epoch': '1.533'}
+ 51%|█████     | 46/90 [05:48<05:29,  7.49s/it] 52%|█████▏    | 47/90 [05:53<04:55,  6.87s/it]                                               {'loss': '0.002668', 'grad_norm': '0.2968', 'learning_rate': '0.0001135', 'ppl': '1.003', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '55.99', 'tokens/trainable': 14646, 'tokens/total': 137600, 'epoch': '1.567'}
+ 52%|█████▏    | 47/90 [05:53<04:55,  6.87s/it] 53%|█████▎    | 48/90 [05:59<04:33,  6.52s/it]                                               {'loss': '0.0002031', 'grad_norm': '0.008449', 'learning_rate': '0.0001097', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '55.75', 'tokens/trainable': 14963, 'tokens/total': 140544, 'epoch': '1.6'}
+ 53%|█████▎    | 48/90 [05:59<04:33,  6.52s/it][2026-12-06 18:58:58,268] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:04,  6.31it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.47it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.30it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.84it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.79it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.72it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.69it/s]
+ 30%|███       | 9/30 [00:03<00:08,  2.59it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.61it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.59it/s]
+ 40%|████      | 12/30 [00:04<00:07,  2.33it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.47it/s]
+ 47%|████▋     | 14/30 [00:05<00:06,  2.51it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.53it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.56it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.51it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.55it/s]
+ 63%|██████▎   | 19/30 [00:07<00:04,  2.56it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.57it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.53it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.55it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.56it/s]
+ 80%|████████  | 24/30 [00:09<00:02,  2.58it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.53it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.57it/s]
+ 90%|█████████ | 27/30 [00:10<00:01,  2.56it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.57it/s]
+ 97%|█████████▋| 29/30 [00:11<00:00,  2.54it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.57it/s]                                               
+                                               {'eval_loss': '0.004939', 'eval_runtime': '12.07', 'eval_samples_per_second': '4.969', 'eval_steps_per_second': '2.485', 'eval_ppl': '1.005', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '1.6'}
+ 53%|█████▎    | 48/90 [06:11<04:33,  6.52s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.57it/s]
+                                                54%|█████▍    | 49/90 [06:16<06:35,  9.66s/it]                                               {'loss': '0.0001813', 'grad_norm': '0.01236', 'learning_rate': '0.0001058', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '18.5', 'tokens/trainable': 15277, 'tokens/total': 143360, 'epoch': '1.633'}
+ 54%|█████▍    | 49/90 [06:16<06:35,  9.66s/it] 56%|█████▌    | 50/90 [06:21<05:28,  8.20s/it]                                               {'loss': '0.0002517', 'grad_norm': '0.01754', 'learning_rate': '0.0001019', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '64.57', 'tokens/trainable': 15588, 'tokens/total': 146176, 'epoch': '1.667'}
+ 56%|█████▌    | 50/90 [06:21<05:28,  8.20s/it] 57%|█████▋    | 51/90 [06:26<04:40,  7.20s/it]                                               {'loss': '6.314e-05', 'grad_norm': '0.003441', 'learning_rate': '9.806e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '65.51', 'tokens/trainable': 15906, 'tokens/total': 149248, 'epoch': '1.7'}
+ 57%|█████▋    | 51/90 [06:26<04:40,  7.20s/it] 58%|█████▊    | 52/90 [06:30<04:06,  6.49s/it]                                               {'loss': '7.117e-05', 'grad_norm': '0.002839', 'learning_rate': '9.419e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '64.52', 'tokens/trainable': 16217, 'tokens/total': 152320, 'epoch': '1.733'}
+ 58%|█████▊    | 52/90 [06:30<04:06,  6.49s/it] 59%|█████▉    | 53/90 [06:35<03:41,  5.98s/it]                                               {'loss': '5.548e-05', 'grad_norm': '0.001735', 'learning_rate': '9.032e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '66.01', 'tokens/trainable': 16534, 'tokens/total': 155392, 'epoch': '1.767'}
+ 59%|█████▉    | 53/90 [06:35<03:41,  5.98s/it] 60%|██████    | 54/90 [06:40<03:22,  5.61s/it]                                               {'loss': '0.01584', 'grad_norm': '0.9371', 'learning_rate': '8.647e-05', 'ppl': '1.016', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '64.85', 'tokens/trainable': 16842, 'tokens/total': 158336, 'epoch': '1.8'}
+ 60%|██████    | 54/90 [06:40<03:22,  5.61s/it] 61%|██████    | 55/90 [06:45<03:06,  5.34s/it]                                               {'loss': '0.0001123', 'grad_norm': '0.004297', 'learning_rate': '8.264e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '66.61', 'tokens/trainable': 17155, 'tokens/total': 161152, 'epoch': '1.833'}
+ 61%|██████    | 55/90 [06:45<03:06,  5.34s/it] 62%|██████▏   | 56/90 [06:49<02:54,  5.12s/it]                                               {'loss': '8.625e-05', 'grad_norm': '0.00303', 'learning_rate': '7.883e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '67.05', 'tokens/trainable': 17465, 'tokens/total': 163840, 'epoch': '1.867'}
+ 62%|██████▏   | 56/90 [06:49<02:54,  5.12s/it][2026-12-06 18:59:48,607] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:05,  5.51it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.80it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.29it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.88it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.85it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.78it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.73it/s]
+ 30%|███       | 9/30 [00:03<00:07,  2.65it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.65it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.65it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.66it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.60it/s]
+ 47%|████▋     | 14/30 [00:04<00:06,  2.63it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.62it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.63it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.60it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.62it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.62it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.63it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.58it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.62it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.62it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.63it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.58it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.61it/s]
+ 90%|█████████ | 27/30 [00:09<00:01,  2.61it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.62it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.58it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.61it/s]                                               
+                                               {'eval_loss': '0.001141', 'eval_runtime': '11.65', 'eval_samples_per_second': '5.152', 'eval_steps_per_second': '2.576', 'eval_ppl': '1.001', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.91', 'epoch': '1.867'}
+ 62%|██████▏   | 56/90 [07:01<02:54,  5.12s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.61it/s]
+                                                63%|██████▎   | 57/90 [07:06<04:39,  8.47s/it]                                               {'loss': '0.0001979', 'grad_norm': '0.006082', 'learning_rate': '7.506e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.44', 'memory/max_allocated (GiB)': '7.44', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '19.27', 'tokens/trainable': 17779, 'tokens/total': 166528, 'epoch': '1.9'}
+ 63%|██████▎   | 57/90 [07:06<04:39,  8.47s/it] 64%|██████▍   | 58/90 [07:11<03:58,  7.46s/it]                                               {'loss': '0.0001433', 'grad_norm': '0.005236', 'learning_rate': '7.132e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '59.93', 'tokens/trainable': 18084, 'tokens/total': 169600, 'epoch': '1.933'}
+ 64%|██████▍   | 58/90 [07:11<03:58,  7.46s/it] 66%|██████▌   | 59/90 [07:15<03:26,  6.65s/it]                                               {'loss': '0.0002493', 'grad_norm': '0.0128', 'learning_rate': '6.763e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '64.59', 'tokens/trainable': 18391, 'tokens/total': 172544, 'epoch': '1.967'}
+ 66%|██████▌   | 59/90 [07:15<03:26,  6.65s/it] 67%|██████▋   | 60/90 [07:20<03:03,  6.12s/it]                                               {'loss': '0.000933', 'grad_norm': '0.05739', 'learning_rate': '6.398e-05', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '65.82', 'tokens/trainable': 18712, 'tokens/total': 175616, 'epoch': '2'}
+ 67%|██████▋   | 60/90 [07:20<03:03,  6.12s/it][2026-12-06 19:00:19,631] [INFO] [axolotl.core.trainers.base] Saving model checkpoint to izlaz/kvaka-qlora/checkpoint-60
+ 68%|██████▊   | 61/90 [07:27<03:02,  6.29s/it]                                               {'loss': '7.852e-05', 'grad_norm': '0.002635', 'learning_rate': '6.039e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '47.28', 'tokens/trainable': 19028, 'tokens/total': 178432, 'epoch': '2.033'}
+ 68%|██████▊   | 61/90 [07:27<03:02,  6.29s/it] 69%|██████▉   | 62/90 [07:32<02:43,  5.83s/it]                                               {'loss': '0.003841', 'grad_norm': '0.09813', 'learning_rate': '5.686e-05', 'ppl': '1.004', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.89', 'tokens/train_per_sec_per_gpu': '65.69', 'tokens/trainable': 19341, 'tokens/total': 181376, 'epoch': '2.067'}
+ 69%|██████▉   | 62/90 [07:32<02:43,  5.83s/it] 70%|███████   | 63/90 [07:37<02:28,  5.51s/it]                                               {'loss': '0.002741', 'grad_norm': '0.2256', 'learning_rate': '5.34e-05', 'ppl': '1.003', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.89', 'tokens/train_per_sec_per_gpu': '63.93', 'tokens/trainable': 19646, 'tokens/total': 184320, 'epoch': '2.1'}
+ 70%|███████   | 63/90 [07:37<02:28,  5.51s/it] 71%|███████   | 64/90 [07:41<02:18,  5.31s/it]                                               {'loss': '0.0001778', 'grad_norm': '0.006193', 'learning_rate': '5e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.89', 'tokens/train_per_sec_per_gpu': '64.91', 'tokens/trainable': 19961, 'tokens/total': 187392, 'epoch': '2.133'}
+ 71%|███████   | 64/90 [07:41<02:18,  5.31s/it][2026-12-06 19:00:40,689] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:05,  5.45it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.74it/s]
+ 13%|█▎        | 4/30 [00:01<00:08,  3.22it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.84it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.80it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.73it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.70it/s]
+ 30%|███       | 9/30 [00:03<00:08,  2.62it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.61it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.62it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.63it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.57it/s]
+ 47%|████▋     | 14/30 [00:05<00:06,  2.59it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.59it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.61it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.57it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.59it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.59it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.60it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.55it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.59it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.58it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.60it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.55it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.58it/s]
+ 90%|█████████ | 27/30 [00:10<00:01,  2.59it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.60it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.56it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.59it/s]                                               
+                                               {'eval_loss': '0.001884', 'eval_runtime': '11.77', 'eval_samples_per_second': '5.1', 'eval_steps_per_second': '2.55', 'eval_ppl': '1.002', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.89', 'epoch': '2.133'}
+ 71%|███████   | 64/90 [07:53<02:18,  5.31s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.59it/s]
+                                                72%|███████▏  | 65/90 [07:58<03:37,  8.69s/it]                                               {'loss': '0.0001156', 'grad_norm': '0.004146', 'learning_rate': '4.668e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '18.17', 'tokens/trainable': 20262, 'tokens/total': 190336, 'epoch': '2.167'}
+ 72%|███████▏  | 65/90 [07:58<03:37,  8.69s/it] 73%|███████▎  | 66/90 [08:03<03:00,  7.51s/it]                                               {'loss': '0.0005846', 'grad_norm': '0.03365', 'learning_rate': '4.344e-05', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '65.58', 'tokens/trainable': 20574, 'tokens/total': 193280, 'epoch': '2.2'}
+ 73%|███████▎  | 66/90 [08:03<03:00,  7.51s/it] 74%|███████▍  | 67/90 [08:07<02:33,  6.68s/it]                                               {'loss': '0.0002232', 'grad_norm': '0.01268', 'learning_rate': '4.028e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '66.38', 'tokens/trainable': 20889, 'tokens/total': 196224, 'epoch': '2.233'}
+ 74%|███████▍  | 67/90 [08:08<02:33,  6.68s/it] 76%|███████▌  | 68/90 [08:12<02:14,  6.12s/it]                                               {'loss': '5.729e-05', 'grad_norm': '0.001611', 'learning_rate': '3.722e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '64.4', 'tokens/trainable': 21198, 'tokens/total': 199296, 'epoch': '2.267'}
+ 76%|███████▌  | 68/90 [08:12<02:14,  6.12s/it] 77%|███████▋  | 69/90 [08:17<02:00,  5.72s/it]                                               {'loss': '0.000184', 'grad_norm': '0.01249', 'learning_rate': '3.425e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '65.28', 'tokens/trainable': 21511, 'tokens/total': 202368, 'epoch': '2.3'}
+ 77%|███████▋  | 69/90 [08:17<02:00,  5.72s/it] 78%|███████▊  | 70/90 [08:22<01:48,  5.42s/it]                                               {'loss': '0.0008788', 'grad_norm': '0.03008', 'learning_rate': '3.138e-05', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '66.75', 'tokens/trainable': 21826, 'tokens/total': 205312, 'epoch': '2.333'}
+ 78%|███████▊  | 70/90 [08:22<01:48,  5.42s/it] 79%|███████▉  | 71/90 [08:27<01:39,  5.21s/it]                                               {'loss': '4.812e-05', 'grad_norm': '0.00161', 'learning_rate': '2.861e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '66.45', 'tokens/trainable': 22140, 'tokens/total': 208256, 'epoch': '2.367'}
+ 79%|███████▉  | 71/90 [08:27<01:39,  5.21s/it] 80%|████████  | 72/90 [08:31<01:31,  5.07s/it]                                               {'loss': '0.0005529', 'grad_norm': '0.02408', 'learning_rate': '2.595e-05', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '65.5', 'tokens/trainable': 22450, 'tokens/total': 211200, 'epoch': '2.4'}
+ 80%|████████  | 72/90 [08:31<01:31,  5.07s/it][2026-12-06 19:01:30,532] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:05,  5.50it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.76it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.26it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.87it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.83it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.76it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.73it/s]
+ 30%|███       | 9/30 [00:03<00:07,  2.65it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.64it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.64it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.66it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.59it/s]
+ 47%|████▋     | 14/30 [00:04<00:06,  2.62it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.62it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.63it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.58it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.62it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.62it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.63it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.58it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.61it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.62it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.64it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.59it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.61it/s]
+ 90%|█████████ | 27/30 [00:09<00:01,  2.61it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.62it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.57it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.60it/s]                                               
+                                               {'eval_loss': '0.001535', 'eval_runtime': '11.65', 'eval_samples_per_second': '5.148', 'eval_steps_per_second': '2.574', 'eval_ppl': '1.002', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '2.4'}
+ 80%|████████  | 72/90 [08:43<01:31,  5.07s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.60it/s]
+                                                81%|████████  | 73/90 [08:48<02:23,  8.44s/it]                                               {'loss': '0.0004205', 'grad_norm': '0.01215', 'learning_rate': '2.34e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '18.96', 'tokens/trainable': 22759, 'tokens/total': 213888, 'epoch': '2.433'}
+ 81%|████████  | 73/90 [08:48<02:23,  8.44s/it] 82%|████████▏ | 74/90 [08:52<01:57,  7.31s/it]                                               {'loss': '7.219e-05', 'grad_norm': '0.002504', 'learning_rate': '2.096e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '67.97', 'tokens/trainable': 23078, 'tokens/total': 216704, 'epoch': '2.467'}
+ 82%|████████▏ | 74/90 [08:52<01:57,  7.31s/it] 83%|████████▎ | 75/90 [08:57<01:38,  6.54s/it]                                               {'loss': '0.0001763', 'grad_norm': '0.005723', 'learning_rate': '1.864e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '65.86', 'tokens/trainable': 23390, 'tokens/total': 219648, 'epoch': '2.5'}
+ 83%|████████▎ | 75/90 [08:57<01:38,  6.54s/it][2026-12-06 19:01:56,276] [INFO] [axolotl.core.trainers.base] Saving model checkpoint to izlaz/kvaka-qlora/checkpoint-75
+ 84%|████████▍ | 76/90 [09:04<01:32,  6.58s/it]                                               {'loss': '0.0001596', 'grad_norm': '0.0107', 'learning_rate': '1.645e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.91', 'tokens/train_per_sec_per_gpu': '46.79', 'tokens/trainable': 23702, 'tokens/total': 222720, 'epoch': '2.533'}
+ 84%|████████▍ | 76/90 [09:04<01:32,  6.58s/it] 86%|████████▌ | 77/90 [09:08<01:17,  6.00s/it]                                               {'loss': '0.0002101', 'grad_norm': '0.03266', 'learning_rate': '1.438e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '68.43', 'tokens/trainable': 24020, 'tokens/total': 225536, 'epoch': '2.567'}
+ 86%|████████▌ | 77/90 [09:08<01:17,  6.00s/it] 87%|████████▋ | 78/90 [09:13<01:07,  5.60s/it]                                               {'loss': '0.0001011', 'grad_norm': '0.003446', 'learning_rate': '1.244e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '67.32', 'tokens/trainable': 24335, 'tokens/total': 228352, 'epoch': '2.6'}
+ 87%|████████▋ | 78/90 [09:13<01:07,  5.60s/it] 88%|████████▊ | 79/90 [09:18<00:58,  5.35s/it]                                               {'loss': '0.0003243', 'grad_norm': '0.02422', 'learning_rate': '1.064e-05', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '66.09', 'tokens/trainable': 24650, 'tokens/total': 231296, 'epoch': '2.633'}
+ 88%|████████▊ | 79/90 [09:18<00:58,  5.35s/it] 89%|████████▉ | 80/90 [09:23<00:51,  5.18s/it]                                               {'loss': '0.0003239', 'grad_norm': '0.01173', 'learning_rate': '8.964e-06', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '64.25', 'tokens/trainable': 24957, 'tokens/total': 234240, 'epoch': '2.667'}
+ 89%|████████▉ | 80/90 [09:23<00:51,  5.18s/it][2026-12-06 19:02:21,799] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:05,  5.45it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.73it/s]
+ 13%|█▎        | 4/30 [00:01<00:08,  3.25it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.86it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.81it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.73it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.71it/s]
+ 30%|███       | 9/30 [00:03<00:07,  2.63it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.62it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.63it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.63it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.56it/s]
+ 47%|████▋     | 14/30 [00:05<00:06,  2.59it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.58it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.60it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.56it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.59it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.59it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.61it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.57it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.59it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.59it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.61it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.56it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.58it/s]
+ 90%|█████████ | 27/30 [00:10<00:01,  2.59it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.60it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.55it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.59it/s]                                               
+                                               {'eval_loss': '0.001361', 'eval_runtime': '11.74', 'eval_samples_per_second': '5.109', 'eval_steps_per_second': '2.555', 'eval_ppl': '1.001', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '2.667'}
+ 89%|████████▉ | 80/90 [09:34<00:51,  5.18s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.59it/s]
+                                                90%|█████████ | 81/90 [09:39<01:17,  8.56s/it]                                               {'loss': '9.09e-05', 'grad_norm': '0.008159', 'learning_rate': '7.428e-06', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '18.66', 'tokens/trainable': 25264, 'tokens/total': 237056, 'epoch': '2.7'}
+ 90%|█████████ | 81/90 [09:39<01:17,  8.56s/it] 91%|█████████ | 82/90 [09:44<00:59,  7.44s/it]                                               {'loss': '0.0002823', 'grad_norm': '0.02005', 'learning_rate': '6.031e-06', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '63.72', 'tokens/trainable': 25571, 'tokens/total': 240128, 'epoch': '2.733'}
+ 91%|█████████ | 82/90 [09:44<00:59,  7.44s/it] 92%|█████████▏| 83/90 [09:49<00:46,  6.62s/it]                                               {'loss': '4.413e-05', 'grad_norm': '0.001472', 'learning_rate': '4.775e-06', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '63.25', 'tokens/trainable': 25868, 'tokens/total': 242944, 'epoch': '2.767'}
+ 92%|█████████▏| 83/90 [09:49<00:46,  6.62s/it] 93%|█████████▎| 84/90 [09:53<00:36,  6.05s/it]                                               {'loss': '8.473e-05', 'grad_norm': '0.006054', 'learning_rate': '3.663e-06', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '67.47', 'tokens/trainable': 26188, 'tokens/total': 245888, 'epoch': '2.8'}
+ 93%|█████████▎| 84/90 [09:53<00:36,  6.05s/it] 94%|█████████▍| 85/90 [09:58<00:28,  5.68s/it]                                               {'loss': '0.0009079', 'grad_norm': '0.05705', 'learning_rate': '2.696e-06', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '65.41', 'tokens/trainable': 26502, 'tokens/total': 248960, 'epoch': '2.833'}
+ 94%|█████████▍| 85/90 [09:58<00:28,  5.68s/it] 96%|█████████▌| 86/90 [10:03<00:21,  5.41s/it]                                               {'loss': '0.0008397', 'grad_norm': '0.02321', 'learning_rate': '1.874e-06', 'ppl': '1.001', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '66.91', 'tokens/trainable': 26823, 'tokens/total': 252032, 'epoch': '2.867'}
+ 96%|█████████▌| 86/90 [10:03<00:21,  5.41s/it] 97%|█████████▋| 87/90 [10:08<00:15,  5.23s/it]                                               {'loss': '9.685e-05', 'grad_norm': '0.003402', 'learning_rate': '1.201e-06', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '64.89', 'tokens/trainable': 27134, 'tokens/total': 255104, 'epoch': '2.9'}
+ 97%|█████████▋| 87/90 [10:08<00:15,  5.23s/it] 98%|█████████▊| 88/90 [10:13<00:10,  5.16s/it]                                               {'loss': '0.0004142', 'grad_norm': '0.05493', 'learning_rate': '6.762e-07', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '61.24', 'tokens/trainable': 27441, 'tokens/total': 257920, 'epoch': '2.933'}
+ 98%|█████████▊| 88/90 [10:13<00:10,  5.16s/it][2026-12-06 19:03:11,910] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:05,  5.53it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.80it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.28it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.88it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.84it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.76it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.73it/s]
+ 30%|███       | 9/30 [00:03<00:07,  2.65it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.65it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.64it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.66it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.59it/s]
+ 47%|████▋     | 14/30 [00:04<00:06,  2.62it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.61it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.62it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.58it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.61it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.62it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.63it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.58it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.61it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.61it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.62it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.58it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.60it/s]
+ 90%|█████████ | 27/30 [00:09<00:01,  2.62it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.63it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.58it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.60it/s]                                               
+                                               {'eval_loss': '0.001287', 'eval_runtime': '11.64', 'eval_samples_per_second': '5.153', 'eval_steps_per_second': '2.576', 'eval_ppl': '1.001', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '2.933'}
+ 98%|█████████▊| 88/90 [10:24<00:10,  5.16s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.60it/s]
+                                                99%|█████████▉| 89/90 [10:29<00:08,  8.54s/it]                                               {'loss': '0.002394', 'grad_norm': '0.4784', 'learning_rate': '3.007e-07', 'ppl': '1.002', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '19.08', 'tokens/trainable': 27754, 'tokens/total': 260864, 'epoch': '2.967'}
+ 99%|█████████▉| 89/90 [10:29<00:08,  8.54s/it]100%|██████████| 90/90 [10:34<00:00,  7.41s/it]                                               {'loss': '9.775e-05', 'grad_norm': '0.003924', 'learning_rate': '7.52e-08', 'ppl': '1', 'memory/max_active (GiB)': '7.61', 'memory/max_allocated (GiB)': '7.61', 'memory/device_reserved (GiB)': '7.9', 'tokens/train_per_sec_per_gpu': '65.51', 'tokens/trainable': 28068, 'tokens/total': 263808, 'epoch': '3'}
+100%|██████████| 90/90 [10:34<00:00,  7.41s/it][2026-12-06 19:03:33,111] [INFO] [axolotl.core.trainers.base] Running evaluation step...
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  7%|▋         | 2/30 [00:00<00:05,  5.49it/s]
+ 10%|█         | 3/30 [00:00<00:07,  3.79it/s]
+ 13%|█▎        | 4/30 [00:01<00:07,  3.28it/s]
+ 17%|█▋        | 5/30 [00:01<00:08,  2.87it/s]
+ 20%|██        | 6/30 [00:01<00:08,  2.83it/s]
+ 23%|██▎       | 7/30 [00:02<00:08,  2.75it/s]
+ 27%|██▋       | 8/30 [00:02<00:08,  2.71it/s]
+ 30%|███       | 9/30 [00:03<00:07,  2.63it/s]
+ 33%|███▎      | 10/30 [00:03<00:07,  2.64it/s]
+ 37%|███▋      | 11/30 [00:03<00:07,  2.64it/s]
+ 40%|████      | 12/30 [00:04<00:06,  2.65it/s]
+ 43%|████▎     | 13/30 [00:04<00:06,  2.59it/s]
+ 47%|████▋     | 14/30 [00:04<00:06,  2.62it/s]
+ 50%|█████     | 15/30 [00:05<00:05,  2.62it/s]
+ 53%|█████▎    | 16/30 [00:05<00:05,  2.63it/s]
+ 57%|█████▋    | 17/30 [00:06<00:05,  2.58it/s]
+ 60%|██████    | 18/30 [00:06<00:04,  2.61it/s]
+ 63%|██████▎   | 19/30 [00:06<00:04,  2.61it/s]
+ 67%|██████▋   | 20/30 [00:07<00:03,  2.62it/s]
+ 70%|███████   | 21/30 [00:07<00:03,  2.57it/s]
+ 73%|███████▎  | 22/30 [00:08<00:03,  2.60it/s]
+ 77%|███████▋  | 23/30 [00:08<00:02,  2.61it/s]
+ 80%|████████  | 24/30 [00:08<00:02,  2.62it/s]
+ 83%|████████▎ | 25/30 [00:09<00:01,  2.57it/s]
+ 87%|████████▋ | 26/30 [00:09<00:01,  2.59it/s]
+ 90%|█████████ | 27/30 [00:09<00:01,  2.60it/s]
+ 93%|█████████▎| 28/30 [00:10<00:00,  2.61it/s]
+ 97%|█████████▋| 29/30 [00:10<00:00,  2.57it/s]
+100%|██████████| 30/30 [00:11<00:00,  2.60it/s]                                               
+                                               {'eval_loss': '0.001396', 'eval_runtime': '11.66', 'eval_samples_per_second': '5.146', 'eval_steps_per_second': '2.573', 'eval_ppl': '1.001', 'memory/max_active (GiB)': '7.01', 'memory/max_allocated (GiB)': '7.01', 'memory/device_reserved (GiB)': '7.9', 'epoch': '3'}
+100%|██████████| 90/90 [10:46<00:00,  7.41s/it]
+100%|██████████| 30/30 [00:11<00:00,  2.60it/s]
+                                               [2026-12-06 19:03:44,794] [INFO] [axolotl.core.trainers.base] Saving model checkpoint to izlaz/kvaka-qlora/checkpoint-90
+                                               {'train_runtime': '647.7', 'train_samples_per_second': '1.112', 'train_steps_per_second': '0.139', 'train_loss': '0.01838', 'memory/max_active (GiB)': '5.92', 'memory/max_allocated (GiB)': '5.92', 'memory/device_reserved (GiB)': '7.15', 'epoch': '3'}
+100%|██████████| 90/90 [10:47<00:00,  7.41s/it]100%|██████████| 90/90 [10:47<00:00,  7.20s/it]
+[2026-12-06 19:03:46,420] [INFO] [axolotl.train] Training completed! Saving trained model to izlaz/kvaka-qlora.
+[2026-12-06 19:03:47,154] [INFO] [axolotl.train] Model successfully saved to izlaz/kvaka-qlora
+### 04_trening: izlazni kod 0, trajanje 762 s, najveći VRAM (nvidia-smi -l 5) 8344 MiB

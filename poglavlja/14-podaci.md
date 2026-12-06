@@ -68,8 +68,8 @@ datasets:
     field_messages: messages
 ```
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer Axolotl traži GPU. Nazivi ključeva mijenjaju se među inačicama, pa ih provjeri u dokumentaciji svoje inačice. Stariji recepti s `type: sharegpt` su zastarjeli, a ključevi `message_field_role` i `message_field_content` zamijenjeni su ključem `message_property_mappings`. U našim su podacima zadani nazivi `role` i `content`, pa ništa od toga ne treba. Cijelu konfiguraciju donosi poglavlje 16.
+::: {.drugacije}
+Ovi ključevi pokrenuti su kao dio cijele konfiguracije iz poglavlja 16, s Axolotlom 0.21.1 na unajmljenoj kartici L4 u Google Colabu, i Axolotl ih je prihvatio. Nazivi ključeva mijenjaju se među inačicama, pa ih provjeri u dokumentaciji svoje inačice. Stariji recepti s `type: sharegpt` su zastarjeli, a ključevi `message_field_role` i `message_field_content` zamijenjeni su ključem `message_property_mappings`. U našim su podacima zadani nazivi `role` i `content`, pa ništa od toga ne treba. Cijelu konfiguraciju donosi poglavlje 16.
 :::
 
 Prije treninga pogledaj jedan primjer kao čisti tekst (poglavlje 5). Zamke su iste kao u tom poglavlju: SmolLM2 umeće svoju sistemsku poruku ako je tvoji podaci nemaju, a SmolLM3 svaki dan upisuje drugi datum.

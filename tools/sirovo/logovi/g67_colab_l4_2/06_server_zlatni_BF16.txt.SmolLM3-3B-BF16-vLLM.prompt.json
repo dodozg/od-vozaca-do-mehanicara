@@ -1,0 +1,202 @@
+[
+[
+1,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"pustio je ispod vrata\",\n    \"perilica_posuđa\": \"pustio je ispod vrata\",\n    \"sušilica_rublja\": \"pustio je ispod vrata\",\n    \"hladnjak\": \"pustio je ispod vrata\",\n    \"zamrz",
+0
+],
+[
+2,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"vešmašina\",\n    \"perilica_posuđa\": \"na_peščenici\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mik",
+0
+],
+[
+3,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+4,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"da\",\n    \"hladnjak\": \"da\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikrovalna_pećnica\":",
+0
+],
+[
+5,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"nije\",\n    \"perilica_posuđa\": \"nije\",\n    \"sušilica_rublja\": \"nije\",\n    \"hladnjak\": \"nije\",\n    \"zamrzivač\": \"nije\",\n    \"pećnica\": \"nije\",\n    \"mikroval",
+0
+],
+[
+6,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikrovalna_pećnica\":",
+0
+],
+[
+7,
+"```json\n{\n  \"napa\": \"plinska\",\n  \"kvar\": \"ne izbacuje vodu\",\n  \"dio\": \"pumpa\",\n  \"hitnost\": \"niska\"\n}\n```",
+1
+],
+[
+8,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+9,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"nebitna\",\n    \"perilica_posuđa\": \"nebitna\",\n    \"sušilica_rublja\": \"nebitna\",\n    \"hladnjak\": \"nebitna\",\n    \"zamrzivač\": \"nebitna\",\n    \"pećnica\": \"nebitna\",\n",
+0
+],
+[
+10,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikrovalna_pećnica\":",
+0
+],
+[
+11,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"poskakuje i tuče\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikroval",
+0
+],
+[
+12,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"lokva vode ispod ladica svako jutro\",\n    \"perilica_posuđa\": \"na vratima guma odvojena pa ulazi topli zrak\",\n    \"sušilica_rublja\": \"nepoznato\",\n    \" hladnjak\": \"nepoznato",
+0
+],
+[
+13,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+14,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"veša škripi i struže kao da nešto vuče po limu\",\n    \"perilica_posuđa\": \"ipak osuši\",\n    \"sušilica_rublja\": \"veša škripi i struže kao da nešto vuče po limu\",\n    \" hlad",
+0
+],
+[
+15,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+16,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikrovalna_pećnica\":",
+0
+],
+[
+17,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+18,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"nakon udara groma ne može upaliti\",\n    \"perilica_posuđa\": \"nakon udara groma ne radi\",\n    \"sušilica_rublja\": \"nepoznato\",\n    \"hladnjak\": \"nepoznato\",\n    \"zamrzivač",
+0
+],
+[
+19,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+20,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne radi\",\n    \"perilica_posuđa\": \"ne radi\",\n    \"sušilica_rublja\": \"ne radi\",\n    \"hladnjak\": \"ne radi\",\n    \"zamrzivač\": \"ne radi\",\n    \"pećnica\": \"ne radi\",\n    \"mikroval",
+0
+],
+[
+21,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"puni\",\n    \"perilica_posuđa\": \"puni\",\n    \"sušilica_rublja\": \"puni\",\n    \"hladnjak\": \"niska\",\n    \"zamrzivač\": \"niska\",\n    \"pećnica\": \"niska\",\n    \"mikroval",
+0
+],
+[
+22,
+"```json\n{\n  \"napa\": \"stala\",\n  \"tipke\": \"ne rade\",\n  \"svjetlo\": \"isto\",\n  \"sporedno\": \"za nju\",\n  \"prozor\": \"otvara kad kuha\",\n  \"neka\": \"kad se stigne\",\n  \"pločica\": \"po svemu sudeći\"\n}\n```",
+0
+],
+[
+23,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+24,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikrovalna_pećnica\":",
+0
+],
+[
+25,
+"```json\n{\n  \"uredaj\": \"zamrzivač\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"niska\"\n}\n```",
+1
+],
+[
+26,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+27,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+28,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne povlači vodu\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikrovalna",
+0
+],
+[
+29,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+30,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"mali frižider\",\n    \"perilica_posuđa\": \"ne hladi nikako\",\n    \"sušilica_rublja\": \"unutra sobna temperatura\"\n  },\n  \"kvar\": {\n    \"ne_izbacuje_vodu\": \"ne\",\n    \"curi_voda\": \"ne\",\n",
+0
+],
+[
+31,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+32,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"curi\",\n    \"perilica_posuđa\": \"na dnu od neke kovanice\",\n    \"sušilica_rublja\": \"ne\"\n  },\n  \"kvar\": {\n    \"napa_kvar\": \"ne\",\n    \"curi_voda\": \"ne\",\n    \"ne_grije",
+0
+],
+[
+33,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"230 V\",\n    \"perilica_posuđa\": \"ne reagira\",\n    \"sušilica_rublja\": \"ne reagira\",\n    \" hladnjak\": \"ne reagira\",\n    \"zamrzivač\": \"ne reagira\",\n    \"pećnica\": \"ne re",
+0
+],
+[
+34,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+35,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"radi\",\n    \"perilica_posuđa\": \"radi\",\n    \"sušilica_rublja\": \"radi\",\n    \"hladnjak\": \"radi\",\n    \"zamrzivač\": \"radi\",\n    \"pećnica\": \"radi\",\n    \"mikrovalna_pećnica\":",
+0
+],
+[
+36,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"ne\",\n    \"perilica_posuđa\": \"ne\",\n    \"sušilica_rublja\": \"ne\",\n    \"hladnjak\": \"ne\",\n    \"zamrzivač\": \"ne\",\n    \"pećnica\": \"ne\",\n    \"mikrovalna_pećnica\":",
+0
+],
+[
+37,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"odozgo\",\n    \"perilica_posuđa\": \"odozgo\",\n    \"sušilica_rublja\": \"odozgo\",\n    \"hladnjak\": \"odozgo\",\n    \"zamrzivač\": \"odozgo\",\n    \"pećnica\": \"odozgo\",\n",
+0
+],
+[
+38,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"na Savici ne cijedi, ostaje sve mokro\"\n  },\n  \"kvar\": {\n    \"ne_izbacuje_vodu\": \"ne\",\n    \"curi_voda\": \"ne\",\n    \"ne_grije\": \"ne\",\n    \"ne_hladi\": \"ne\",\n    \"ne_p",
+0
+],
+[
+39,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+],
+[
+40,
+"```json\n{\n  \"uredaj\": {\n    \"perilica_rublja\": \"perilica rublja\",\n    \"perilica_posuđa\": \"perilica posuđa\",\n    \"sušilica_rublja\": \"sušilica rublja\",\n    \"hladnjak\": \"hladnjak\",\n    \"zamrzivač\": \"zamrzivač",
+0
+]
+]
