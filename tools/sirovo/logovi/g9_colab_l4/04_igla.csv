@@ -1,0 +1,13 @@
+konf,cilj_tokena,dubina,prompt_tokens,prompt_tok_s,s,kod,odgovor,tocno
+02_bez_yarn,20480,0.1,21356,2070.8059319533327,10.5,4371,4371,True
+02_bez_yarn,20480,0.5,21356,1972.1729928875586,12.0,4642,4642,True
+02_bez_yarn,20480,0.9,21356,1696.2592936512597,8.5,4913,4913,True
+02_bez_yarn,65536,0.1,None,None,2.3,5371,{"error":{"code":400;"message":"request (68777 tokens) exceeds the available con,False
+02_bez_yarn,65536,0.5,None,None,0.1,5642,{"error":{"code":400;"message":"request (68777 tokens) exceeds the available con,False
+02_bez_yarn,65536,0.9,None,None,0.1,5913,{"error":{"code":400;"message":"request (68777 tokens) exceeds the available con,False
+03_yarn,20480,0.1,21356,1944.0415345438776,11.2,4371,4371,True
+03_yarn,20480,0.5,21356,1848.1721676924444,12.7,4642,4642,True
+03_yarn,20480,0.9,21356,1565.4813242316843,9.1,4913,4913,True
+03_yarn,65536,0.1,68777,690.4029740476956,92.3,5371,5371,True
+03_yarn,65536,0.5,68777,600.1769061807427,84.2,5642,5642,True
+03_yarn,65536,0.9,68777,509.57309133086846,68.4,5913,5913,True

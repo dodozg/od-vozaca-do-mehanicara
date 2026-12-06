@@ -8,7 +8,7 @@ Broj izdanja upisuje se samo ovdje: naslovnica i objava uzimaju najgornji zapis.
 
 ## 2026.12.5
 
-Novo mjerenje: završne provjere na laptopu bez grafičke kartice, test opterećenja Kvake s LoRA modelom te FP8 i vLLM iz poglavlja 18 ponovno na kartici L4 u Google Colabu. Stanje alata i mjerenja: 6. 12. 2026. Alati: llama.cpp b12110, axolotl 0.21.1, llmcompressor 0.15.0 i vllm 0.33.0 kao dosad; na laptopu huggingface_hub 2.6.0 i 2.4.0, openai 3.65.0 i mergekit 0.1.5; ostala mjerenja nisu mijenjana.
+Novo mjerenje: završne provjere na laptopu bez grafičke kartice, test opterećenja Kvake s LoRA modelom, FP8 i vLLM iz poglavlja 18 ponovno na kartici L4 te YaRN i slika na kartici L4, sve u Google Colabu. Stanje alata i mjerenja: 6. 12. 2026. Alati: llama.cpp b12110, axolotl 0.21.1, llmcompressor 0.15.0 i vllm 0.33.0 kao dosad; na laptopu huggingface_hub 2.6.0 i 2.4.0, openai 3.65.0 i mergekit 0.1.5; ostala mjerenja nisu mijenjana.
 
 - Zastarjeli okviri: Axolotlovi ključevi u poglavlju 14 i naredba za GPU u dodatku B sada kažu gdje su pokrenuti, a poglavlje 16 upućuje na izmjereno spajanje nakon pravog QLoRA treninga.
 - Poglavlje 2: izmjereno sučelje u pregledniku i `--api-key` (bez ključa 401, s pravim 200, `/health` ostaje otvoren). U primjeru s bibliotekom `openai` promijenjen je upit jer je Gemma na „Reci dobar dan.” odgovorila indonezijski; dodan je savjet `python -X utf8` za Windows.
@@ -18,9 +18,12 @@ Novo mjerenje: završne provjere na laptopu bez grafičke kartice, test optereć
 - Dodatak B: okvir uz `--api-key` sada je izmjeren.
 - Poglavlja 16 i 19: treći trening istim receptom dao je 96,3 % (154/160) prema 91,9 % iz izdanja 2026.12.4, pa dva treninga istim receptom razlikuju se za 7 polja; savjet da se trenira barem dvaput. Test opterećenja na L4: p95 s četiri klijenta 4,09 s uz `-np 1` i 1,47 s uz `-np 4`, pa je cilj Kvake za brzinu na L4 dosegnut. Tablica „Gdje Kvaka stvarno stoji” i sljedeći koraci to sada kažu; trošak i dalje nije izmjeren.
 - Poglavlje 18: vLLM na L4 pokrenut i izmjeren. Zlatni skup BF16 48, FP8 44 (5 polja manje u polju `uredaj`), FP8 KV cache 34; test opterećenja do 455 tokena u sekundi s osam klijenata, oko 2,1 puta više od llama-servera s Q8_0 na istoj kartici (izračun, formati se razlikuju). FP8 KV cache na L4 gotovo udvostručuje mjesto za tokene. Rečenica o točnosti na različitim karticama ublažena (mijenja se najviše za jedno polje), recept za FP8 traje 22 do 46 s.
-- `mjerenja.md`: tri dopune od 6. 12. 2026. (laptop, Kvaka s četiri klijenta na L4, FP8 i vLLM na L4).
-- Nova Colab bilježnica `prilozi/vjezbe_gpu/g8_opterecenje_lora.ipynb` (generator `tools/colab/napravi_g8.py`); sirovi logovi u `tools/sirovo/logovi/laptop_zavrsne/`, `g8_colab_l4/` i `g67_colab_l4_2/`.
-- Neprovjereno ostaje pet okvira „Nije pokrenuto”: Ollama i LM Studio, naredba za slike, `trust_remote_code`, YaRN i NVFP4.
+- Poglavlje 17, YaRN: umjesto okvira „Nije pokrenuto” mjerenje na Qwen3-8B (granica treninga 40 960 tokena, `-c 81920`). Bez YaRN-a llama-server kontekst reže na granicu i zahtjev od 68 777 tokena odbija (HTTP 400); s YaRN-om log pokazuje `freq_scale = 0.5`, a igla 68 % iza granice pronađena je na sva tri mjesta, uz oko tri puta sporiji prefill. Zlatni skup isti s YaRN-om i bez njega (132/160), iako se izlaz razlikuje u 6 od 40 zapisnika. Novi redak u okviru „Simptom → uzrok”.
+- Poglavlje 9, slika: naredba s `--mmproj` pokrenuta s Gemmom E2B; model je sintetičku sliku opisao točno, za 3,1 s, a bez `--mmproj` poslužitelj vraća HTTP 500 `image input is not supported`. Redak u okviru „Simptom → uzrok” sada navodi tu poruku.
+- Gradnja: `tools/gradi.py` sada sam ispisuje PDF preko `tools/ispisi_pdf.py` (čeka prijelom Paged.js, PDF bez oznaka), umjesto Chromeove naredbe `--print-to-pdf` koja je davala označeni PDF i ponekad prekidala prijelom. README opisuje gradnju jednom naredbom.
+- `mjerenja.md`: četiri dopune od 6. 12. 2026. (laptop, Kvaka s četiri klijenta na L4, FP8 i vLLM na L4, YaRN i slika na L4).
+- Nova Colab bilježnica `prilozi/vjezbe_gpu/g8_opterecenje_lora.ipynb` (generator `tools/colab/napravi_g8.py`); sirovi logovi u `tools/sirovo/logovi/laptop_zavrsne/`, `g8_colab_l4/`, `g67_colab_l4_2/` i `g9_colab_l4/` (uz ćeliju `g9_yarn_slika.py`).
+- Neprovjereno ostaju tri okvira „Nije pokrenuto”: Ollama i LM Studio, `trust_remote_code` i NVFP4 (traži karticu Blackwell).
 
 ## 2026.12.4
 

@@ -1,0 +1,13 @@
+{
+ "general.architecture": "qwen3",
+ "general.name": "B968826D9C46Dd6066D109Eabc6255188De91218",
+ "qwen3.context_length": [
+  40960
+ ],
+ "qwen3.rope.freq_base": [
+  1000000.0
+ ],
+ "general.file_type": [
+  15
+ ]
+}

@@ -1,0 +1,15 @@
+### naredba: llama-server -m gemma-4-E2B-it-Q4_K_M.gguf --port 8090
+0.00.001.617 I srv  llama_server: initializing ...
+0.00.102.637 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.103.350 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.105.818 I srv    load_model: loading model 'gemma-4-E2B-it-Q4_K_M.gguf'
+0.01.323.949 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.324.019 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.324.038 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.332.796 W load: '</s>' is a normal token here, removing it from EOG list
+0.01.979.296 I cmn          init: llama threadpool init, n_threads = 6
+0.02.083.087 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 131072, kv_unified = 'true'
+0.02.095.396 I srv  server_run_i: model loaded
+0.02.095.415 I srv  server_on_li: listening on http://127.0.0.1:8090
+0.03.002.997 W srv    operator(): got exception: {"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}
+0.03.027.765 I srv    operator(): operator(): cleaning up before exit...

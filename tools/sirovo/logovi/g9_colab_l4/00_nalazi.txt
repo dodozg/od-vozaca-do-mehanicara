@@ -1,0 +1,57 @@
+
+===== g9: YaRN i slika ===== 2026-12-06T20:10:28 UTC
+### 00_okruzenje: izlazni kod 0, trajanje 0 s
+### 00_verzija: izlazni kod 0, trajanje 0 s
+### 00_oslobodi_karticu: izlazni kod 0, trajanje 5 s
+podaci/train.jsonl: SHA256 OK
+podaci/val.jsonl: SHA256 OK
+podaci/zlatni.jsonl: SHA256 OK
+podaci/sustav.txt: SHA256 OK
+podaci/shema.json: SHA256 OK
+zapisnika za punjenje: 300
+bazni model: /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218
+### 01_pretvorba: izlazni kod 0, trajanje 132 s
+### 01_kvantizacija: izlazni kod 0, trajanje 186 s
+GGUF metapodaci: {"general.architecture": "qwen3", "general.name": "B968826D9C46Dd6066D109Eabc6255188De91218", "qwen3.context_length": [40960], "qwen3.rope.freq_base": [1000000.0], "general.file_type": [15]}
+granica treninga (context_length) 40960; -c 81920; YaRN --rope-scale 2 --yarn-orig-ctx 40960; duljine [20480, 65536]
+[02_bez_yarn] spreman za 9.0 s | VRAM (used, total): 16388 MiB, 23034 MiB
+tokena po zapisniku (s brojem): prosjek 47.9
+{"konf": "02_bez_yarn", "cilj_tokena": 20480, "dubina": 0.1, "kod": "4371", "http": 200, "s": 10.5, "prompt_tokens": 21356, "prompt_tok_s": 2070.8059319533327, "odgovor": "4371", "tocno": true}
+{"konf": "02_bez_yarn", "cilj_tokena": 20480, "dubina": 0.5, "kod": "4642", "http": 200, "s": 12.0, "prompt_tokens": 21356, "prompt_tok_s": 1972.1729928875586, "odgovor": "4642", "tocno": true}
+{"konf": "02_bez_yarn", "cilj_tokena": 20480, "dubina": 0.9, "kod": "4913", "http": 200, "s": 8.5, "prompt_tokens": 21356, "prompt_tok_s": 1696.2592936512597, "odgovor": "4913", "tocno": true}
+{"konf": "02_bez_yarn", "cilj_tokena": 65536, "dubina": 0.1, "kod": "5371", "http": 400, "s": 2.3, "prompt_tokens": null, "prompt_tok_s": null, "odgovor": "{\"error\":{\"code\":400,\"message\":\"request (68777 tokens) exceeds the available con", "tocno": false}
+{"konf": "02_bez_yarn", "cilj_tokena": 65536, "dubina": 0.5, "kod": "5642", "http": 400, "s": 0.1, "prompt_tokens": null, "prompt_tok_s": null, "odgovor": "{\"error\":{\"code\":400,\"message\":\"request (68777 tokens) exceeds the available con", "tocno": false}
+{"konf": "02_bez_yarn", "cilj_tokena": 65536, "dubina": 0.9, "kod": "5913", "http": 400, "s": 0.1, "prompt_tokens": null, "prompt_tok_s": null, "odgovor": "{\"error\":{\"code\":400,\"message\":\"request (68777 tokens) exceeds the available con", "tocno": false}
+[02_bez_yarn] zlatni skup: 132/160 polja (82.5 %), cijelih zapisnika 17/40, valjan JSON 40/40
+[02_bez_yarn] VRAM nakon testova: 16400 MiB, 23034 MiB
+[03_yarn] spreman za 3.0 s | VRAM (used, total): 16388 MiB, 23034 MiB
+{"konf": "03_yarn", "cilj_tokena": 20480, "dubina": 0.1, "kod": "4371", "http": 200, "s": 11.2, "prompt_tokens": 21356, "prompt_tok_s": 1944.0415345438776, "odgovor": "4371", "tocno": true}
+{"konf": "03_yarn", "cilj_tokena": 20480, "dubina": 0.5, "kod": "4642", "http": 200, "s": 12.7, "prompt_tokens": 21356, "prompt_tok_s": 1848.1721676924444, "odgovor": "4642", "tocno": true}
+{"konf": "03_yarn", "cilj_tokena": 20480, "dubina": 0.9, "kod": "4913", "http": 200, "s": 9.1, "prompt_tokens": 21356, "prompt_tok_s": 1565.4813242316843, "odgovor": "4913", "tocno": true}
+{"konf": "03_yarn", "cilj_tokena": 65536, "dubina": 0.1, "kod": "5371", "http": 200, "s": 92.3, "prompt_tokens": 68777, "prompt_tok_s": 690.4029740476956, "odgovor": "5371", "tocno": true}
+{"konf": "03_yarn", "cilj_tokena": 65536, "dubina": 0.5, "kod": "5642", "http": 200, "s": 84.2, "prompt_tokens": 68777, "prompt_tok_s": 600.1769061807427, "odgovor": "5642", "tocno": true}
+{"konf": "03_yarn", "cilj_tokena": 65536, "dubina": 0.9, "kod": "5913", "http": 200, "s": 68.4, "prompt_tokens": 68777, "prompt_tok_s": 509.57309133086846, "odgovor": "5913", "tocno": true}
+[03_yarn] zlatni skup: 132/160 polja (82.5 %), cijelih zapisnika 17/40, valjan JSON 40/40
+[03_yarn] VRAM nakon testova: 16400 MiB, 23034 MiB
+
+IGLA (točno / ukupno) po konfiguraciji i duljini:
+  02_bez_yarn, ~20480 tokena: 3/3
+  02_bez_yarn, ~65536 tokena: 0/3
+  03_yarn, ~20480 tokena: 3/3
+  03_yarn, ~65536 tokena: 3/3
+YaRN gotov, ukupno 744 s od početka
+Gemma repo commit: 0314792d7f1f7e229411f620751375812bb9faf2
+gemma-4-E2B-it-Q4_K_M.gguf: 3106738272 B
+mmproj-F16.gguf: 985654080 B
+preuzimanje Gemme 24 s
+[06_slika_mmproj] spreman za 4.0 s | VRAM (used, total): 3852 MiB, 23034 MiB
+[06_slika_mmproj] HTTP 200, 3.1 s, usage {'completion_tokens': 275, 'prompt_tokens': 152, 'total_tokens': 427, 'prompt_tokens_details': {'cached_tokens': 0}}, razmišljanje da (788 znakova)
+[06_slika_mmproj] odgovor: 'Na slici su:\n*   **Oblici:** Crveni krug i plavi kvadrat.\n*   **Boje:** Crvena i plava.\n*   **Tekst:** Piše "KVAKA 42".'
+[06_slika_mmproj] u odgovoru: kvaka=True, 42=True, crven=True, plav=True, krug=True, kvadrat=True
+[06_slika_mmproj] VRAM: 3898 MiB, 23034 MiB
+[07_slika_bez_mmproj] spreman za 3.1 s | VRAM (used, total): 2706 MiB, 23034 MiB
+[07_slika_bez_mmproj] HTTP 500, 0.0 s, usage None, razmišljanje ne
+[07_slika_bez_mmproj] odgovor: '{"error":{"code":500,"message":"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj","type":"server_error"}}'
+[07_slika_bez_mmproj] u odgovoru: kvaka=False, 42=False, crven=False, plav=False, krug=False, kvadrat=False
+[07_slika_bez_mmproj] VRAM: 2706 MiB, 23034 MiB
+g9 gotov, ukupno 786 s
