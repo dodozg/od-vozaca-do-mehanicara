@@ -2132,3 +2132,35 @@ Test opterećenja, FP8 (`opterecenje_vllm_FP8.csv`; stupac `parallel` vLLM ne ko
 | 4, `--no-kv-unified` | 4 | 0.11 s | 0.87 s | 62.01 | 228.17 |
 
 U prvom pokretanju log javlja `Triton kernel JIT compilation during inference` (`06_server_opterecenje_vllm.txt`). Usporedba s `llama-server` SmolLM3 Q8_0 na L4 (5. 12. 2026.), 8 klijenata: 455.19 prema 211.9 tok/s ukupno (izračun: 2.15 puta), p95 0.84 prema 1.81 s; formati nisu isti.
+
+## Dopuna (6. 12. 2026.): YaRN i slika na L4 (poglavlja 17 i 9)
+
+**Status: IZVEDENO.** Ćelija `g9_yarn_slika.py` zalijepljena u isti Colab runtime nakon g8 i g67 (od 20:10 UTC), zatim dodatak `g9_dodatak_v.py` (samo pokretanje s `-v`, bez zahtjeva). Obje skripte i logovi: `tools/sirovo/logovi/g9_colab_l4/`. Kartica NVIDIA L4, 23034 MiB, 0 MiB zauzeto na početku. llama-server iz g8: b12110 (`version: 0.9.0-dev (build 1, commit cd959ba)`). Podaci su Kvakini sintetički (SHA256 provjeren), modeli otvoreni, bez tokena.
+
+### YaRN (poglavlje 17)
+
+Model: Qwen3-8B, revizija `b968826d9c46dd6066d109eabc6255188de91218` (ista kao g5 i g8), `convert_hf_to_gguf.py --outtype f16` (132 s) i `llama-quantize Q4_K_M` (186 s). GGUF: `qwen3.context_length` 40960, `qwen3.rope.freq_base` 1000000.0 (`02_gguf_meta.json`).
+
+Obje postavke: `-c 81920 -np 1 --reasoning off --port 8090`; YaRN dodaje `--rope-scaling yarn --rope-scale 2 --yarn-orig-ctx 40960`.
+
+| Stavka | Bez YaRN-a | S YaRN-om | Izvor |
+|---|---|---|---|
+| Log pri pokretanju | `the slot context (81920) exceeds the training context of the model (40960) - capping`; `n_ctx_slot = 40960` | `n_ctx_slot = 81920` | `02_bez_yarn_server.txt`, `03_yarn_server.txt` |
+| Log uz `-v` | `freq_scale = 1`; `n_ctx_seq (81920) > n_ctx_train (40960) -- possible training context overflow` | `freq_scale = 0.5`; `custom YaRN scaling detected`; `n_ctx_train adjusted to 81920` | `08_09_retci_v.txt` |
+| VRAM nakon pokretanja | 16388 od 23034 MiB | 16388 od 23034 MiB | `00_nalazi.txt` |
+| Igla, 21356 tokena (10/50/90 %) | 3/3; 8.5 do 12.0 s; prefill 1696 do 2071 tok/s | 3/3; 9.1 do 12.7 s; prefill 1565 do 1944 tok/s | `04_igla.csv` |
+| Igla, 68777 tokena (10/50/90 %) | 0/3: HTTP 400 `request (68777 tokens) exceeds the available context size (40960 tokens), try increasing it` | 3/3; 68.4 do 92.3 s; prefill 510 do 690 tok/s | `04_igla.csv`, `02_bez_yarn_server.txt` |
+| Zlatni skup (shema u `response_format`, `sustav.txt`) | 132/160 (82.5 %), cijelih 17/40, valjan JSON 40/40 | 132/160 (82.5 %), cijelih 17/40, valjan JSON 40/40 | `02_bez_yarn_zlatni.jsonl`, `03_yarn_zlatni.jsonl` |
+
+Igla: rečenica „Napomena skladištara: šifra ormara s rezervnim brtvama je NNNN.” umetnuta među numerirane zapisnike iz `train.jsonl` i `val.jsonl`; pitanje na kraju, `max_tokens` 16, temperatura 0. Izlaz zlatnog skupa razlikuje se između postavki u 6 od 40 zapisnika (izračun iz dviju `jsonl` datoteka), zbroj točnih polja je isti. 68777 / 40960 = 1.68 (izračun). Zapis `rope_parameters` za Transformers nije pokretan.
+
+### Slika (poglavlje 9)
+
+`unsloth/gemma-4-E2B-it-GGUF`, commit `0314792d7f1f7e229411f620751375812bb9faf2`: `gemma-4-E2B-it-Q4_K_M.gguf` 3106738272 B, `mmproj-F16.gguf` 985654080 B (preuzimanje 24 s). Naredba iz knjige s portom 8090. Slika `05_slika.png` (640×400: crveni krug, plavi kvadrat, natpis „KVAKA 42”), pitanje „Opiši sliku: koji su oblici, koje su boje i koji tekst piše? Odgovori kratko, na hrvatskom.”, `max_tokens` 512, temperatura 0.
+
+| Stavka | S `--mmproj` | Bez `--mmproj` | Izvor |
+|---|---|---|---|
+| Log | `loaded multimodal model, 'mmproj-F16.gguf'`; `n_slots = 4, n_ctx_slot = 131072` | `n_slots = 4, n_ctx_slot = 131072` | `06_*_server.txt`, `07_*_server.txt` |
+| Odgovor | HTTP 200, 3.1 s: „Na slici su: Oblici: Crveni krug i plavi kvadrat. Boje: Crvena i plava. Tekst: Piše "KVAKA 42".” | HTTP 500 `image input is not supported - hint: if this is unexpected, you may need to provide the mmproj` | `06_slika_mmproj_odgovor.json`, `07_slika_bez_mmproj_odgovor.json` |
+| Tokeni | prompt 152, odgovor 275 (uz razmišljanje na engleskom, 788 znakova); prefill 221 tok/s, generiranje 113 tok/s | – | `06_slika_mmproj_odgovor.json` |
+| VRAM | 3852 MiB (3898 nakon zahtjeva) | 2706 MiB | `00_nalazi.txt` |

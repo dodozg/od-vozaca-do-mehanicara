@@ -106,9 +106,11 @@ llama-server -m gemma-4-E2B-it-Q4_K_M.gguf \
   --mmproj mmproj-F16.gguf --port 8080
 ```
 
-::: {.neprovjereno}
-Autor ovu naredbu nije pokrenuo jer nijedna vježba ne koristi sliku. Oblik je iz dokumentacije llama.cpp (`docs/multimodal.md`). Provjeri inačicu alata.
+::: {.drugacije}
+Autor je naredbu pokrenuo 6. 12. 2026. na kartici L4 u Google Colabu, s llama.cppom b12110 i datotekama iz `unsloth/gemma-4-E2B-it-GGUF` (commit `0314792`), s portom 8090 jer 8080 ondje zauzima Colab.
 :::
+
+Model je dobio sintetičku sliku (crveni krug, plavi kvadrat i natpis „KVAKA 42”) i pitanje na hrvatskom što je na njoj. Za 3,1 s točno je naveo oba oblika, obje boje i natpis. Slika i pitanje zajedno su bili 152 tokena. Gemma je i ovdje prvo razmišljala, na engleskom (788 znakova), pa uz sliku vrijedi isti savjet o razmišljanju kao gore. S `--mmproj` kartica je zauzimala 3852 MiB, a bez njega 2706 MiB, uz iste ostale postavke. Bez `--mmproj` isti zahtjev vraća HTTP 500 `image input is not supported - hint: if this is unexpected, you may need to provide the mmproj`.
 
 ## Veličine i obitelji
 
@@ -313,7 +315,7 @@ Oba načina daju 106 od 160 polja, a Gemma sa shemom 119. Kod Qwena je razlika i
 - Jedno polje griješi uvijek u istom smjeru → pravilo možda nije definirano u promptu. Provjeri poruku i svoje oznake.
 - Prazan `content` ili prekinut JSON → razmišljanje je pojelo proračun. Dodaj `--reasoning off` ili povećaj `max_tokens`.
 - Kartica hvali višejezičnost, a hrvatski je loš → prosjek ne govori o tvom jeziku. Testiraj vlastitim tekstovima.
-- Greška da model ne prima sliku → nedostaje `mmproj`. Preuzmi je iz istog repozitorija.
+- HTTP 500 `image input is not supported` → nedostaje `--mmproj`. Preuzmi je iz istog repozitorija.
 :::
 
 ## Sažetak

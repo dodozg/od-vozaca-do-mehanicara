@@ -1,0 +1,25 @@
+### naredba: llama-server -m gemma-4-E2B-it-Q4_K_M.gguf --mmproj mmproj-F16.gguf --port 8090
+0.00.001.821 I srv  llama_server: initializing ...
+0.00.243.826 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.244.614 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.249.313 I srv    load_model: loading model 'gemma-4-E2B-it-Q4_K_M.gguf'
+0.01.636.928 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.637.005 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.637.028 W load: control-looking token:      1 '<eos>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.648.875 W load: '</s>' is a normal token here, removing it from EOG list
+0.02.350.460 I cmn          init: llama threadpool init, n_threads = 6
+0.02.958.440 W init_audio: audio input is in experimental stage and may have reduced quality:
+    https://github.com/ggml-org/llama.cpp/discussions/13759
+0.02.958.570 I srv    load_model: loaded multimodal model, 'mmproj-F16.gguf'
+0.02.977.083 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 131072, kv_unified = 'true'
+0.02.988.346 I srv  server_run_i: model loaded
+0.02.988.360 I srv  server_on_li: listening on http://127.0.0.1:8090
+0.03.965.802 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.965.930 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.078.754 I slot print_timing: id  0 | task 0 | prompt eval time =     686.98 ms /   152 tokens (    4.52 ms per token,   221.26 tokens per second)
+0.07.078.766 I slot print_timing: id  0 | task 0 |        eval time =    2425.30 ms /   275 tokens (    8.85 ms per token,   112.98 tokens per second)
+0.07.078.767 I slot print_timing: id  0 | task 0 |       total time =    3112.28 ms /   427 tokens
+0.07.078.775 I slot print_timing: id  0 | task 0 |    graphs reused =        273
+0.07.078.776 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.07.078.826 I slot      release: id  0 | task 0 | stop processing: n_tokens = 426, truncated = 0
+0.07.103.725 I srv    operator(): operator(): cleaning up before exit...

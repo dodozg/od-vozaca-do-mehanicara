@@ -25,11 +25,14 @@ Praktični priručnik na hrvatskom za rad s jezičnim modelima: pokretanje, kvan
 Potrebni su Pandoc, Google Chrome i Python s paketima iz `tools/requirements.txt`.
 
 ```bash
-python tools/gradi.py --samo-html
-python tools/ispisi_pdf.py Od-vozaca-do-mehanicara.pdf
+python tools/gradi.py
 ```
 
-Prva naredba stvara `build/knjiga-ispis.html` i `build/knjiga-web.html`, a druga ispisuje PDF.
+Naredba stvara `build/knjiga-ispis.html` i `build/knjiga-web.html`, a zatim preko `tools/ispisi_pdf.py` ispisuje `Od-vozaca-do-mehanicara.pdf`. Ispis ide kroz headless Chrome i DevTools: čeka da Paged.js završi prijelom i traži PDF bez oznaka (`generateTaggedPDF=False`), oko 2,8 MB. Na kraju javi broj stranica; ako je znatno manji od uobičajenog, prijelom nije završio. Sa `--samo-html` nastaje samo HTML, a PDF se tada ispisuje zasebno:
+
+```bash
+python tools/ispisi_pdf.py Od-vozaca-do-mehanicara.pdf
+```
 
 ## Održavanje
 

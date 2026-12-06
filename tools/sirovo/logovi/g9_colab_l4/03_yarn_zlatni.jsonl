@@ -1,0 +1,40 @@
+{"id": 1, "http": 200, "izlaz": {"uredaj": "perilica posuđa", "kvar": "curi voda", "dio": "grijač", "hitnost": "visoka"}, "tocnih_polja": 3}
+{"id": 2, "http": 200, "izlaz": {"uredaj": "perilica posuđa", "kvar": "ne pali se", "dio": "motor", "hitnost": "srednja"}, "tocnih_polja": 1}
+{"id": 3, "http": 200, "izlaz": {"uredaj": "zamrzivač", "kvar": "ne hladi", "dio": "kompresor", "hitnost": "visoka"}, "tocnih_polja": 3}
+{"id": 4, "http": 200, "izlaz": {"uredaj": "sušilica rublja", "kvar": "ne grije", "dio": "grijač", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 5, "http": 200, "izlaz": {"uredaj": "mikrovalna pećnica", "kvar": "ne grije", "dio": "magnetron", "hitnost": "visoka"}, "tocnih_polja": 3}
+{"id": 6, "http": 200, "izlaz": {"uredaj": "bojler", "kvar": "ne grije", "dio": "termostat", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 7, "http": 200, "izlaz": {"uredaj": "napa", "kvar": "bučan rad", "dio": "ventilator", "hitnost": "niska"}, "tocnih_polja": 4}
+{"id": 8, "http": 200, "izlaz": {"uredaj": "zamrzivač", "kvar": "ne hladi", "dio": "termostat", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 9, "http": 200, "izlaz": {"uredaj": "pećnica", "kvar": "ne grije", "dio": "grijač", "hitnost": "visoka"}, "tocnih_polja": 3}
+{"id": 10, "http": 200, "izlaz": {"uredaj": "perilica posuđa", "kvar": "ne puni vodu", "dio": "elektronika", "hitnost": "srednja"}, "tocnih_polja": 3}
+{"id": 11, "http": 200, "izlaz": {"uredaj": "perilica rublja", "kvar": "bučan rad", "dio": "motor", "hitnost": "niska"}, "tocnih_polja": 4}
+{"id": 12, "http": 200, "izlaz": {"uredaj": "hladnjak", "kvar": "curi voda", "dio": "ventil", "hitnost": "srednja"}, "tocnih_polja": 2}
+{"id": 13, "http": 200, "izlaz": {"uredaj": "pećnica", "kvar": "ne pali se", "dio": "elektronika", "hitnost": "visoka"}, "tocnih_polja": 3}
+{"id": 14, "http": 200, "izlaz": {"uredaj": "sušilica rublja", "kvar": "bučan rad", "dio": "remen", "hitnost": "niska"}, "tocnih_polja": 4}
+{"id": 15, "http": 200, "izlaz": {"uredaj": "perilica rublja", "kvar": "ne centrifugira", "dio": "remen", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 16, "http": 200, "izlaz": {"uredaj": "bojler", "kvar": "curi voda", "dio": "brtva", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 17, "http": 200, "izlaz": {"uredaj": "zamrzivač", "kvar": "bučan rad", "dio": "kompresor", "hitnost": "niska"}, "tocnih_polja": 4}
+{"id": 18, "http": 200, "izlaz": {"uredaj": "mikrovalna pećnica", "kvar": "ne pali se", "dio": "nepoznato", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 19, "http": 200, "izlaz": {"uredaj": "perilica posuđa", "kvar": "ne grije", "dio": "grijač", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 20, "http": 200, "izlaz": {"uredaj": "zamrzivač", "kvar": "ne pali se", "dio": "elektronika", "hitnost": "niska"}, "tocnih_polja": 2}
+{"id": 21, "http": 200, "izlaz": {"uredaj": "perilica posuđa", "kvar": "ne grije", "dio": "nepoznato", "hitnost": "srednja"}, "tocnih_polja": 2}
+{"id": 22, "http": 200, "izlaz": {"uredaj": "napa", "kvar": "ne pali se", "dio": "nepoznato", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 23, "http": 200, "izlaz": {"uredaj": "sušilica rublja", "kvar": "ne suši", "dio": "senzor", "hitnost": "visoka"}, "tocnih_polja": 3}
+{"id": 24, "http": 200, "izlaz": {"uredaj": "perilica posuđa", "kvar": "ne puni vodu", "dio": "pumpa", "hitnost": "srednja"}, "tocnih_polja": 3}
+{"id": 25, "http": 200, "izlaz": {"uredaj": "zamrzivač", "kvar": "curi voda", "dio": "brtva", "hitnost": "srednja"}, "tocnih_polja": 4}
+{"id": 26, "http": 200, "izlaz": {"uredaj": "hladnjak", "kvar": "bučan rad", "dio": "ventilator", "hitnost": "niska"}, "tocnih_polja": 4}
+{"id": 27, "http": 200, "izlaz": {"uredaj": "pećnica", "kvar": "bučan rad", "dio": "ventilator", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 28, "http": 200, "izlaz": {"uredaj": "perilica rublja", "kvar": "ne puni vodu", "dio": "ventil", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 29, "http": 200, "izlaz": {"uredaj": "bojler", "kvar": "ne grije", "dio": "nepoznato", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 30, "http": 200, "izlaz": {"uredaj": "hladnjak", "kvar": "ne hladi", "dio": "termostat", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 31, "http": 200, "izlaz": {"uredaj": "mikrovalna pećnica", "kvar": "ne pali se", "dio": "ventilator", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 32, "http": 200, "izlaz": {"uredaj": "perilica rublja", "kvar": "curi voda", "dio": "brtva", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 33, "http": 200, "izlaz": {"uredaj": "sušilica rublja", "kvar": "ne pali se", "dio": "elektronika", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 34, "http": 200, "izlaz": {"uredaj": "perilica posuđa", "kvar": "ne pali se", "dio": "elektronika", "hitnost": "niska"}, "tocnih_polja": 4}
+{"id": 35, "http": 200, "izlaz": {"uredaj": "napa", "kvar": "ne pali se", "dio": "motor", "hitnost": "srednja"}, "tocnih_polja": 3}
+{"id": 36, "http": 200, "izlaz": {"uredaj": "zamrzivač", "kvar": "ne hladi", "dio": "kompresor", "hitnost": "visoka"}, "tocnih_polja": 4}
+{"id": 37, "http": 200, "izlaz": {"uredaj": "pećnica", "kvar": "ne pali se", "dio": "termostat", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 38, "http": 200, "izlaz": {"uredaj": "perilica rublja", "kvar": "ne centrifugira", "dio": "pumpa", "hitnost": "srednja"}, "tocnih_polja": 3}
+{"id": 39, "http": 200, "izlaz": {"uredaj": "sušilica rublja", "kvar": "ne suši", "dio": "ventilator", "hitnost": "niska"}, "tocnih_polja": 3}
+{"id": 40, "http": 200, "izlaz": {"uredaj": "bojler", "kvar": "ne grije", "dio": "grijač", "hitnost": "visoka"}, "tocnih_polja": 4}

@@ -182,15 +182,19 @@ llama-server -m MODEL.gguf --port 8080 -c 32768 -np 1 \
   --rope-scaling yarn --rope-scale 4 --yarn-orig-ctx 8192
 ```
 
-::: {.neprovjereno}
-Autor YaRN nije pokrenuo ni u jednom alatu. Ključevi i zastavice preuzeti su iz dokumentacije Transformersa i README-a llama-servera u studenom 2026. Provjeri ih za svoju inačicu.
+::: {.drugacije}
+Naredbu za llama.cpp autor je pokrenuo 6. 12. 2026. na kartici L4 u Google Colabu, s llama.cppom b12110 i modelom Qwen3-8B u Q4_K_M, ali s brojevima tog modela: granica treninga je 40 960 tokena, pa `-c 81920 --rope-scale 2 --yarn-orig-ctx 40960`, uz `--reasoning off` i port 8090 jer 8080 u Colabu zauzima Colab. Zapis za Transformers nije pokretan. Provjeri ključeve za svoju inačicu.
 :::
+
+Bez YaRN-a dulji kontekst ne dobiješ ni kad ga zatražiš. Uz isti `-c 81920` llama-server u logu javlja `the slot context (81920) exceeds the training context of the model (40960) - capping`, a zahtjev od 68 777 tokena odbija porukom HTTP 400 `exceeds the available context size (40960 tokens)`. Sa zastavicama YaRN-a log uz `-v` pokazuje `freq_scale = 0.5` i `n_ctx_train adjusted to 81920`, pa zahtjev prolazi.
+
+Što model s tim radi, izmjereno je iglom u plastu sijena. U hrpu sintetičkih Kvakinih zapisnika umetnuta je rečenica sa šifrom ormara, na 10, 50 i 90 % teksta, a pitanje o šifri stajalo je na kraju. Uz 21 356 tokena šifru su našle obje postavke, svaki put. Uz 68 777 tokena, 68 % iza granice treninga (izračun), YaRN ju je našao na sva tri mjesta. Cijena je vrijeme: prefill je pao s oko 1570 do 2070 na 510 do 690 tokena u sekundi, pa je odgovor umjesto 9 do 13 s trajao 68 do 92 s. Uz `-c 81920` kartica je zauzimala 16 388 MiB od 23 034. Igla pokazuje samo da model iza granice još nalazi doslovan podatak, a ne da razumije dugi tekst.
 
 Postavka se upiše za minutu, ali nije besplatna:
 
 - **Kvaliteta iza trenirane duljine nije zajamčena.** Autori metode izvještavaju o dobrim rezultatima na modelima LLaMA, što ne znači da će tvoj model zadržati isto razumijevanje. Rezultat ovisi o modelu. Naknadno fino podešavanje na dugim tekstovima može pomoći, ali to je opet trening.
 - **Račun za memoriju i dalje stiže.** Četiri puta dulji kontekst znači četiri puta veći KV cache i dulji prefill (poglavlje 8). Na malom stroju memorija te zaustavi prije granice modela.
-- **Obični zlatni skup to ne vidi.** Kvakin zapisnik ima desetke tokena, pa bi prošao i s pokvarenim YaRN-om. Napravi zasebne primjere u kojima odgovor stoji duboko u dugom tekstu, ispred i iza izvorne granice, pa usporedi točnost s istim pitanjima na kraćem tekstu.
+- **Obični zlatni skup to ne vidi.** Kvakin zapisnik ima desetke tokena, pa bi prošao i s pokvarenim YaRN-om. Izmjereno: s YaRN-om i bez njega zlatni skup dao je isto, 132 od 160 polja (82,5 %), iako se izlaz razlikovao u 6 od 40 zapisnika. Napravi zasebne primjere u kojima odgovor stoji duboko u dugom tekstu, ispred i iza izvorne granice, pa usporedi točnost s istim pitanjima na kraćem tekstu.
 
 Prije svega provjeri treba li ti to. SmolLM3 već ima granicu 65 536, a dulji tekst često bolje rješava RAG (poglavlje 13).
 
@@ -373,6 +377,7 @@ Abliteraciju spominjemo samo kao pojam, bez postupka. Arditi i suradnici pokazal
 - Učitavanje prolazi, u logu `MISSING`, izlaz loš → `num_hidden_layers` ne odgovara težinama, pa su slojevi nasumični. Popravi `config.json`.
 - Biblioteka ne nalazi tenzor nakon izmjene → `weight_map` nije usklađen s dijelovima.
 - Kratki upiti rade, dugi tekst daje lošije odgovore → duljina je iza trenirane granice. Izmjeri primjerima s odgovorom duboko u tekstu.
+- HTTP 400 `exceeds the available context size`, iako je `-c` veći → llama-server kontekst reže na granicu treninga (`capping` u logu). Dodaj zastavice YaRN-a.
 - Spajanje prolazi, odgovori su smeće, podrijetlo isto → provjeri parametre metode i normalizaciju. Počni s `linear`.
 - Spajanje prolazi, odgovori su smeće, podrijetlo različito → rezultat nema smisla i parametri ga neće popraviti.
 - Spojeni model piše krive riječi → rječnici nisu usklađeni. Postavi `tokenizer_source` ili `tokenizer`.
@@ -382,4 +387,4 @@ Abliteraciju spominjemo samo kao pojam, bez postupka. Arditi i suradnici pokazal
 
 ## Sažetak
 
-Modele pregledavaj tenzor po tenzor i ne čuvaj ih u memoriji, a alat provjeri i na namjerno pokvarenoj kopiji. Dodani tokeni traže proširenje obiju tablica i trening jer novi redak ne zna ništa. Uklanjanje slojeva bez popravka nacrta ne javlja grešku i daje nasumične slojeve, a YaRN pomiče granicu konteksta bez jamstva kvalitete. Mergekit ima smisla za modele zajedničkog podrijetla, uz usklađen rječnik: naš `linear` pao je između roditelja, a `dare_ties` s pogrešno zadanim parametrima dao je neupotrebljiv model bez ikakve greške, dok je s dokumentiranima (`density` i `weight` 0,5) dao valjan JSON i gubitak 0,3125. Zato nakon svakog zahvata pusti zlatni skup jer uredna datoteka ne dokazuje ništa.
+Modele pregledavaj tenzor po tenzor i ne čuvaj ih u memoriji, a alat provjeri i na namjerno pokvarenoj kopiji. Dodani tokeni traže proširenje obiju tablica i trening jer novi redak ne zna ništa. Uklanjanje slojeva bez popravka nacrta ne javlja grešku i daje nasumične slojeve, a YaRN pomiče granicu konteksta bez jamstva kvalitete: Qwen3-8B je s njim našao podatak 68 % iza granice, uz oko tri puta sporiji prefill (izračun). Mergekit ima smisla za modele zajedničkog podrijetla, uz usklađen rječnik: naš `linear` pao je između roditelja, a `dare_ties` s pogrešno zadanim parametrima dao je neupotrebljiv model bez ikakve greške, dok je s dokumentiranima (`density` i `weight` 0,5) dao valjan JSON i gubitak 0,3125. Zato nakon svakog zahvata pusti zlatni skup jer uredna datoteka ne dokazuje ništa.

@@ -1,0 +1,3 @@
+### naredba: '/content/g8/llama.cpp/build/bin/llama-server' --version
+version: 0.9.0-dev (build 1, commit cd959ba)
+built with GNU 13.3.0 for Linux x86_64

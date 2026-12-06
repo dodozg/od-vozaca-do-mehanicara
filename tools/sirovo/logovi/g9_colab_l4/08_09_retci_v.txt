@@ -1,0 +1,48 @@
+### 08_bez_yarn_v: llama-server -m /content/g9/gguf/qwen3-8b-Q4_K_M.gguf --port 8090 -c 81920 -np 1 --reasoning off -v
+0.00.274.898 I llama_model_loader: - kv  20:                       qwen3.rope.freq_base f32              = 1000000.000000
+0.00.431.249 I print_info: n_ctx_train           = 40960
+0.00.431.311 I print_info: freq_base_train       = 1000000.0
+0.00.431.312 I print_info: freq_scale_train      = 1
+0.00.431.313 I print_info: n_ctx_orig_yarn       = 40960
+0.00.431.313 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.439.156 I llama_context: n_ctx_seq             = 81920
+0.00.439.162 I llama_context: freq_base             = 1000000.0
+0.00.439.163 I llama_context: freq_scale            = 1
+0.00.439.164 W llama_context: n_ctx_seq (81920) > n_ctx_train (40960) -- possible training context overflow
+0.00.526.010 I llama_model_loader: - kv  20:                       qwen3.rope.freq_base f32              = 1000000.000000
+0.00.672.666 I print_info: n_ctx_train           = 40960
+0.00.672.703 I print_info: freq_base_train       = 1000000.0
+0.00.672.704 I print_info: freq_scale_train      = 1
+0.00.672.704 I print_info: n_ctx_orig_yarn       = 40960
+0.00.672.705 I print_info: rope_yarn_log_mul     = 0.0000
+0.02.076.054 I llama_context: n_ctx_seq             = 81920
+0.02.076.059 I llama_context: freq_base             = 1000000.0
+0.02.076.060 I llama_context: freq_scale            = 1
+0.02.076.063 W llama_context: n_ctx_seq (81920) > n_ctx_train (40960) -- possible training context overflow
+
+### 09_yarn_v: llama-server -m /content/g9/gguf/qwen3-8b-Q4_K_M.gguf --port 8090 -c 81920 -np 1 --reasoning off -v --rope-scaling yarn --rope-scale 2 --yarn-orig-ctx 40960
+0.00.259.611 I llama_model_loader: - kv  20:                       qwen3.rope.freq_base f32              = 1000000.000000
+0.00.409.535 I print_info: n_ctx_train           = 40960
+0.00.409.592 I print_info: freq_base_train       = 1000000.0
+0.00.409.593 I print_info: freq_scale_train      = 1
+0.00.409.594 I print_info: n_ctx_orig_yarn       = 40960
+0.00.409.594 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.417.562 I llama_context: n_ctx_seq             = 81920
+0.00.417.568 I llama_context: freq_base             = 1000000.0
+0.00.417.569 I llama_context: freq_scale            = 0.5
+0.00.417.570 W llama_context: n_ctx_seq (81920) > n_ctx_train (40960) -- possible training context overflow
+0.00.428.470 I llama_init_from_model: custom YaRN scaling detected, re-adjusting n_ctx_train(40960)...
+0.00.428.475 I llama_init_from_model: n_ctx_train adjusted to 81920
+0.00.505.826 I llama_model_loader: - kv  20:                       qwen3.rope.freq_base f32              = 1000000.000000
+0.00.647.354 I print_info: n_ctx_train           = 40960
+0.00.647.392 I print_info: freq_base_train       = 1000000.0
+0.00.647.393 I print_info: freq_scale_train      = 1
+0.00.647.393 I print_info: n_ctx_orig_yarn       = 40960
+0.00.647.393 I print_info: rope_yarn_log_mul     = 0.0000
+0.02.058.752 I llama_context: n_ctx_seq             = 81920
+0.02.058.758 I llama_context: freq_base             = 1000000.0
+0.02.058.758 I llama_context: freq_scale            = 0.5
+0.02.058.760 W llama_context: n_ctx_seq (81920) > n_ctx_train (40960) -- possible training context overflow
+0.02.167.432 I llama_init_from_model: custom YaRN scaling detected, re-adjusting n_ctx_train(40960)...
+0.02.167.436 I llama_init_from_model: n_ctx_train adjusted to 81920
+

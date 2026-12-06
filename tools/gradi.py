@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gradi knjigu iz poglavlja/*.md: build/knjiga-ispis.html -> PDF (Chrome + Paged.js) i build/knjiga-web.html.
+"""Gradi knjigu iz poglavlja/*.md: build/knjiga-ispis.html -> PDF (ispisi_pdf.py: Chrome + Paged.js, bez oznaka) i build/knjiga-web.html.
 
 Pokretanje:  python tools/gradi.py [--samo-html]
 """
@@ -16,7 +16,6 @@ POGL = KORIJEN / "poglavlja"
 SLIKE = KORIJEN / "slike"
 BUILD = KORIJEN / "build"
 ALATI = KORIJEN / "tools"
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PDF = KORIJEN / "Od-vozaca-do-mehanicara.pdf"
 NASLOV = "Od vozača do mehaničara"
 IZDANJE = procitaj()
@@ -153,12 +152,10 @@ def main():
 
     if "--samo-html" in sys.argv:
         return
-    ulaz = (BUILD / "knjiga-ispis.html").as_uri()
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
-                    "--virtual-time-budget=240000", "--run-all-compositor-stages-before-draw",
-                    f"--print-to-pdf={PDF}", ulaz], check=True, timeout=600,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    print("PDF:", PDF, PDF.stat().st_size // 1024, "KB")
+    # Ispis preko DevToolsa: ceka da Paged.js zavrsi prijelom i trazi PDF bez oznaka (generateTaggedPDF=False).
+    # Chromeov --print-to-pdf davao je oznaceni PDF od ~5,6 MB i ponekad prekidao prijelom (73 od 200 stranica).
+    import ispisi_pdf
+    ispisi_pdf.main(str(PDF))
 
 
 if __name__ == "__main__":
