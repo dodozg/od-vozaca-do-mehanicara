@@ -2164,3 +2164,72 @@ Igla: rečenica „Napomena skladištara: šifra ormara s rezervnim brtvama je N
 | Odgovor | HTTP 200, 3.1 s: „Na slici su: Oblici: Crveni krug i plavi kvadrat. Boje: Crvena i plava. Tekst: Piše "KVAKA 42".” | HTTP 500 `image input is not supported - hint: if this is unexpected, you may need to provide the mmproj` | `06_slika_mmproj_odgovor.json`, `07_slika_bez_mmproj_odgovor.json` |
 | Tokeni | prompt 152, odgovor 275 (uz razmišljanje na engleskom, 788 znakova); prefill 221 tok/s, generiranje 113 tok/s | – | `06_slika_mmproj_odgovor.json` |
 | VRAM | 3852 MiB (3898 nakon zahtjeva) | 2706 MiB | `00_nalazi.txt` |
+
+## Dopuna (6. 12. 2026.): LM Studio na laptopu (poglavlje 2)
+
+**Status: IZVEDENO za LM Studio; Ollama ostaje nepokrenuta.** Mjerni laptop (i5-10210U, 16 GB, Windows 11, bez zasebne kartice), LM Studio 0.4.30 instaliran preko `winget`, prvo pokretanje aplikacije (uvjeti prihvaćeni, „Start local LLM service on login” isključen), zatim samo naredbeni redak `lms`. Model: naša datoteka `gemma-4-E2B-it-Q4_K_M.gguf` (3106738272 B, ista kao u poglavlju 2) uvezena s `lms import --copy --user-repo unsloth/gemma-4-E2B-it-GGUF` (42 s); tražilica u programu nije korištena. Pitanje u svim mjerenjima: „Pozdravi me jednom rečenicom na hrvatskom.”, temperatura 0, `seed` 1, `max_tokens` 256, tri ponavljanja (skripta `lms_mjeri.py`). Logovi: `tools/sirovo/logovi/laptop_lmstudio/`.
+
+Motor: `lms runtime ls` pokazuje izabran `llama.cpp-win-x86_64-vulkan-avx2@2.86.1`; `lms runtime survey` nalazi `Intel(R) UHD Graphics (Vulkan, Integrated) 7.90 GiB`, CPU s AVX2 i 15.80 GiB RAM-a. Koliko je slojeva zadani `lms load` stavio na Vulkan, log poslužitelja ne kaže (u njemu nema retka `offloaded`).
+
+| Postavka | Učitavanje | Razmišljanje | Tokena | Trajanje | Generiranje | Izvor |
+|---|---|---|---|---|---|---|
+| LM Studio, zadano (Vulkan, automatski udio) | 59.7 s | da, 794 znaka | 219 | 55.5 do 57.2 s (prvi zahtjev nakon učitavanja 80.9 s) | 4.04 do 4.14 tok/s | `04_server_load.txt`, `05_mjerenje.txt` |
+| isto, `"reasoning_effort": "none"` | – | ne | 5 | 3.83 do 3.87 s | 4.71 do 5.06 tok/s | `08_bez_razmisljanja.txt` |
+| LM Studio, `--gpu off` | 8.9 s | da, 840 znakova | 243 | 47.1 s (1 zahtjev) | 5.49 tok/s | `09_cpu_load.txt`, `10_cpu_mjerenje.txt` |
+| isto, `"reasoning_effort": "none"` | – | ne | 5 | 3.05 do 3.55 s | 5.07 do 5.98 tok/s | `10_cpu_mjerenje.txt` |
+| `llama-server` b12110, bez `--reasoning off` | 9 s do `/health` | da, 806 znakova | 231 | 35.5 s (1 zahtjev) | 7.11 tok/s | `11_llama_server.txt`, `12_llama_mjerenje.txt` |
+| isto, `"reasoning_effort": "none"` | – | ne | 5 | 2.92 do 3.68 s | 6.33 do 7.81 tok/s | `12_llama_mjerenje.txt` |
+
+Generiranje za LM Studio je polje `stats.tokens_per_second` iz `/api/v0/chat/completions`, za `llama-server` `timings.predicted_per_second`. Svi odgovori glase „Dobar dan!”. Kontekst 8192 u svim postavkama; LM Studio 4 usporedna mjesta (`n_slots = 4`), `llama-server` zadano.
+
+Isključivanje razmišljanja u LM Studiju, po jedan zahtjev (`07_razmisljanje.txt`): `"reasoning_effort": "none"` 5 tokena i 0 znakova razmišljanja; `"chat_template_kwargs": {"enable_thinking": false}` i `"reasoning": "off"` 219 tokena i 794 znaka, kao bez polja.
+
+Napomene:
+
+- Dretve: LM Studio `llama threadpool init, n_threads = 3` (oba učitavanja, `13_lmstudio_server_log_izvadak.txt`), `llama-server` `n_threads = 4` (`11_llama_server.txt`). `lms load --help` nema opciju za dretve. Koliko razlike u brzini dolazi od dretvi, nije mjereno.
+- Uz `--gpu off` runtime je i dalje Vulkan: log ima `layer 15 is assigned to device CPU but Flash Attention is assigned to device Vulkan0`.
+- `llama-server` je te večeri dao 7.11 tok/s, a u L1 na istom laptopu 11.09 (`l1_server2.txt`). Stroj je bio sporiji (uzrok nije u logu), pa se brojevi iz ove dopune uspoređuju samo međusobno.
+- Model je ostao u `%USERPROFILE%\.lmstudio\models` (kopija od 3.1 GB).
+
+## Dopuna (7. 12. 2026.): `trust_remote_code` i Ollama na Colab CPU-u (poglavlja 10 i 2)
+
+**Status: IZVEDENO, u drugom obliku.** Bilježnica `prilozi/vjezbe_gpu/g10_cpu_remote_code_ollama.ipynb` (generator `tools/colab/napravi_g10.py`) pokrenuta je dvaput u Google Colabu na runtimeu bez kartice. Prvi prolaz bio je 6. 12. 2026. od 20:55 UTC, drugi 7. 12. 2026. od 04:41 UTC. Stroj: Intel Xeon @ 2.20GHz, 2 vCPU (1 jezgra s 2 dretve), 12975 MB RAM-a, bez `nvidia-smi`, Python 3.13.18. Tuđi kod (`trust_remote_code`) namjerno nije pokretan na mjernom laptopu. Logovi oba prolaza: `tools/sirovo/logovi/g10_colab_cpu/prolaz1_2026-12-06/` i `prolaz2_2026-12-07/` (bez animacija preuzimanja).
+
+### `trust_remote_code` (poglavlje 10)
+
+transformers 5.22.1, torch 2.14.1+cpu, huggingface_hub 1.33.0 (`01_pip.txt`). Model `LiquidAI/LFM3-1.7B`; `main` je oba dana bio na prikvačenom commitu `f382538cba9c99c6706a608e91c567c7b530b751` (`02_citanje_koda.txt`).
+
+| Korak | Rezultat (prolaz 1 / prolaz 2) | Izvor |
+|---|---|---|
+| Preuzimanje bez težina (`*.py`, `*.json`, `LICENSE`) | 1.8 s / 2.5 s; `configuration_lfm3.py` 132 retka, `lfm3_conv.py` 202, `modeling_lfm3.py` 881 | `02_citanje_koda.txt` |
+| Pretraga uzoraka (mreža, procesi, `eval`/`exec`, kodirani nizovi, pisanje datoteka) | 0 pogodaka u sve tri datoteke; uvozi samo `transformers`, `torch`, `triton`, `huggingface_hub.dataclasses` i vlastite module | `02_citanje_koda.txt` |
+| `auto_map` | `AutoConfig`, `AutoModel`, `AutoModelForCausalLM` na datoteke istog repozitorija; drugog repozitorija nema; `model_type 'lfm3'` ugrađeni Transformers ne poznaje | `02_citanje_koda.txt` |
+| Učitavanje bez `trust_remote_code` (podproces, `stdin` zatvoren) | izlazni kod 1, `ValueError: The repository LiquidAI/LFM3-1.7B contains custom code which must be executed to correctly load the model. … Please pass the argument trust_remote_code=True` | `03_ucitavanje.txt` |
+| Učitavanje s `trust_remote_code=True, revision=<commit>` | učitano za 64.8 s / 76.9 s (s preuzimanjem težina); klasa `transformers_modules.LiquidAI.LFM3_hyphen_1_dot_7B.f382538….modeling_lfm3.Lfm3ForCausalLM`, BF16, 1728801536 parametara | `03_ucitavanje.txt` |
+| Kamo je kod kopiran | `/root/.cache/huggingface/modules/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/<commit>/` (tri `.py` i `__init__.py`) | `03_ucitavanje.txt` |
+| Generiranje, 40 tokena, `do_sample=False`, `torch.get_num_threads()` = 1 | 51.1 s / 55.7 s (0.78 / 0.72 tok/s); oba puta isti početak razmišljanja na engleskom: „The user says: "Pozdravi me jednom rečenom na hrvatskom." That's Croatian for …” | `03_ucitavanje.txt` |
+| Vrh RSS-a | 4023 / 4024 MB | `03_ucitavanje.txt` |
+
+Pretraga uzoraka je regularni izraz, ne analiza koda: 0 pogodaka ne dokazuje da je kod siguran.
+
+### Ollama (poglavlje 2)
+
+Instalacija: `curl -fsSL https://ollama.com/install.sh` (sha256 skripte zapisan u `04_instalacija.txt`), izlazni kod 0, upozorenja `systemd is not running` i `No NVIDIA/AMD GPU detected. Ollama will run in CPU-only mode`; `ollama serve` pokrenut s `nohup`. Inačica 0.40.21 (`/api/version`).
+
+| Stavka | Prolaz 1 | Prolaz 2 | Izvor |
+|---|---|---|---|
+| `ollama pull gemma4:e2b` | 57.8 s | 58.4 s | `06_model.txt` |
+| `ollama show` | Q4_K_M, 4.6B, kontekst 131072; mogućnosti completion, vision, audio, tools, thinking (zadano true); temperature 1, top_k 64, top_p 0.95, draft_num_predict 3 | isto | `06_model.txt` |
+| Blobovi | model 3502493472 B (`sha256-6dd7ac24…`), projektor 986833664 B, pomoćni model 97817696 B | isto | `06_model.txt`, `09_llama.txt` |
+| Je li to GGUF iz knjige? | **ne**: bloba `sha256-740185b2…` (naš `gemma-4-E2B-it-Q4_K_M.gguf`, 3106738272 B) nema | isto | `09_llama.txt` |
+| Ollamin `llama-server` | `-c 4096 -np 1 --mmproj … --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-model … -b 512 -ub 512`; `n_threads = 1 (n_threads_batch = 1) / 2` | isto | `05_ollama_serve.txt` |
+| `ollama run gemma4:e2b "Pozdravi me jednom rečenicom na hrvatskom." --verbose` | ukupno 82.9 s, učitavanje 20.7 s, 211 tokena, 3.45 tok/s | ukupno 100.6 s, učitavanje 20.9 s, 217 tokena, 2.76 tok/s | `07_ollama_run.txt` |
+| Odgovor `ollama run` | razmišljanje na engleskom („Thinking Process: …”), zatim „Dobar dan! Nadam se da ste dobro.” | isto | `07_ollama_run.txt` |
+| `/api/chat`, `"think": false` (temperatura 0, `seed` 1, `num_predict` 256) | 5 tokena, 4.3 / 2.9 / 2.9 s, „Dobar dan!” | 5 tokena, 5.1 / 3.5 / 3.3 s | `08_ollama_api.txt` |
+| `/api/chat` bez polja `think` | 256 tokena i prazan odgovor (906 znakova razmišljanja, 83.7 s), zatim 2 × 225 tokena (771 znak) i „Dobar dan!”, 70.1 i 72.0 s; 3.09 do 3.23 tok/s | isto ponašanje; 94.5, 79.3 i 80.2 s; 2.74 do 2.86 tok/s | `08_ollama_api.txt` |
+| `/v1/chat/completions` | HTTP 200, 70.8 s, `content` „Dobar dan!” uz polje `reasoning` | HTTP 200, 83.2 s, isto | `08_ollama_api.txt` |
+| Prihvaćenost spekulativnih tokena (dugi odgovori) | 0.49, 0.40, 0.43 | 0.41, 0.40, 0.43 | `05_ollama_serve.txt` (`draft acceptance`) |
+
+Zašto je prvi zahtjev bez polja `think` dao drugačiji ishod od druga dva uz istu temperaturu i `seed`, log ne kaže. Prolaz 2 bio je sporiji u svim koracima (uzrok nije u logu).
+
+Usporedba na istom stroju: `llama-server` b12110 (`llama-b12110-bin-ubuntu-x64.tar.gz`, SHA256 OK, `--version` build 12110, commit cd959bae9), naš GGUF (`hf_hub_download`, commit `0314792`, SHA256 OK), `--port 8090 --reasoning off`, `n_threads = 1`, 4 mjesta, `n_ctx_slot = 131072`. Spreman za 14.0 s / 7.0 s; tri zahtjeva po 5 tokena, „Dobar dan!”, 2.8 / 1.5 / 2.0 s i 2.8 / 2.6 / 2.2 s (`09_llama.txt`, `10_llama_server.txt`, `10_llama_server_log.txt`). Odgovor od 5 tokena nije dovoljan za usporedbu brzine generiranja s Ollamom.

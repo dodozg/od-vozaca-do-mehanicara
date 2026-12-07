@@ -1,0 +1,8 @@
+
+===== llama-server b12110, reasoning_effort none | http://localhost:8095/v1 | model gemma | dodatno {'reasoning_effort': 'none'}
+{"i": 0, "s": 3.68, "completion_tokens": 5, "tok_s_ukupno": 1.36, "stats": null, "timings_gen": 6.33, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 1, "s": 2.95, "completion_tokens": 5, "tok_s_ukupno": 1.69, "stats": null, "timings_gen": 7.27, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 2, "s": 2.92, "completion_tokens": 5, "tok_s_ukupno": 1.71, "stats": null, "timings_gen": 7.81, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+
+===== llama-server b12110, zadano (razmišlja) | http://localhost:8095/v1 | model gemma | dodatno {}
+{"i": 0, "s": 35.51, "completion_tokens": 231, "tok_s_ukupno": 6.51, "stats": null, "timings_gen": 7.11, "razmisljanje_znakova": 806, "finish": "stop", "odgovor": "Dobar dan!"}

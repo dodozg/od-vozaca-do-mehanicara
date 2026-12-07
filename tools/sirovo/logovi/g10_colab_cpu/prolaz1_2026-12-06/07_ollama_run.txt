@@ -1,0 +1,22 @@
+### ollama run gemma4:e2b "Pozdravi me jednom rečenicom na hrvatskom." --verbose
+⠙ ⠹ ⠹ ⠼ ⠴ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠹ ⠸ ⠸ ⠴ ⠴ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏ ⠙ ⠹ ⠹ ⠼ ⠴ ⠴ ⠦ ⠧ ⠏ ⠏ ⠙ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠇ ⠏ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠼ ⠦ ⠦ ⠇ ⠇ ⠋ ⠙ ⠹ ⠸ ⠸ ⠴ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠸ ⠼ ⠼ ⠦ ⠧ ⠧ ⠏ ⠋ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠧ ⠇ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠇ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠏ ⠏ ⠋ ⠹ ⠹ ⠼ ⠼ ⠦ ⠧ ⠧ ⠇ ⠏ ⠋ ⠹ ⠹ ⠼ ⠼ ⠴ ⠧ ⠇ ⠏ ⠋ ⠙ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠇ ⠇ ⠋ ⠙ ⠙ ⠸ ⠼ ⠼ ⠦ ⠧ ⠇ ⠏ ⠋ ⠋ ⠹ ⠸ ⠸ ⠼ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠹ ⠸ ⠼ ⠼ ⠴ ⠧ ⠇ ⠇ ⠋ ⠙ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠏ ⠏ ⠋ ⠹ ⠹ ⠸ ⠴ ⠴ ⠦ ⠧ ⠏ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠇ ⠏ ⠙ ⠹ ⠸ ⠸ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ Thinking...
+Thinking Process:
+1.  **Analyze the Request:** The user asked: "Pozdravi me jednom rečenicom na hrvatskom." (Greet me in one sentence in Croatian.)
+2.  **Determine the Goal:** Provide a friendly, simple, and appropriate greeting in Croatian.
+3.  **Draft Options (Croatian):**
+    *   *Option 1 (Simple/Standard):* Dobar dan! (Good day!)
+    *   *Option 2 (More enthusiastic):* Zdravo, kako si/ste? (Hello, how are you?)
+    *   *Option 3 (Formal/Polite):* Dobar dan, drago mi je što vas vidim. (Good day, I am glad to see you.)
+4.  **Select the Best Option:** Option 1 is the most universal and direct single-sentence greeting.
+5.  **Final Output Generation:** (Select Option 1 and ensure proper grammar.)
+...done thinking.
+Dobar dan!
+total duration:       1m22.935221343s
+load duration:        20.725597751s
+prompt eval count:    28 token(s)
+prompt eval duration: 999.559ms
+prompt eval rate:     28.01 tokens/s
+eval count:           211 token(s)
+eval duration:        1m1.204317s
+eval rate:            3.45 tokens/s
+izlazni kod: 0

@@ -1,0 +1,15 @@
+transformers 5.22.1 | torch 2.14.1+cpu | dretvi 1
+BEZ trust_remote_code: izlazni kod 1 | zadnji retci: ValueError: The repository LiquidAI/LFM3-1.7B contains custom code which must be executed to correctly load the model. You can inspect the repository content at https://hf.co/LiquidAI/LFM3-1.7B . /  You can inspect the repository content at https://hf.co/LiquidAI/LFM3-1.7B. / Please pass the argument `trust_remote_code=True` to allow custom code to be run.
+S trust_remote_code: učitano za 64.8 s (uključuje preuzimanje težina)
+klasa: transformers_modules.LiquidAI.LFM3_hyphen_1_dot_7B.f382538cba9c99c6706a608e91c567c7b530b751.modeling_lfm3 Lfm3ForCausalLM | dtype: torch.bfloat16 | parametara: 1728801536
+vrh RSS (MB): 1456
+kamo je kod kopiran (HF_MODULES_CACHE): /root/.cache/huggingface/modules
+   …/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/__init__.py
+   …/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/f382538cba9c99c6706a608e91c567c7b530b751/__init__.py
+   …/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/f382538cba9c99c6706a608e91c567c7b530b751/configuration_lfm3.py
+   …/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/f382538cba9c99c6706a608e91c567c7b530b751/lfm3_conv.py
+   …/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/f382538cba9c99c6706a608e91c567c7b530b751/modeling_lfm3.py
+   …/transformers_modules/LiquidAI/__init__.py
+   …/transformers_modules/__init__.py
+odgovor (40 tokena, 51.1 s, 0.78 tok/s): 'The user says: "Pozdravi me jednom rečenom na hrvatskom." That\'s Croatian for "Greetings, one sentence in Croatian." So they want a'
+vrh RSS (MB): 4023

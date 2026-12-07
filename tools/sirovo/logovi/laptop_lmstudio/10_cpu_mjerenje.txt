@@ -1,0 +1,8 @@
+
+===== gpu off, reasoning_effort none | http://localhost:1234/api/v0 | model gemma | dodatno {'reasoning_effort': 'none'}
+{"i": 0, "s": 3.55, "completion_tokens": 5, "tok_s_ukupno": 1.41, "stats": {"tokens_per_second": 5.860290670417253, "time_to_first_token": 0.7265130000000001, "generation_time": 1.4090729999999998, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 1, "s": 3.05, "completion_tokens": 5, "tok_s_ukupno": 1.64, "stats": {"tokens_per_second": 5.981791426896526, "time_to_first_token": 0.302379, "generation_time": 0.971075, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 2, "s": 3.13, "completion_tokens": 5, "tok_s_ukupno": 1.6, "stats": {"tokens_per_second": 5.070351121815186, "time_to_first_token": 0.296872, "generation_time": 1.085772, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+
+===== gpu off, zadano (razmišlja) | http://localhost:1234/api/v0 | model gemma | dodatno {}
+{"i": 0, "s": 47.14, "completion_tokens": 243, "tok_s_ukupno": 5.15, "stats": {"tokens_per_second": 5.4929201253148445, "time_to_first_token": 0.9412010000000001, "generation_time": 44.997913, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 840, "finish": "stop", "odgovor": "Dobar dan!"}

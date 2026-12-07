@@ -1,0 +1,68 @@
+[
+ {
+  "nacin": "think false",
+  "i": 0,
+  "s": 5.1,
+  "tokena": 5,
+  "gen_tok_s": 1.21,
+  "prompt_tok_s": 23.8,
+  "load_s": 0.0,
+  "razmisljanje_znakova": 0,
+  "odgovor": "Dobar dan!"
+ },
+ {
+  "nacin": "think false",
+  "i": 1,
+  "s": 3.5,
+  "tokena": 5,
+  "gen_tok_s": 1.7,
+  "prompt_tok_s": 36.6,
+  "load_s": 0.0,
+  "razmisljanje_znakova": 0,
+  "odgovor": "Dobar dan!"
+ },
+ {
+  "nacin": "think false",
+  "i": 2,
+  "s": 3.3,
+  "tokena": 5,
+  "gen_tok_s": 1.77,
+  "prompt_tok_s": 49.1,
+  "load_s": 0.0,
+  "razmisljanje_znakova": 0,
+  "odgovor": "Dobar dan!"
+ },
+ {
+  "nacin": "bez polja think",
+  "i": 0,
+  "s": 94.5,
+  "tokena": 256,
+  "gen_tok_s": 2.74,
+  "prompt_tok_s": 27.2,
+  "load_s": 0.0,
+  "razmisljanje_znakova": 906,
+  "odgovor": ""
+ },
+ {
+  "nacin": "bez polja think",
+  "i": 1,
+  "s": 79.3,
+  "tokena": 225,
+  "gen_tok_s": 2.86,
+  "prompt_tok_s": 62.5,
+  "load_s": 0.0,
+  "razmisljanje_znakova": 771,
+  "odgovor": "Dobar dan!"
+ },
+ {
+  "nacin": "bez polja think",
+  "i": 2,
+  "s": 80.2,
+  "tokena": 225,
+  "gen_tok_s": 2.83,
+  "prompt_tok_s": 45.4,
+  "load_s": 0.0,
+  "razmisljanje_znakova": 771,
+  "odgovor": "Dobar dan!"
+ }
+]

@@ -1,0 +1,11 @@
+### lms load gemma-4-e2b-it --gpu off --identifier gemma --context-length 8192
+(2.89 GiB)
+To use the model in the API/SDK, use the identifier "gemma".
+
+real	0m9.740s
+user	0m0.015s
+sys	0m0.000s
+
+IDENTIFIER    MODEL             STATUS    SIZE       CONTEXT    PARALLEL    LOAD CONFIG    DEVICE    TTL
+gemma         gemma-4-e2b-it    IDLE      3.11 GB    8192       4           LM Studio      Local        
+

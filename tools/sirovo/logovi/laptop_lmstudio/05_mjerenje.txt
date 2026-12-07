@@ -1,0 +1,10 @@
+
+===== LM Studio, zadano (Vulkan runtime, zadani offload), /v1 | http://localhost:1234/v1 | model gemma | dodatno {}
+{"i": 0, "s": 80.87, "completion_tokens": 219, "tok_s_ukupno": 2.71, "stats": null, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 1, "s": 55.45, "completion_tokens": 219, "tok_s_ukupno": 3.95, "stats": null, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 2, "s": 56.17, "completion_tokens": 219, "tok_s_ukupno": 3.9, "stats": null, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}
+
+===== LM Studio, zadano, /api/v0 (statistika) | http://localhost:1234/api/v0 | model gemma | dodatno {}
+{"i": 0, "s": 57.2, "completion_tokens": 219, "tok_s_ukupno": 3.83, "stats": {"tokens_per_second": 4.044557367166811, "time_to_first_token": 1.128182, "generation_time": 55.027775999999996, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 1, "s": 55.76, "completion_tokens": 219, "tok_s_ukupno": 3.93, "stats": {"tokens_per_second": 4.14301355926618, "time_to_first_token": 1.085604, "generation_time": 53.704307, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 2, "s": 56.79, "completion_tokens": 219, "tok_s_ukupno": 3.86, "stats": {"tokens_per_second": 4.064963183553861, "time_to_first_token": 1.089187, "generation_time": 54.718208999999995, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}

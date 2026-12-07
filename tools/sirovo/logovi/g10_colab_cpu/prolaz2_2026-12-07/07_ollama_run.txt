@@ -1,0 +1,24 @@
+### ollama run gemma4:e2b "Pozdravi me jednom rečenicom na hrvatskom." --verbose
+⠙ ⠙ ⠸ ⠸ ⠼ ⠴ ⠦ ⠇ ⠏ ⠋ ⠋ ⠹ ⠸ ⠸ ⠼ ⠦ ⠦ ⠧ ⠏ ⠋ ⠙ ⠙ ⠹ ⠸ ⠴ ⠦ ⠦ ⠧ ⠏ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠦ ⠧ ⠧ ⠇ ⠋ ⠋ ⠙ ⠸ ⠸ ⠴ ⠦ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠸ ⠼ ⠼ ⠴ ⠧ ⠧ ⠏ ⠏ ⠙ ⠙ ⠹ ⠸ ⠴ ⠦ ⠦ ⠇ ⠏ ⠋ ⠋ ⠹ ⠹ ⠸ ⠴ ⠴ ⠦ ⠧ ⠇ ⠋ ⠋ ⠹ ⠹ ⠸ ⠼ ⠴ ⠦ ⠇ ⠇ ⠏ ⠙ ⠹ ⠹ ⠸ ⠴ ⠴ ⠧ ⠧ ⠇ ⠏ ⠙ ⠙ ⠸ ⠼ ⠼ ⠦ ⠦ ⠧ ⠇ ⠏ ⠋ ⠹ ⠸ ⠸ ⠴ ⠴ ⠦ ⠇ ⠇ ⠋ ⠋ ⠹ ⠸ ⠸ ⠴ ⠴ ⠦ ⠇ ⠏ ⠏ ⠙ ⠹ ⠹ ⠼ ⠴ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠙ ⠹ ⠸ ⠴ ⠦ ⠧ ⠇ ⠏ ⠏ ⠋ ⠙ ⠹ ⠼ ⠴ ⠴ ⠦ ⠧ ⠇ ⠋ ⠙ ⠙ ⠸ ⠸ ⠼ ⠦ ⠦ ⠧ ⠇ ⠏ ⠙ ⠙ ⠸ ⠸ ⠼ ⠦ ⠦ ⠇ ⠇ ⠏ ⠙ ⠙ ⠹ ⠸ ⠼ ⠦ ⠦ ⠧ ⠏ ⠋ ⠙ ⠹ ⠹ ⠸ ⠴ ⠦ ⠦ ⠇ ⠇ ⠏ ⠋ ⠙ ⠸ ⠸ ⠼ ⠴ ⠧ ⠧ ⠇ ⠏ ⠋ ⠹ ⠹ ⠸ ⠼ ⠦ ⠦ ⠇ ⠏ ⠏ ⠙ ⠙ ⠹ ⠸ ⠴ ⠴ Thinking...
+Thinking Process:
+1.  **Analyze the Request:** The user asked for a greeting ("Pozdravi me") in one sentence ("jednom rečenicom") in Croatian ("na hrvatskom").
+2.  **Determine the Tone:** The tone should be friendly, welcoming, and simple.
+3.  **Draft Potential Greetings (in Croatian):**
+    *   *Zdravo!* (Too informal/simple)
+    *   *Dobar dan!* (Good, but standard)
+    *   *Pozdrav! Kako ste?* (Good, interactive)
+    *   *Drago mi je što vas upoznajem.* (A bit formal)
+4.  **Select the Best Option (Friendly and standard):** A simple, warm greeting is usually best.
+5.  **Final Polish:** Choose a standard, polite greeting.
+6.  **Generate Response:** (The chosen response should fulfill the one-sentence requirement.)
+...done thinking.
+Dobar dan! Nadam se da ste dobro.
+total duration:       1m40.64811093s
+load duration:        20.880498578s
+prompt eval count:    28 token(s)
+prompt eval duration: 1.046827s
+prompt eval rate:     26.75 tokens/s
+eval count:           217 token(s)
+eval duration:        1m18.694674s
+eval rate:            2.76 tokens/s
+izlazni kod: 0

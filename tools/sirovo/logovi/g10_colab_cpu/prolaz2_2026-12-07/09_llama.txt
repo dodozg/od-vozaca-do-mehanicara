@@ -1,0 +1,20 @@
+llama-b12110-bin-ubuntu-x64.tar.gz: OK
+version: 0.9.0-dev (build 12110, commit cd959bae9)
+built with GNU 11.4.0 for Linux x86_64
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GGUF preuzet za 33 s: /content/g10/gemma/gemma-4-E2B-it-Q4_K_M.gguf
+gemma/gemma-4-E2B-it-Q4_K_M.gguf: OK
+### je li Ollamin blob ista datoteka kao GGUF iz knjige (isti SHA256 = isto ime bloba)?
+total 4479696
+drwxr-xr-x 2 root root       4096 Dec  7 04:47 .
+drwxr-xr-x 6 root root       4096 Dec  7 04:47 ..
+-rw-r--r-- 1 root root         64 Dec  7 04:46 sha256-2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded
+-rw-r--r-- 1 root root        241 Dec  7 04:46 sha256-3ff8a734c316b74964b7c7f7318e56ad85077da655a985aaa73f466c450d993a
+-rw-r--r-- 1 root root 3502493472 Dec  7 04:46 sha256-6dd7ac24fe13a238898e16e253ebc7a72fa27fb83f2658c2f6c241df3af5937d
+-rw-r--r-- 1 root root      11355 Dec  7 04:46 sha256-7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2
+-rw-r--r-- 1 root root  986833664 Dec  7 04:46 sha256-7ba3bbacdf1b6959c27f0470defa080942c5a1f37e539b09ff1668c1e6265900
+-rw-r--r-- 1 root root        470 Dec  7 04:47 sha256-862c9e801351fee55b3df20bd5c95aff27bd2bcaab0896daaee8136a6ab08940
+-rw-r--r-- 1 root root       1552 Dec  7 04:46 sha256-b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2
+-rw-r--r-- 1 root root         13 Dec  7 04:46 sha256-b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315
+-rw-r--r-- 1 root root   97817696 Dec  7 04:46 sha256-dd57b3b7308f65058f87be2e546c0aed07c84731426980f5aff28160fe1df9fb
+NE: u Ollami nema bloba sha256-740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8
