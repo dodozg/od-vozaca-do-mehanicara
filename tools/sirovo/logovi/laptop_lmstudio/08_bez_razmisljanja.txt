@@ -1,0 +1,5 @@
+
+===== vulkan, reasoning_effort none | http://localhost:1234/api/v0 | model gemma | dodatno {'reasoning_effort': 'none'}
+{"i": 0, "s": 3.87, "completion_tokens": 5, "tok_s_ukupno": 1.29, "stats": {"tokens_per_second": 5.057695663278853, "time_to_first_token": 0.92006, "generation_time": 1.710934, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 1, "s": 3.83, "completion_tokens": 5, "tok_s_ukupno": 1.31, "stats": {"tokens_per_second": 4.7423875787384535, "time_to_first_token": 0.902162, "generation_time": 1.745619, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+{"i": 2, "s": 3.83, "completion_tokens": 5, "tok_s_ukupno": 1.3, "stats": {"tokens_per_second": 4.708613348683413, "time_to_first_token": 0.935783, "generation_time": 1.78529, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}

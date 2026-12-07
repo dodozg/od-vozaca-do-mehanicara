@@ -251,8 +251,18 @@ ollama run gemma4:e2b
 ```
 
 ::: {.neprovjereno}
-Autor ni Ollamu ni LM Studio nije pokrenuo, pa za njih nema brzine ni ispisa. Ako model u njima šuti ili dugo razmišlja, provjeri je li razmišljanje uključeno.
+Autor Ollamu nije pokrenuo, pa za nju nema brzine ni ispisa. Ako model u njoj šuti ili dugo razmišlja, provjeri je li razmišljanje uključeno.
 :::
+
+::: {.drugacije}
+LM Studio autor je pokrenuo 6. 12. 2026. na mjernom laptopu (i5-10210U, 16 GB, bez zasebne kartice), inačica 0.4.30. Model nije tražio u programu: našu datoteku Q4_K_M uvezao je naredbom `lms import --copy`, a poslužitelj i model pokrenuo naredbama `lms server start` i `lms load`.
+:::
+
+LM Studio je sam izabrao motor llama.cpp za Vulkan (`vulkan-avx2` 2.86.1) jer je na laptopu našao integriranu grafiku Intel UHD. Koliko je slojeva stavio na nju, njegov log ne kaže. Učitavanje je trajalo 59,7 s, uz kontekst 8192 i 4 usporedna mjesta.
+
+Na pitanje „Pozdravi me jednom rečenicom na hrvatskom.” model je po zadanom prvo razmišljao (794 znaka, ukupno 219 tokena), pa odgovorio „Dobar dan!”. To je trajalo oko 56 s, uz 4,0 do 4,1 tokena u sekundi. Razmišljanje je isključilo tek polje `"reasoning_effort": "none"` u zahtjevu: 5 tokena i 3,8 s za isti odgovor. Polja `"chat_template_kwargs": {"enable_thinking": false}` i `"reasoning": "off"` nisu ništa promijenila.
+
+Integrirana grafika ovdje ne pomaže. S `lms load … --gpu off` model se učitao za 8,9 s, a razmišljanje s odgovorom išlo je 5,5 tokena u sekundi. Naš `llama-server` (b12110, ista datoteka, isto pitanje, ista večer) dao je 7,1 tokena u sekundi. Dio razlike vjerojatno su dretve (pretpostavka, nije posebno mjereno): LM Studio je koristio 3, a `llama-server` 4, a `lms load` broj dretvi ne nudi. Te je večeri `llama-server` bio sporiji nego u prvim mjerenjima ovog poglavlja (7,1 prema 11,1 tokena u sekundi), pa uspoređuj samo brojeve iz iste večeri. Isto polje `"reasoning_effort": "none"` isključuje razmišljanje i u `llama-serveru`.
 
 ## Pošteno: lokalno prema oblaku
 

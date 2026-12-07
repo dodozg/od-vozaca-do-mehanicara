@@ -1,0 +1,35 @@
+### lms server start
+Success! Server is now running on port 1234
+### lms load gemma-4-e2b-it --identifier gemma -y (zadane postavke)
+
+Model loaded successfully in 59.74s.
+(2.89 GiB)
+To use the model in the API/SDK, use the identifier "gemma".
+
+ucitavanje: 60.7 s
+### lms ps
+
+IDENTIFIER    MODEL             STATUS    SIZE       CONTEXT    PARALLEL    LOAD CONFIG    DEVICE    TTL
+gemma         gemma-4-e2b-it    IDLE      3.11 GB    8192       4           LM Studio      Local        
+
+### GET /v1/models
+{
+  "data": [
+    {
+      "id": "gemma",
+      "object": "model",
+      "owned_by": "organization_owner"
+    },
+    {
+      "id": "gemma-4-e2b-it",
+      "object": "model",
+      "owned_by": "organization_owner"
+    },
+    {
+      "id": "text-embedding-nomic-embed-text-v1.5",
+      "object": "model",
+      "owned_by": "organization_owner"
+    }
+  ],
+  "object": "list"
+}

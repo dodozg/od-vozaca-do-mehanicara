@@ -1,0 +1,13 @@
+### lms import --copy --user-repo unsloth/gemma-4-E2B-it-GGUF -y
+File copied to C:\Users\Domagoj\.lmstudio\models\unsloth\gemma-4-E2B-it-GGUF\gemma-4-E2B-it-Q4_K_M.gguf
+trajanje: 42 s
+### lms ls
+
+You have 2 models, taking up 3.19 GB of disk space.
+
+LLM               PARAMS    ARCH    SIZE       DEVICE    
+gemma-4-e2b-it    2B                3.11 GB    Local     
+
+EMBEDDING                               PARAMS    ARCH          SIZE        DEVICE    
+text-embedding-nomic-embed-text-v1.5              Nomic BERT    84.11 MB    Local     
+

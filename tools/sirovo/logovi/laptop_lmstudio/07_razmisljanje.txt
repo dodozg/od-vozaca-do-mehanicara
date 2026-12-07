@@ -1,0 +1,9 @@
+
+===== isključivanje razmišljanja | http://localhost:1234/api/v0 | model gemma | dodatno {'reasoning_effort': 'none'}
+{"i": 0, "s": 5.12, "completion_tokens": 5, "tok_s_ukupno": 0.98, "stats": {"tokens_per_second": 4.579771606789969, "time_to_first_token": 2.088861, "generation_time": 2.9622669999999998, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 0, "finish": "stop", "odgovor": "Dobar dan!"}
+
+===== isključivanje razmišljanja | http://localhost:1234/api/v0 | model gemma | dodatno {'chat_template_kwargs': {'enable_thinking': False}}
+{"i": 0, "s": 58.0, "completion_tokens": 219, "tok_s_ukupno": 3.78, "stats": {"tokens_per_second": 4.14937467115492, "time_to_first_token": 3.305446, "generation_time": 55.84348299999999, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}
+
+===== isključivanje razmišljanja | http://localhost:1234/api/v0 | model gemma | dodatno {'reasoning': 'off'}
+{"i": 0, "s": 56.85, "completion_tokens": 219, "tok_s_ukupno": 3.85, "stats": {"tokens_per_second": 4.0688170601243865, "time_to_first_token": 1.0901210000000001, "generation_time": 54.668347000000004, "stop_reason": "eosFound"}, "timings_gen": null, "razmisljanje_znakova": 794, "finish": "stop", "odgovor": "Dobar dan!"}

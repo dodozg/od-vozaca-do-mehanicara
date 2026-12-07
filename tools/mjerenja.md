@@ -2164,3 +2164,29 @@ Igla: rečenica „Napomena skladištara: šifra ormara s rezervnim brtvama je N
 | Odgovor | HTTP 200, 3.1 s: „Na slici su: Oblici: Crveni krug i plavi kvadrat. Boje: Crvena i plava. Tekst: Piše "KVAKA 42".” | HTTP 500 `image input is not supported - hint: if this is unexpected, you may need to provide the mmproj` | `06_slika_mmproj_odgovor.json`, `07_slika_bez_mmproj_odgovor.json` |
 | Tokeni | prompt 152, odgovor 275 (uz razmišljanje na engleskom, 788 znakova); prefill 221 tok/s, generiranje 113 tok/s | – | `06_slika_mmproj_odgovor.json` |
 | VRAM | 3852 MiB (3898 nakon zahtjeva) | 2706 MiB | `00_nalazi.txt` |
+
+## Dopuna (6. 12. 2026.): LM Studio na laptopu (poglavlje 2)
+
+**Status: IZVEDENO za LM Studio; Ollama ostaje nepokrenuta.** Mjerni laptop (i5-10210U, 16 GB, Windows 11, bez zasebne kartice), LM Studio 0.4.30 instaliran preko `winget`, prvo pokretanje aplikacije (uvjeti prihvaćeni, „Start local LLM service on login” isključen), zatim samo naredbeni redak `lms`. Model: naša datoteka `gemma-4-E2B-it-Q4_K_M.gguf` (3106738272 B, ista kao u poglavlju 2) uvezena s `lms import --copy --user-repo unsloth/gemma-4-E2B-it-GGUF` (42 s); tražilica u programu nije korištena. Pitanje u svim mjerenjima: „Pozdravi me jednom rečenicom na hrvatskom.”, temperatura 0, `seed` 1, `max_tokens` 256, tri ponavljanja (skripta `lms_mjeri.py`). Logovi: `tools/sirovo/logovi/laptop_lmstudio/`.
+
+Motor: `lms runtime ls` pokazuje izabran `llama.cpp-win-x86_64-vulkan-avx2@2.86.1`; `lms runtime survey` nalazi `Intel(R) UHD Graphics (Vulkan, Integrated) 7.90 GiB`, CPU s AVX2 i 15.80 GiB RAM-a. Koliko je slojeva zadani `lms load` stavio na Vulkan, log poslužitelja ne kaže (u njemu nema retka `offloaded`).
+
+| Postavka | Učitavanje | Razmišljanje | Tokena | Trajanje | Generiranje | Izvor |
+|---|---|---|---|---|---|---|
+| LM Studio, zadano (Vulkan, automatski udio) | 59.7 s | da, 794 znaka | 219 | 55.5 do 57.2 s (prvi zahtjev nakon učitavanja 80.9 s) | 4.04 do 4.14 tok/s | `04_server_load.txt`, `05_mjerenje.txt` |
+| isto, `"reasoning_effort": "none"` | – | ne | 5 | 3.83 do 3.87 s | 4.71 do 5.06 tok/s | `08_bez_razmisljanja.txt` |
+| LM Studio, `--gpu off` | 8.9 s | da, 840 znakova | 243 | 47.1 s (1 zahtjev) | 5.49 tok/s | `09_cpu_load.txt`, `10_cpu_mjerenje.txt` |
+| isto, `"reasoning_effort": "none"` | – | ne | 5 | 3.05 do 3.55 s | 5.07 do 5.98 tok/s | `10_cpu_mjerenje.txt` |
+| `llama-server` b12110, bez `--reasoning off` | 9 s do `/health` | da, 806 znakova | 231 | 35.5 s (1 zahtjev) | 7.11 tok/s | `11_llama_server.txt`, `12_llama_mjerenje.txt` |
+| isto, `"reasoning_effort": "none"` | – | ne | 5 | 2.92 do 3.68 s | 6.33 do 7.81 tok/s | `12_llama_mjerenje.txt` |
+
+Generiranje za LM Studio je polje `stats.tokens_per_second` iz `/api/v0/chat/completions`, za `llama-server` `timings.predicted_per_second`. Svi odgovori glase „Dobar dan!”. Kontekst 8192 u svim postavkama; LM Studio 4 usporedna mjesta (`n_slots = 4`), `llama-server` zadano.
+
+Isključivanje razmišljanja u LM Studiju, po jedan zahtjev (`07_razmisljanje.txt`): `"reasoning_effort": "none"` 5 tokena i 0 znakova razmišljanja; `"chat_template_kwargs": {"enable_thinking": false}` i `"reasoning": "off"` 219 tokena i 794 znaka, kao bez polja.
+
+Napomene:
+
+- Dretve: LM Studio `llama threadpool init, n_threads = 3` (oba učitavanja, `13_lmstudio_server_log_izvadak.txt`), `llama-server` `n_threads = 4` (`11_llama_server.txt`). `lms load --help` nema opciju za dretve. Koliko razlike u brzini dolazi od dretvi, nije mjereno.
+- Uz `--gpu off` runtime je i dalje Vulkan: log ima `layer 15 is assigned to device CPU but Flash Attention is assigned to device Vulkan0`.
+- `llama-server` je te večeri dao 7.11 tok/s, a u L1 na istom laptopu 11.09 (`l1_server2.txt`). Stroj je bio sporiji (uzrok nije u logu), pa se brojevi iz ove dopune uspoređuju samo međusobno.
+- Model je ostao u `%USERPROFILE%\.lmstudio\models` (kopija od 3.1 GB).

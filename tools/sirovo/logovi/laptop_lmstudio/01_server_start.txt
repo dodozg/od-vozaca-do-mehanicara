@@ -1,0 +1,15 @@
+### lms server start (2026-12-06T22:01:05.3264219+01:00)
+Error: No running LM Studio or Bionic app, and no valid installation was found.
+Error: Failed to connect to a local app.
+### lms server status
+The server is not running.
+### lms server start, nakon pokretanja aplikacije (2026-12-06T22:01:38.7767382+01:00)
+Error: No running LM Studio or Bionic app, and no valid installation was found.
+Error: Failed to connect to a local app.
+The server is not running.
+### lms runtime ls
+Error: No running LM Studio or Bionic app, and no valid installation was found.
+Error: Failed to start or connect to a local LM Studio or Bionic API server.
+### lms ls
+Error: No running LM Studio or Bionic app, and no valid installation was found.
+Error: Failed to start or connect to a local LM Studio or Bionic API server.

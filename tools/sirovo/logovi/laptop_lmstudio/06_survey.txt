@@ -1,0 +1,7 @@
+### lms runtime survey
+Survey by llama.cpp-win-x86_64-vulkan-avx2 (2.86.1)
+GPU/ACCELERATORS                             VRAM    
+Intel(R) UHD Graphics (Vulkan, Integrated)   7.90 GiB
+
+CPU: x86_64 (AVX, AVX2)
+RAM: 15.80 GiB

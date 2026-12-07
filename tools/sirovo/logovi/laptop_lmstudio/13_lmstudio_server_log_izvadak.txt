@@ -1,0 +1,32 @@
+[2026-12-06 22:07:11][DEBUG] 0.32.103.078 I cmn          init: llama threadpool init, n_threads = 3
+[2026-12-06 22:07:38][DEBUG] 0.59.124.952 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 8192, kv_unified = 'true'
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+[2026-12-06 22:18:59][DEBUG] 0.07.622.745 W resolve_fused_ops: layer 15 is assigned to device CPU but Flash Attention is assigned to device Vulkan0 (usually due to missing support)
+0.07.622.760 W resolve_fused_ops: Flash Attention not supported, set to disabled
+[2026-12-06 22:18:59][DEBUG] 0.07.725.005 I cmn          init: llama threadpool init, n_threads = 3
+[2026-12-06 22:19:00][DEBUG] 0.08.474.632 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 8192, kv_unified = 'true'
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-vulkan-avx2",
