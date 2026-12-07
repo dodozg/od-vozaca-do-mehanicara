@@ -224,14 +224,15 @@ L.close()
 md(z("""
 ## 3. llama-server b12110 na istom stroju
 
-Službeni paket za Linux (`LLAMA_TAR`, SHA256 se provjerava) i GGUF iz knjige s prikvačenog commita. Ollama se prije toga gasi da ne dijele procesor. Isto pitanje tri puta, uz `--reasoning off`.
+Službeni paket za Linux (`LLAMA_TAR`, SHA256 se provjerava; ako ne odgovara, ćelija staje) i GGUF iz knjige s prikvačenog commita. Ollama se prije toga gasi da ne dijele procesor. Isto pitanje tri puta, uz `--reasoning off`.
 """)),
 code(z(r"""
 %%bash
 cd /content/g10
 pkill -f "[o]llama" ; sleep 3
 curl -fsSL -o LLAMA_TAR GH_URL/ggml-org/llama.cpp/releases/download/b12110/LLAMA_TAR
-echo "LLAMA_SHA  LLAMA_TAR" | sha256sum -c - | tee logovi/09_llama.txt
+set -o pipefail   # bez ovoga tee sakrije grešku iz sha256sum
+echo "LLAMA_SHA  LLAMA_TAR" | sha256sum -c - | tee logovi/09_llama.txt || { echo "SHA256 paketa ne odgovara, prekidam" | tee -a logovi/09_llama.txt; exit 1; }
 mkdir -p llama && tar -xzf LLAMA_TAR -C llama
 SERVER=$(find llama -name llama-server -type f | head -1); echo "$SERVER" > server_put.txt
 "$SERVER" --version 2>&1 | tee -a logovi/09_llama.txt
@@ -242,7 +243,7 @@ t = time.time()
 put = hf_hub_download("GEMMA_REPO", "gemma-4-E2B-it-Q4_K_M.gguf", revision="GEMMA_REV", token=False, local_dir="gemma")
 print(f"GGUF preuzet za {time.time()-t:.0f} s:", put)
 PY
-echo "GEMMA_SHA  gemma/gemma-4-E2B-it-Q4_K_M.gguf" | sha256sum -c - | tee -a logovi/09_llama.txt
+echo "GEMMA_SHA  gemma/gemma-4-E2B-it-Q4_K_M.gguf" | sha256sum -c - | tee -a logovi/09_llama.txt || { echo "SHA256 GGUF-a ne odgovara, prekidam" | tee -a logovi/09_llama.txt; exit 1; }
 echo "### je li Ollamin blob ista datoteka kao GGUF iz knjige (isti SHA256 = isto ime bloba)?" | tee -a logovi/09_llama.txt
 B=$(find /root /usr/share/ollama -type d -name blobs -path "*ollama*" 2>/dev/null | head -1)
 ls -la "$B" | tee -a logovi/09_llama.txt
