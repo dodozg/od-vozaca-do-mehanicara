@@ -1,0 +1,17 @@
+### naredba: python3 -X utf8 skripte_vllm/l11_opterecenje.py /root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e logovi/05_server_opterecenje_NVFP4.txt logovi/opterecenje_NVFP4.csv
+
+### --parallel 1 []: total_slots=None, n_ctx po slotu=None
+  klijenata 1 zahtjeva 2 tokena 96: TTFT p50 5.11 s p95 5.11 s | latencija p50 5.41 s p95 5.41 s | po klijentu 160.88 tok/s | ukupno 16.8 tok/s | peak WS 7051 MB
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 4.96 s p95 4.96 s | latencija p50 5.27 s p95 5.27 s | po klijentu 156.3 tok/s | ukupno 68.54 tok/s | peak WS 7051 MB
+
+### --parallel 2 []: total_slots=None, n_ctx po slotu=None
+  klijenata 2 zahtjeva 4 tokena 192: TTFT p50 9.97 s p95 9.98 s | latencija p50 10.29 s p95 10.29 s | po klijentu 157.53 tok/s | ukupno 18.1 tok/s | peak WS 7527 MB
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 0.04 s p95 0.05 s | latencija p50 0.33 s p95 0.33 s | po klijentu 163.82 tok/s | ukupno 580.88 tok/s | peak WS 7527 MB
+
+### --parallel 4 []: total_slots=None, n_ctx po slotu=None
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 0.11 s p95 0.12 s | latencija p50 0.43 s p95 0.43 s | po klijentu 155.12 tok/s | ukupno 503.41 tok/s | peak WS 7605 MB
+  klijenata 8 zahtjeva 8 tokena 384: TTFT p50 0.06 s p95 0.06 s | latencija p50 0.35 s p95 0.35 s | po klijentu 162.41 tok/s | ukupno 1082.8 tok/s | peak WS 7605 MB
+
+### --parallel 4 ['--no-kv-unified']: total_slots=None, n_ctx po slotu=None
+  klijenata 4 zahtjeva 8 tokena 384: TTFT p50 0.11 s p95 0.11 s | latencija p50 0.41 s p95 0.42 s | po klijentu 157.88 tok/s | ukupno 511.21 tok/s | peak WS 5741 MB
+### 05_opterecenje_NVFP4: izlazni kod 0, trajanje 258 s, najveći VRAM (nvidia-smi -l 5) 73532 MiB

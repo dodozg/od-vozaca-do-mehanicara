@@ -1,0 +1,23 @@
+### datum (UTC)
+Mon Dec  7 08:13:34 AM UTC 2026
+
+### kartica
+name, memory.total [MiB], memory.used [MiB], driver_version, compute_cap
+NVIDIA A100-SXM4-80GB, 81920 MiB, 0 MiB, 580.82.07, 8.0
+compute_cap 8.0: nije Blackwell (izvorne FP4 jezgre nema; okvir u poglavlju 18 očekuje pad na W4A16 kroz Marlin)
+
+### procesor
+CPU(s):                                  12
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+
+### RAM (MB)
+               total        used        free      shared  buff/cache   available
+Mem:          171060        2600      166770           2        3250      168460
+Swap:              0           0           0
+
+### disk
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         236G   83M  236G   1% /
+
+### python
+Python 3.13.16

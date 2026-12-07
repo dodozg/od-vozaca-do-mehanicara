@@ -6,6 +6,15 @@ Broj izdanja upisuje se samo ovdje: naslovnica i objava uzimaju najgornji zapis.
 - **Ispravak** (`2026.11.1`, treći broj): ispravljene greške, a inačice i mjerenja ostaju isti. Datum stanja nasljeđuje se od prethodnog zapisa.
 - Novo izdanje u mjesecu koji već ima izdanje dobiva treći broj (`2026.12.1`) i vlastiti redak `Stanje alata i mjerenja`.
 
+## 2026.12.7
+
+Novo mjerenje: NVFP4 iz poglavlja 18 pokrenut kroz vLLM na kartici A100 u Google Colabu. Stanje alata i mjerenja: 7. 12. 2026. Alati: vLLM 0.33.0 (torch 2.14.0+cu130, FlashInfer 0.7.2.post1), model `nvidia/Qwen3-8B-NVFP4` (ModelOpt 0.35.0).
+
+- Poglavlje 18, „Zamka: model radi, a sporiji put je tih”: umjesto okvira „Nije pokrenuto” mjerenje na A100 (bez izvorne FP4 jezgre). vLLM bira `MarlinNvFp4LinearKernel` i ispisuje upozorenje `Your GPU does not have native support for FP4 computation…`; `grep` iz knjige hvata oba retka. Model sam uključuje FP8 KV cache (`kv_cache_quant_algo` u `hf_quant_config.json`). Prema BF16 na istoj kartici: 9 polja zlatnog skupa manje (120 prema 129 od 160), a po klijentu oko 160 prema 90 tokena u sekundi. Dva nova retka u „Kad zapne”.
+- `mjerenja.md`: dopuna „NVFP4 kroz vLLM na A100 (poglavlje 18)” od 7. 12. 2026.; logovi u `tools/sirovo/logovi/g11_colab_a100/`.
+- Nova Colab bilježnica `prilozi/vjezbe_gpu/g11_nvfp4_vllm.ipynb` (generator `tools/colab/napravi_g11.py`).
+- Izvorna FP4 jezgra (kartica Blackwell) i dalje nije viđena; okvira „Nije pokrenuto” u knjizi više nema.
+
 ## 2026.12.6
 
 Novo mjerenje: LM Studio na mjernom laptopu bez grafičke kartice te `trust_remote_code` i Ollama na procesoru u Google Colabu. Stanje alata i mjerenja: 7. 12. 2026. Alati: LM Studio 0.4.30 (motor llama.cpp `vulkan-avx2` 2.86.1), Ollama 0.40.21, transformers 5.22.1 i torch 2.14.1 (CPU), llama.cpp b12110.

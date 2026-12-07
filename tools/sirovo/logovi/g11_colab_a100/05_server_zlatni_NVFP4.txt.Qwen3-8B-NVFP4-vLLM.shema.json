@@ -1,0 +1,202 @@
+[
+[
+1,
+"{\n  \"uredaj\": \"perilica posuđa\",\n  \"kvar\": \"curi voda\",\n  \"dio\": \"grijač\",\n  \"hitnost\": \"visoka\"\n}",
+3
+],
+[
+2,
+"{\n  \"uredaj\": \"perilica rublja\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"motor\",\n  \"hitnost\": \"srednja\"\n}",
+2
+],
+[
+3,
+"{\n  \"uredaj\": \"zamrzivač\",\n  \"kvar\": \"ne hladi\",\n  \"dio\": \"kompresor\",\n  \"hitnost\": \"visoka\"\n}",
+3
+],
+[
+4,
+"{\n  \"uredaj\": \"sušilica rublja\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"grijač\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+5,
+"{\n  \"uredaj\": \"mikrovalna pećnica\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"magnetron\",\n  \"hitnost\": \"visoka\"\n}",
+3
+],
+[
+6,
+"{\n  \"uredaj\": \"bojler\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"termostat\",\n  \"hitnost\": \"visoka\"\n}",
+4
+],
+[
+7,
+"{\n  \"uredaj\": \"napa\",\n  \"kvar\": \"bučan rad\",\n  \"dio\": \"ventilator\",\n  \"hitnost\": \"niska\"\n}",
+4
+],
+[
+8,
+"{\n  \"uredaj\": \"zamrzivač\",\n  \"kvar\": \"ne hladi\",\n  \"dio\": \"termostat\",\n  \"hitnost\": \"visoka\"\n}",
+4
+],
+[
+9,
+"{\n  \"uredaj\": \"pećnica\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"visoka\"\n}",
+2
+],
+[
+10,
+"{\n  \"uredaj\": \"perilica posuđa\",\n  \"kvar\": \"ne puni vodu\",\n  \"dio\": \"elektronika\",\n  \"hitnost\": \"srednja\"\n}",
+3
+],
+[
+11,
+"{\n  \"uredaj\": \"perilica rublja\",\n  \"kvar\": \"ne centrifugira\",\n  \"dio\": \"motor\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+12,
+"{\n  \"uredaj\": \"hladnjak\",\n  \"kvar\": \"ne hladi\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"srednja\"\n}",
+1
+],
+[
+13,
+"{\n  \"uredaj\": \"pećnica\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"visoka\"\n}",
+2
+],
+[
+14,
+"{\n  \"uredaj\": \"sušilica rublja\",\n  \"kvar\": \"ne suši\",\n  \"dio\": \"remen\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+15,
+"{\n  \"uredaj\": \"perilica rublja\",\n  \"kvar\": \"ne centrifugira\",\n  \"dio\": \"remen\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+16,
+"{\n  \"uredaj\": \"bojler\",\n  \"kvar\": \"curi voda\",\n  \"dio\": \"brtva\",\n  \"hitnost\": \"visoka\"\n}",
+4
+],
+[
+17,
+"{\n  \"uredaj\": \"zamrzivač\",\n  \"kvar\": \"bučan rad\",\n  \"dio\": \"kompresor\",\n  \"hitnost\": \"niska\"\n}",
+4
+],
+[
+18,
+"{\n  \"uredaj\": \"mikrovalna pećnica\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+19,
+"{\n  \"uredaj\": \"pećnica\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"grijač\",\n  \"hitnost\": \"visoka\"\n}",
+3
+],
+[
+20,
+"{\n  \"uredaj\": \"zamrzivač\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"elektronika\",\n  \"hitnost\": \"niska\"\n}",
+2
+],
+[
+21,
+"{\n  \"uredaj\": \"perilica rublja\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"srednja\"\n}",
+3
+],
+[
+22,
+"{\n  \"uredaj\": \"napa\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+23,
+"{\n  \"uredaj\": \"sušilica rublja\",\n  \"kvar\": \"ne suši\",\n  \"dio\": \"senzor\",\n  \"hitnost\": \"visoka\"\n}",
+3
+],
+[
+24,
+"{\n  \"uredaj\": \"perilica posuđa\",\n  \"kvar\": \"ne puni vodu\",\n  \"dio\": \"pumpa\",\n  \"hitnost\": \"visoka\"\n}",
+2
+],
+[
+25,
+"{\n  \"uredaj\": \"zamrzivač\",\n  \"kvar\": \"curi voda\",\n  \"dio\": \"brtva\",\n  \"hitnost\": \"srednja\"\n}",
+4
+],
+[
+26,
+"{\n  \"uredaj\": \"hladnjak\",\n  \"kvar\": \"ne hladi\",\n  \"dio\": \"ventilator\",\n  \"hitnost\": \"srednja\"\n}",
+2
+],
+[
+27,
+"{\n  \"uredaj\": \"pećnica\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"visoka\"\n}",
+2
+],
+[
+28,
+"{\n  \"uredaj\": \"perilica rublja\",\n  \"kvar\": \"ne puni vodu\",\n  \"dio\": \"ventil\",\n  \"hitnost\": \"visoka\"\n}",
+4
+],
+[
+29,
+"{\n  \"uredaj\": \"bojler\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+30,
+"{\n  \"uredaj\": \"hladnjak\",\n  \"kvar\": \"ne hladi\",\n  \"dio\": \"termostat\",\n  \"hitnost\": \"visoka\"\n}",
+4
+],
+[
+31,
+"{\n  \"uredaj\": \"mikrovalna pećnica\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"niska\"\n}",
+2
+],
+[
+32,
+"{\n  \"uredaj\": \"perilica rublja\",\n  \"kvar\": \"curi voda\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"srednja\"\n}",
+3
+],
+[
+33,
+"{\n  \"uredaj\": \"sušilica rublja\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"visoka\"\n}",
+3
+],
+[
+34,
+"{\n  \"uredaj\": \"napa\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"elektronika\",\n  \"hitnost\": \"niska\"\n}",
+3
+],
+[
+35,
+"{\n  \"uredaj\": \"napa\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"motor\",\n  \"hitnost\": \"srednja\"\n}",
+3
+],
+[
+36,
+"{\n  \"uredaj\": \"zamrzivač\",\n  \"kvar\": \"ne hladi\",\n  \"dio\": \"kompresor\",\n  \"hitnost\": \"visoka\"\n}",
+4
+],
+[
+37,
+"{\n  \"uredaj\": \"pećnica\",\n  \"kvar\": \"ne pali se\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"srednja\"\n}",
+1
+],
+[
+38,
+"{\n  \"uredaj\": \"perilica rublja\",\n  \"kvar\": \"ne centrifugira\",\n  \"dio\": \"nepoznato\",\n  \"hitnost\": \"srednja\"\n}",
+4
+],
+[
+39,
+"{\n  \"uredaj\": \"sušilica rublja\",\n  \"kvar\": \"bučan rad\",\n  \"dio\": \"ventilator\",\n  \"hitnost\": \"niska\"\n}",
+4
+],
+[
+40,
+"{\n  \"uredaj\": \"bojler\",\n  \"kvar\": \"ne grije\",\n  \"dio\": \"grijač\",\n  \"hitnost\": \"visoka\"\n}",
+4
+]
+]

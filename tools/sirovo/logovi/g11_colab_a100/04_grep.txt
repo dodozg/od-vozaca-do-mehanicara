@@ -1,0 +1,208 @@
+### grep -iE "warn|fallback|marlin|backend" vllm.log
+(EngineCore pid=2017) INFO 12-07 08:17:08 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models-
+(EngineCore pid=2017) INFO 12-07 08:17:09 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_87ba91a8cb1d4100b75d4d3a974a1c5d backend=nccl
+(EngineCore pid=2017) INFO 12-07 08:17:10 [__init__.py:1303] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(EngineCore pid=2017) INFO 12-07 08:17:11 [cuda.py:508] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.0.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.0.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.1.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.1.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.10.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.10.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.11.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.11.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.12.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.12.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.13.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.13.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.14.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.14.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.15.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.15.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.16.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.16.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.17.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.17.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.18.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.18.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.19.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.19.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.2.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.2.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.20.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.20.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.21.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.21.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.22.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.22.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.23.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.23.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.24.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.24.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.25.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.25.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.26.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.26.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.27.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.27.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.28.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.28.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.29.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.29.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.3.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.3.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.30.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.30.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.31.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.31.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.32.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.32.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.33.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.33.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.34.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.34.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.4.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.4.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.5.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.5.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.6.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.6.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.7.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.7.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.8.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.8.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.9.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.9.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [utils.py:333] Attempted to load weight layers.35.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [utils.py:333] Attempted to load weight layers.35.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [kv_cache.py:148] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for FP8 Attention backends (flash-attn or flashinfer).
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [kv_cache.py:165] Using KV cache scaling factor 1.0 for fp8_e4m3. If this is unintended, verify that k/v_scale scaling factors are properly set in the checkpoint.
+(EngineCore pid=2017) INFO 12-07 08:17:34 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/a0b86d759b/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=2017) INFO 12-07 08:17:34 [backends.py:1187] [backbone] Dynamo bytecode transform time: 15.46 s
+(EngineCore pid=2017) INFO 12-07 08:17:49 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 14.02 s
+(EngineCore pid=2017) INFO 12-07 08:17:56 [backends.py:948] collected artifacts: 37 entries, 3 artifacts, 5899935 bytes total
+(EngineCore pid=2017) INFO 12-07 08:19:46 [flashinfer.py:1106] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=flashinfer-native, kv_cache_dtype=torch.float8_e4m3fn, arch=sm80
+(EngineCore pid=2017) INFO 12-07 08:20:55 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(APIServer pid=1744) WARNING 12-07 08:20:58 [model.py:1907] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+
+### grep -iE "warn|fallback|marlin|backend|selected" vllm.log
+(EngineCore pid=2017) INFO 12-07 08:17:08 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models-
+(EngineCore pid=2017) INFO 12-07 08:17:09 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_87ba91a8cb1d4100b75d4d3a974a1c5d backend=nccl
+(EngineCore pid=2017) INFO 12-07 08:17:10 [__init__.py:1303] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(EngineCore pid=2017) INFO 12-07 08:17:11 [cuda.py:508] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.0.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.0.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.1.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.1.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.10.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.10.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.11.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.11.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.12.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.12.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.13.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.13.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.14.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.14.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.15.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.15.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.16.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.16.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.17.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.17.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.18.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.18.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.19.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.19.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.2.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:12 [utils.py:333] Attempted to load weight layers.2.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.20.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.20.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.21.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.21.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.22.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.22.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.23.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.23.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.24.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.24.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.25.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.25.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.26.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.26.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.27.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.27.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.28.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.28.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.29.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.29.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.3.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.3.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.30.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.30.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.31.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.31.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.32.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.32.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.33.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.33.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.34.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.34.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.4.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.4.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.5.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.5.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.6.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.6.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.7.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.7.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.8.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.8.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.9.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:13 [utils.py:333] Attempted to load weight layers.9.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [utils.py:333] Attempted to load weight layers.35.self_attn.attn.k_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [utils.py:333] Attempted to load weight layers.35.self_attn.attn.v_scale with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [kv_cache.py:148] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for FP8 Attention backends (flash-attn or flashinfer).
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [kv_cache.py:165] Using KV cache scaling factor 1.0 for fp8_e4m3. If this is unintended, verify that k/v_scale scaling factors are properly set in the checkpoint.
+(EngineCore pid=2017) INFO 12-07 08:17:34 [backends.py:1125] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/a0b86d759b/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=2017) INFO 12-07 08:17:34 [backends.py:1187] [backbone] Dynamo bytecode transform time: 15.46 s
+(EngineCore pid=2017) INFO 12-07 08:17:49 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 14.02 s
+(EngineCore pid=2017) INFO 12-07 08:17:56 [backends.py:948] collected artifacts: 37 entries, 3 artifacts, 5899935 bytes total
+(EngineCore pid=2017) INFO 12-07 08:19:46 [flashinfer.py:1106] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=flashinfer-native, kv_cache_dtype=torch.float8_e4m3fn, arch=sm80
+(EngineCore pid=2017) INFO 12-07 08:20:55 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(APIServer pid=1744) WARNING 12-07 08:20:58 [model.py:1907] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+
+### retci o FP4 jezgrama
+(APIServer pid=1744) INFO 12-07 08:16:39 [startup.py:38]   █▄█▀ █     █     █     █  model   /root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e
+(APIServer pid=1744) INFO 12-07 08:16:39 [startup.py:96] non-default args: {'model_tag': '/root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e', 'host': '127.0.0.1', 'model': '/root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapsh
+(APIServer pid=1744) INFO 12-07 08:16:53 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=2017) INFO 12-07 08:17:08 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models-
+(EngineCore pid=2017) INFO 12-07 08:17:10 [__init__.py:1303] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(EngineCore pid=2017) INFO 12-07 08:17:11 [cuda.py:508] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [kv_cache.py:148] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for FP8 Attention backends (flash-attn or flashinfer).
+(EngineCore pid=2017) INFO 12-07 08:17:16 [topk_topp_sampler.py:149] Using FlashInfer for top-p & top-k sampling.
+2026-12-07 08:17:58,882 - INFO - core.py:594 - flashinfer.jit: Building JIT module sampling; this can take several minutes on first use.
+(EngineCore pid=2017) INFO 12-07 08:19:46 [flashinfer.py:1106] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=flashinfer-native, kv_cache_dtype=torch.float8_e4m3fn, arch=sm80
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]2026-12-07 08:19:46,780 - INFO - core.py:594 - flashinfer.jit: Building JIT module batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_lo
+(EngineCore pid=2017) INFO 12-07 08:20:44 [kernel_warmup.py:179] JIT kernel warmup starting.
+(EngineCore pid=2017) INFO 12-07 08:20:44 [kernel_warmup.py:192] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=2017) INFO 12-07 08:20:44 [kernel_warmup.py:295] Warming up FlashInfer attention.
+(EngineCore pid=2017) INFO 12-07 08:20:55 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=2017) INFO 12-07 08:20:57 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+
+### KV cache
+(APIServer pid=1744) INFO 12-07 08:16:53 [cache.py:484] Using fp8_e4m3 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(EngineCore pid=2017) INFO 12-07 08:17:08 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e', speculative_config=None, tokenizer='/root/.cache/huggingface/hub/models-
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [kv_cache.py:148] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for FP8 Attention backends (flash-attn or flashinfer).
+(EngineCore pid=2017) WARNING 12-07 08:17:14 [kv_cache.py:165] Using KV cache scaling factor 1.0 for fp8_e4m3. If this is unintended, verify that k/v_scale scaling factors are properly set in the checkpoint.
+(EngineCore pid=2017) INFO 12-07 08:17:16 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=2017) INFO 12-07 08:19:46 [flashinfer.py:1106] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=flashinfer-native, kv_cache_dtype=torch.float8_e4m3fn, arch=sm80
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]2026-12-07 08:19:46,780 - INFO - core.py:594 - flashinfer.jit: Building JIT module batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_lo
+(EngineCore pid=2017) INFO 12-07 08:20:44 [gpu_worker.py:772] Available KV cache memory: 64.68 GiB
+(EngineCore pid=2017) INFO 12-07 08:20:44 [gpu_worker.py:787] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9096 without CUDA graph memory profiling. To maintain the same effective KV cache size
+(EngineCore pid=2017) INFO 12-07 08:20:44 [kv_cache_utils.py:1147] GPU KV cache size: 941,952 tokens, Maximum concurrency for 40,960 tokens per request: 23.00x
+(EngineCore pid=2017) INFO 12-07 08:20:54 [gpu_worker.py:1066] Free memory on device (78.72/79.25 GiB) on startup. Desired GPU memory utilization is (0.92, 72.91 GiB). Actual usage is 6.23 GiB for consumed memory (weights + non-torch), 2.0 GiB for peak activation, and 0.52 GiB for CUDAGraph memory. 
+(EngineCore pid=2017) INFO 12-07 08:20:56 [core.py:405] init engine (profile, create kv cache, warmup model) took 220.04 s (compilation: 38.09 s)

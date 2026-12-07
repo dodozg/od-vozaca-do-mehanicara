@@ -2233,3 +2233,49 @@ Instalacija: `curl -fsSL https://ollama.com/install.sh` (sha256 skripte zapisan 
 Zašto je prvi zahtjev bez polja `think` dao drugačiji ishod od druga dva uz istu temperaturu i `seed`, log ne kaže. Prolaz 2 bio je sporiji u svim koracima (uzrok nije u logu).
 
 Usporedba na istom stroju: `llama-server` b12110 (`llama-b12110-bin-ubuntu-x64.tar.gz`, SHA256 OK, `--version` build 12110, commit cd959bae9), naš GGUF (`hf_hub_download`, commit `0314792`, SHA256 OK), `--port 8090 --reasoning off`, `n_threads = 1`, 4 mjesta, `n_ctx_slot = 131072`. Spreman za 14.0 s / 7.0 s; tri zahtjeva po 5 tokena, „Dobar dan!”, 2.8 / 1.5 / 2.0 s i 2.8 / 2.6 / 2.2 s (`09_llama.txt`, `10_llama_server.txt`, `10_llama_server_log.txt`). Odgovor od 5 tokena nije dovoljan za usporedbu brzine generiranja s Ollamom.
+
+## Dopuna (7. 12. 2026.): NVFP4 kroz vLLM na A100 (poglavlje 18)
+
+**Status: IZVEDENO, u drugom obliku.** Bilježnica `prilozi/vjezbe_gpu/g11_nvfp4_vllm.ipynb` (generator `tools/colab/napravi_g11.py`), Google Colab, 7. 12. 2026. od 08:13 UTC. Runtime je dobio `NVIDIA A100-SXM4-80GB` (81920 MiB, upravljački program 580.82.07, `compute_cap` 8.0), 12 vCPU, 171060 MB RAM-a. Kartica nije Blackwell, pa je izmjeren put bez izvorne FP4 jezgre. Logovi: `tools/sirovo/logovi/g11_colab_a100/` (puni `vllm serve --help` izostavljen; izvadak u `02_pomoc.txt`).
+
+Okruženje (`02_inacice.txt`): vllm 0.33.0, torch 2.14.0+cu130, transformers 5.20.2, flashinfer 0.7.2.post1, huggingface_hub 2.6.0. Modeli bez tokena: `nvidia/Qwen3-8B-NVFP4` @ `ccd10a893cbca613259517c3efe08e151ddf2b8e` (`hf_quant_config.json`: ModelOpt 0.35.0, `quant_algo` NVFP4, `kv_cache_quant_algo` FP8, `group_size` 16, `lm_head` izuzet) i `Qwen/Qwen3-8B` @ `b968826d9c46dd6066d109eabc6255188de91218` (`03_modeli.txt`). Podaci i skripte sa SHA256 OK (`03_podaci.txt`).
+
+### Naredba iz poglavlja 18
+
+`vllm serve <mapa modela> --quantization modelopt_fp4 --host 127.0.0.1 --port 8000 2>&1 | tee vllm.log` (`04_naredba.sh`); spremna nakon 270 s, uključujući prevođenje FlashInfer jezgri pri prvom pokretanju (`00_nalazi.txt`).
+
+| Stavka | Vrijednost | Izvor |
+|---|---|---|
+| Jezgra | `Using MarlinNvFp4LinearKernel for NVFP4 GEMM` | `04_vllm.log`, `04_grep.txt` |
+| Upozorenje | `WARNING [marlin.py:34] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.` | `04_vllm.log` |
+| KV cache | `Using fp8_e4m3 data type to store kv cache …` bez zastavice; `Using KV cache scaling factor 1.0 for fp8_e4m3`; `kv_cache_dtype=torch.float8_e4m3fn, arch=sm80` | `04_grep.txt` |
+| Memorija | težine i ostalo 6.23 GiB, KV cache 64.68 GiB, 941952 tokena (40960 po zahtjevu, 23.00x); `nvidia-smi` u mirovanju 74478 od 81920 MiB | `04_grep.txt`, `04_zahtjevi.txt` |
+| `grep -iE "warn\|fallback\|marlin\|backend"` | nalazi oba retka (riječ `marlin`) | `04_grep.txt` |
+| `grep` sa `selected` | redak o jezgri počinje s `Using`, pa ga `selected` ne hvata | `04_grep.txt` |
+| Dva zahtjeva (`max_tokens` 60, temperatura 0, bez razmišljanja) | „Pozdrav!” (6 tokena, 0.09 s); perilica: Drum, Motor, Control Panel (55 tokena, 0.38 s) | `04_zahtjevi.txt` |
+| `vllm serve --help` | `--quantization` ne nabraja vrijednosti (`modelopt_fp4` 0 redaka); `--linear-backend` nudi među ostalima `marlin`, `cutlass`, `flashinfer_cutlass`, `flashinfer_cutedsl` | `02_pomoc.txt` |
+
+### Zlatni skup i test opterećenja (ista kartica)
+
+`l8_tocnost.py` i `l11_opterecenje.py` doslovno, kroz zamjenski `posluzitelj.py` iz g67 (`--max-model-len 8192 --gpu-memory-utilization 0.90`; za NVFP4 i `--quantization modelopt_fp4`). „Model loading took 6.01 GiB” (NVFP4) i „15.27 GiB” (BF16); KV cache 918864 i 395008 tokena (`05_server_zlatni_*.txt`).
+
+| Model | Način | Valjan JSON | Točnost po polju | uredaj | kvar | dio | hitnost | Cijelih | p95 |
+|---|---|---|---|---|---|---|---|---|---|
+| NVFP4 | shema | 40/40 | 0.750 | 36 | 29 | 27 | 28 | 12/40 | 0.3 s |
+| NVFP4 | prompt | 40/40 | 0.719 | 35 | 28 | 24 | 28 | 10/40 | 0.3 s |
+| BF16 | shema | 40/40 | 0.806 | 36 | 33 | 34 | 26 | 17/40 | 0.6 s |
+| BF16 | prompt | 39/40 | 0.744 | 35 | 28 | 30 | 26 | 14/40 | 0.6 s |
+
+Izvor: `tocnost_zlatni.csv`, `05_zlatni_*.txt`. NVFP4 uključuje i FP8 KV cache iz konfiguracije modela; udio težina i udio KV cachea ovdje nisu razdvojeni.
+
+| `--parallel` (vLLM ga ne koristi) | Klijenata | NVFP4: TTFT p50 / po klijentu / ukupno | BF16: TTFT p50 / po klijentu / ukupno |
+|---|---|---|---|
+| 1 | 1 | 5.11 s / 160.88 / 16.8 tok/s | 0.07 s / 89.45 / 83.67 tok/s |
+| 1 | 4 | 4.96 s / 156.3 / 68.54 | 0.04 s / 89.82 / 339.07 |
+| 2 | 2 | 9.97 s / 157.53 / 18.1 | 0.09 s / 90.41 / 164.21 |
+| 2 | 4 | 0.04 s / 163.82 / 580.88 | 0.04 s / 89.61 / 340.06 |
+| 4 | 4 | 0.11 s / 155.12 / 503.41 | 0.1 s / 89.51 / 320.56 |
+| 4 | 8 | 0.06 s / 162.41 / 1082.8 | 0.06 s / 89.12 / 655.13 |
+| 4, `--no-kv-unified` | 4 | 0.11 s / 157.88 / 511.21 | 0.11 s / 89.58 / 319.81 |
+
+Izvor: `opterecenje_NVFP4.csv`, `opterecenje_BF16.csv`, `05_opterecenje_*.txt`. 48 tokena po zahtjevu. Svaki redak `--parallel` novo je pokretanje vLLM-a (učitavanje 56 do 60 s NVFP4, 55 s BF16). Dugi TTFT u prva dva pokretanja NVFP4 nije objašnjen u logu: oba modela imaju po 8 upozorenja `Triton kernel JIT compilation during inference` (`_topk_topp_kernel`, `_gumbel_sample_kernel`), a BF16 nema kašnjenje. Omjer ukupne brzine uz 8 klijenata 1082.8 / 655.13 = 1.65 (izračun).

@@ -1,0 +1,17 @@
+### naredba: python3 -X utf8 skripte_vllm/l8_tocnost.py /root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e Qwen3-8B-NVFP4-vLLM podaci logovi/05_server_zlatni_NVFP4.txt logovi/tocnost_zlatni.csv --no-rea --port 8095 --ispis 3
+### Qwen3-8B-NVFP4-vLLM: ucitavanje 98.1 s
+
+== Qwen3-8B-NVFP4-vLLM / shema: n=40 valjan JSON 40/40  tocnost po polju 75.0 %  cijeli zapisnik 12/40
+   po polju: {'uredaj': '36/40', 'kvar': '29/40', 'dio': '27/40', 'hitnost': '28/40'}
+   latencija p50 0.3 s, p95 0.3 s, ukupno 12 s, generiranje medijan nan tok/s, peak WS 7804 MB
+   primjer 1 3/4 '{\n  "uredaj": "perilica posuđa",\n  "kvar": "curi voda",\n  "dio": "grijač",\n  "hitnost": "visoka"\n}'
+   primjer 2 2/4 '{\n  "uredaj": "perilica rublja",\n  "kvar": "ne pali se",\n  "dio": "motor",\n  "hitnost": "srednja"\n}'
+   primjer 3 3/4 '{\n  "uredaj": "zamrzivač",\n  "kvar": "ne hladi",\n  "dio": "kompresor",\n  "hitnost": "visoka"\n}'
+
+== Qwen3-8B-NVFP4-vLLM / prompt: n=40 valjan JSON 40/40  tocnost po polju 71.9 %  cijeli zapisnik 10/40
+   po polju: {'uredaj': '35/40', 'kvar': '28/40', 'dio': '24/40', 'hitnost': '28/40'}
+   latencija p50 0.3 s, p95 0.3 s, ukupno 11 s, generiranje medijan nan tok/s, peak WS 7804 MB
+   primjer 1 3/4 '{\n  "uredaj": "perilica posuđa",\n  "kvar": "curi voda",\n  "dio": "guma",\n  "hitnost": "visoka"\n}'
+   primjer 2 1/4 '{\n  "uredaj": "vešmašina",\n  "kvar": "ne pali se",\n  "dio": "motorčić pumpe",\n  "hitnost": "srednja"\n}'
+   primjer 3 3/4 '{\n  "uredaj": "zamrzivač",\n  "kvar": "ne hladi",\n  "dio": "kompresor",\n  "hitnost": "visoka"\n}'
+### 05_zlatni_NVFP4: izlazni kod 0, trajanje 123 s, najveći VRAM (nvidia-smi -l 5) 72848 MiB

@@ -1,0 +1,15 @@
+### nvidia-smi dok poslužitelj miruje
+memory.used [MiB], memory.total [MiB]
+74478 MiB, 81920 MiB
+
+### pitanje: Pozdravi me jednom rečenicom na hrvatskom.
+0.09 s | usage {'prompt_tokens': 29, 'total_tokens': 35, 'completion_tokens': 6, 'prompt_tokens_details': None, 'completion_tokens_details': None}
+odgovor: Pozdrav!
+
+### pitanje: Name three parts of a washing machine.
+0.38 s | usage {'prompt_tokens': 20, 'total_tokens': 75, 'completion_tokens': 55, 'prompt_tokens_details': None, 'completion_tokens_details': None}
+odgovor: Three parts of a washing machine are:
+
+1. **Drum** – The rotating compartment where clothes are washed.
+2. **Motor** – Powers the drum's rotation and other functions.
+3. **Control Panel** – Allows users to select wash cycles and settings.
