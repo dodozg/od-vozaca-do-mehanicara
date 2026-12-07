@@ -1,0 +1,1 @@
+transformers 5.22.1 | torch 2.14.1+cpu | huggingface_hub 1.33.0

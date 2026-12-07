@@ -8,10 +8,14 @@ Broj izdanja upisuje se samo ovdje: naslovnica i objava uzimaju najgornji zapis.
 
 ## 2026.12.6
 
-Novo mjerenje: LM Studio na mjernom laptopu bez grafičke kartice. Stanje alata i mjerenja: 6. 12. 2026. Alati: LM Studio 0.4.30 (motor llama.cpp `vulkan-avx2` 2.86.1), llama.cpp b12110.
+Novo mjerenje: LM Studio na mjernom laptopu bez grafičke kartice te `trust_remote_code` i Ollama na procesoru u Google Colabu. Stanje alata i mjerenja: 7. 12. 2026. Alati: LM Studio 0.4.30 (motor llama.cpp `vulkan-avx2` 2.86.1), Ollama 0.40.21, transformers 5.22.1 i torch 2.14.1 (CPU), llama.cpp b12110.
 
-- Poglavlje 2: LM Studio pokrenut i izmjeren s našom datotekom Gemma 4 E2B Q4_K_M. Po zadanom model razmišlja (oko 56 s za „Dobar dan!”); isključuje ga samo polje `"reasoning_effort": "none"` (3,8 s), a `chat_template_kwargs` i `"reasoning": "off"` ne. Integrirana grafika Intel UHD (Vulkan) sporija je od samog procesora (4,1 prema 5,5 tokena u sekundi), a `llama-server` iste večeri daje 7,1. Ollama je i dalje nepokrenuta.
-- `mjerenja.md`: dopuna „LM Studio na laptopu (poglavlje 2)” od 6. 12. 2026.; sirovi logovi i skripta `lms_mjeri.py` u `tools/sirovo/logovi/laptop_lmstudio/`.
+- Poglavlje 2: LM Studio pokrenut i izmjeren s našom datotekom Gemma 4 E2B Q4_K_M. Po zadanom model razmišlja (oko 56 s za „Dobar dan!”); isključuje ga samo polje `"reasoning_effort": "none"` (3,8 s), a `chat_template_kwargs` i `"reasoning": "off"` ne. Integrirana grafika Intel UHD (Vulkan) sporija je od samog procesora (4,1 prema 5,5 tokena u sekundi), a `llama-server` iste večeri daje 7,1.
+- Poglavlje 2, Ollama: pokrenuta u Colabu na procesoru (ne na laptopu). Oznaka `gemma4:e2b` nije naša datoteka (3,50 GB prema 3,11 GB, uz projektor za slike i pomoćni model); Ollama iznutra pokreće `llama-server` s kontekstom 4096 i spekulativnim dekodiranjem. Po zadanom razmišlja (70 do 101 s), a `"think": false` daje „Dobar dan!” za 3 do 5 s.
+- Poglavlje 10, `trust_remote_code`: umjesto okvira „Nije pokrenuto” mjerenje s `LiquidAI/LFM3-1.7B` (prikvačen commit). Bez argumenta `ValueError`, s argumentom model se učitava, a kod je kopiran u `~/.cache/huggingface/modules/transformers_modules/` pod hashem commita; pretraga uzoraka u tri `.py` datoteke nije našla ništa, što ne dokazuje sigurnost.
+- `mjerenja.md`: dopune „LM Studio na laptopu (poglavlje 2)” od 6. 12. i „`trust_remote_code` i Ollama na Colab CPU-u (poglavlja 10 i 2)” od 7. 12. 2026.; sirovi logovi i skripta `lms_mjeri.py` u `tools/sirovo/logovi/laptop_lmstudio/`, logovi dvaju prolaza u `tools/sirovo/logovi/g10_colab_cpu/`.
+- Nova Colab bilježnica `prilozi/vjezbe_gpu/g10_cpu_remote_code_ollama.ipynb` (generator `tools/colab/napravi_g10.py`), za runtime bez kartice.
+- Neprovjeren ostaje jedan okvir „Nije pokrenuto”: NVFP4 (traži karticu Blackwell).
 
 ## 2026.12.5
 

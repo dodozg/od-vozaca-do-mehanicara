@@ -2190,3 +2190,46 @@ Napomene:
 - Uz `--gpu off` runtime je i dalje Vulkan: log ima `layer 15 is assigned to device CPU but Flash Attention is assigned to device Vulkan0`.
 - `llama-server` je te večeri dao 7.11 tok/s, a u L1 na istom laptopu 11.09 (`l1_server2.txt`). Stroj je bio sporiji (uzrok nije u logu), pa se brojevi iz ove dopune uspoređuju samo međusobno.
 - Model je ostao u `%USERPROFILE%\.lmstudio\models` (kopija od 3.1 GB).
+
+## Dopuna (7. 12. 2026.): `trust_remote_code` i Ollama na Colab CPU-u (poglavlja 10 i 2)
+
+**Status: IZVEDENO, u drugom obliku.** Bilježnica `prilozi/vjezbe_gpu/g10_cpu_remote_code_ollama.ipynb` (generator `tools/colab/napravi_g10.py`) pokrenuta je dvaput u Google Colabu na runtimeu bez kartice. Prvi prolaz bio je 6. 12. 2026. od 20:55 UTC, drugi 7. 12. 2026. od 04:41 UTC. Stroj: Intel Xeon @ 2.20GHz, 2 vCPU (1 jezgra s 2 dretve), 12975 MB RAM-a, bez `nvidia-smi`, Python 3.13.18. Tuđi kod (`trust_remote_code`) namjerno nije pokretan na mjernom laptopu. Logovi oba prolaza: `tools/sirovo/logovi/g10_colab_cpu/prolaz1_2026-12-06/` i `prolaz2_2026-12-07/` (bez animacija preuzimanja).
+
+### `trust_remote_code` (poglavlje 10)
+
+transformers 5.22.1, torch 2.14.1+cpu, huggingface_hub 1.33.0 (`01_pip.txt`). Model `LiquidAI/LFM3-1.7B`; `main` je oba dana bio na prikvačenom commitu `f382538cba9c99c6706a608e91c567c7b530b751` (`02_citanje_koda.txt`).
+
+| Korak | Rezultat (prolaz 1 / prolaz 2) | Izvor |
+|---|---|---|
+| Preuzimanje bez težina (`*.py`, `*.json`, `LICENSE`) | 1.8 s / 2.5 s; `configuration_lfm3.py` 132 retka, `lfm3_conv.py` 202, `modeling_lfm3.py` 881 | `02_citanje_koda.txt` |
+| Pretraga uzoraka (mreža, procesi, `eval`/`exec`, kodirani nizovi, pisanje datoteka) | 0 pogodaka u sve tri datoteke; uvozi samo `transformers`, `torch`, `triton`, `huggingface_hub.dataclasses` i vlastite module | `02_citanje_koda.txt` |
+| `auto_map` | `AutoConfig`, `AutoModel`, `AutoModelForCausalLM` na datoteke istog repozitorija; drugog repozitorija nema; `model_type 'lfm3'` ugrađeni Transformers ne poznaje | `02_citanje_koda.txt` |
+| Učitavanje bez `trust_remote_code` (podproces, `stdin` zatvoren) | izlazni kod 1, `ValueError: The repository LiquidAI/LFM3-1.7B contains custom code which must be executed to correctly load the model. … Please pass the argument trust_remote_code=True` | `03_ucitavanje.txt` |
+| Učitavanje s `trust_remote_code=True, revision=<commit>` | učitano za 64.8 s / 76.9 s (s preuzimanjem težina); klasa `transformers_modules.LiquidAI.LFM3_hyphen_1_dot_7B.f382538….modeling_lfm3.Lfm3ForCausalLM`, BF16, 1728801536 parametara | `03_ucitavanje.txt` |
+| Kamo je kod kopiran | `/root/.cache/huggingface/modules/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/<commit>/` (tri `.py` i `__init__.py`) | `03_ucitavanje.txt` |
+| Generiranje, 40 tokena, `do_sample=False`, `torch.get_num_threads()` = 1 | 51.1 s / 55.7 s (0.78 / 0.72 tok/s); oba puta isti početak razmišljanja na engleskom: „The user says: "Pozdravi me jednom rečenom na hrvatskom." That's Croatian for …” | `03_ucitavanje.txt` |
+| Vrh RSS-a | 4023 / 4024 MB | `03_ucitavanje.txt` |
+
+Pretraga uzoraka je regularni izraz, ne analiza koda: 0 pogodaka ne dokazuje da je kod siguran.
+
+### Ollama (poglavlje 2)
+
+Instalacija: `curl -fsSL https://ollama.com/install.sh` (sha256 skripte zapisan u `04_instalacija.txt`), izlazni kod 0, upozorenja `systemd is not running` i `No NVIDIA/AMD GPU detected. Ollama will run in CPU-only mode`; `ollama serve` pokrenut s `nohup`. Inačica 0.40.21 (`/api/version`).
+
+| Stavka | Prolaz 1 | Prolaz 2 | Izvor |
+|---|---|---|---|
+| `ollama pull gemma4:e2b` | 57.8 s | 58.4 s | `06_model.txt` |
+| `ollama show` | Q4_K_M, 4.6B, kontekst 131072; mogućnosti completion, vision, audio, tools, thinking (zadano true); temperature 1, top_k 64, top_p 0.95, draft_num_predict 3 | isto | `06_model.txt` |
+| Blobovi | model 3502493472 B (`sha256-6dd7ac24…`), projektor 986833664 B, pomoćni model 97817696 B | isto | `06_model.txt`, `09_llama.txt` |
+| Je li to GGUF iz knjige? | **ne**: bloba `sha256-740185b2…` (naš `gemma-4-E2B-it-Q4_K_M.gguf`, 3106738272 B) nema | isto | `09_llama.txt` |
+| Ollamin `llama-server` | `-c 4096 -np 1 --mmproj … --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-model … -b 512 -ub 512`; `n_threads = 1 (n_threads_batch = 1) / 2` | isto | `05_ollama_serve.txt` |
+| `ollama run gemma4:e2b "Pozdravi me jednom rečenicom na hrvatskom." --verbose` | ukupno 82.9 s, učitavanje 20.7 s, 211 tokena, 3.45 tok/s | ukupno 100.6 s, učitavanje 20.9 s, 217 tokena, 2.76 tok/s | `07_ollama_run.txt` |
+| Odgovor `ollama run` | razmišljanje na engleskom („Thinking Process: …”), zatim „Dobar dan! Nadam se da ste dobro.” | isto | `07_ollama_run.txt` |
+| `/api/chat`, `"think": false` (temperatura 0, `seed` 1, `num_predict` 256) | 5 tokena, 4.3 / 2.9 / 2.9 s, „Dobar dan!” | 5 tokena, 5.1 / 3.5 / 3.3 s | `08_ollama_api.txt` |
+| `/api/chat` bez polja `think` | 256 tokena i prazan odgovor (906 znakova razmišljanja, 83.7 s), zatim 2 × 225 tokena (771 znak) i „Dobar dan!”, 70.1 i 72.0 s; 3.09 do 3.23 tok/s | isto ponašanje; 94.5, 79.3 i 80.2 s; 2.74 do 2.86 tok/s | `08_ollama_api.txt` |
+| `/v1/chat/completions` | HTTP 200, 70.8 s, `content` „Dobar dan!” uz polje `reasoning` | HTTP 200, 83.2 s, isto | `08_ollama_api.txt` |
+| Prihvaćenost spekulativnih tokena (dugi odgovori) | 0.49, 0.40, 0.43 | 0.41, 0.40, 0.43 | `05_ollama_serve.txt` (`draft acceptance`) |
+
+Zašto je prvi zahtjev bez polja `think` dao drugačiji ishod od druga dva uz istu temperaturu i `seed`, log ne kaže. Prolaz 2 bio je sporiji u svim koracima (uzrok nije u logu).
+
+Usporedba na istom stroju: `llama-server` b12110 (`llama-b12110-bin-ubuntu-x64.tar.gz`, SHA256 OK, `--version` build 12110, commit cd959bae9), naš GGUF (`hf_hub_download`, commit `0314792`, SHA256 OK), `--port 8090 --reasoning off`, `n_threads = 1`, 4 mjesta, `n_ctx_slot = 131072`. Spreman za 14.0 s / 7.0 s; tri zahtjeva po 5 tokena, „Dobar dan!”, 2.8 / 1.5 / 2.0 s i 2.8 / 2.6 / 2.2 s (`09_llama.txt`, `10_llama_server.txt`, `10_llama_server_log.txt`). Odgovor od 5 tokena nije dovoljan za usporedbu brzine generiranja s Ollamom.

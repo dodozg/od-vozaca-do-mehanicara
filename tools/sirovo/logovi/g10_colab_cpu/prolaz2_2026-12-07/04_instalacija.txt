@@ -1,0 +1,21 @@
+17659c2456c9e65a3b11056b76da51774911cb822f47bf44f7f3ecc0c40528a8  install_ollama.sh
+>>> Installing ollama to /usr/local
+>>> Downloading ollama-linux-amd64.tar.zst
+#=#=#                                                                          
+                                                                           0.0%
+                                                                           0.7%
+                                                                           1.3%
+>>> Creating ollama user...
+>>> Adding ollama user to video group...
+>>> Adding current user to ollama group...
+>>> Creating ollama systemd service...
+WARNING: systemd is not running
+>>> The Ollama API is now available at 127.0.0.1:11434.
+>>> Install complete. Run "ollama" from the command line.
+WARNING: No NVIDIA/AMD GPU detected. Ollama will run in CPU-only mode.
+>>> The Ollama API is now available at 127.0.0.1:11434.
+>>> Install complete. Run "ollama" from the command line.
+izlazni kod instalacije: 0
+Warning: could not connect to a running Ollama instance
+Warning: client version is 0.40.21
+{"version":"0.40.21"}

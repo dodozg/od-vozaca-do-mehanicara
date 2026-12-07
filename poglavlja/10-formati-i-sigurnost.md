@@ -197,9 +197,15 @@ model = AutoModelForCausalLM.from_pretrained(
 )
 ```
 
-::: {.neprovjereno}
-Autor ovaj primjer nije pokrenuo jer traži PyTorch i pravi model s vlastitim kodom. Provjeri inačice alata.
+::: {.drugacije}
+Autor je ova tri koraka i učitavanje pokrenuo 6. i 7. 12. 2026. u Google Colabu, na procesoru bez kartice (2 vCPU, 12,7 GB RAM-a), dvaput istom bilježnicom `g10_cpu_remote_code_ollama.ipynb`. Uz Transformers 5.22.1 i PyTorch 2.14.1 korišten je model `LiquidAI/LFM3-1.7B`, prikvačen na commit `f382538`. Kod s tuđeg repozitorija nije pokrenut na autorovu računalu.
 :::
+
+Prvo su preuzete samo datoteke bez težina (`*.py`, `*.json`, licenca), za 2 do 3 s. Uz težine su tri Python datoteke: `configuration_lfm3.py` (132 retka), `lfm3_conv.py` (202) i `modeling_lfm3.py` (881). Uvoze samo Transformers, PyTorch i Triton. Pretraga po uzorcima iz prvog koraka (mrežni pozivi, procesi, `eval` i `exec`, kodirani nizovi, pisanje datoteka) nije našla ništa. To ne dokazuje da je kod siguran, jer pretraga traži samo poznate uzorke, pa čitanje ostaje na tebi. `auto_map` upućuje samo na datoteke istog repozitorija, a tip modela `lfm3` ugrađeni Transformers ne poznaje.
+
+Bez argumenta učitavanje odmah staje: `ValueError: The repository LiquidAI/LFM3-1.7B contains custom code which must be executed to correctly load the model`, uz savjet da se doda `trust_remote_code=True`. S argumentom i prikvačenom revizijom model se učitao za 65 do 77 s, uključujući preuzimanje težina. Klasa modela dolazi iz preuzetog koda (`transformers_modules.LiquidAI.LFM3_hyphen_1_dot_7B.f382538….modeling_lfm3`), a Transformers ga je kopirao u `~/.cache/huggingface/modules/transformers_modules/`, u mapu nazvanu po hashu commita. Tako na disku vidiš koji je kod stvarno izvršen.
+
+Model ima 1 728 801 536 parametara u BF16, a vrh memorije procesa bio je oko 4 GB. Na pitanje „Pozdravi me jednom rečenicom na hrvatskom.” u 40 tokena počeo je razmišljati na engleskom („The user says: …”) i do odgovora nije stigao. To je trajalo 51 do 56 s, oko 0,7 tokena u sekundi, s PyTorchem na jednoj dretvi. Ovdje se mjerilo samo pokreće li se kod, ne kakav je model.
 
 Pazi i na pretvorbu u GGUF iz poglavlja 11. Sam llama.cpp ne izvršava Python iz repozitorija, ali skripta za pretvorbu za neke arhitekture učitava tokenizator uz `trust_remote_code=True`. Nepoznat model pretvaraj u izoliranom okruženju.
 

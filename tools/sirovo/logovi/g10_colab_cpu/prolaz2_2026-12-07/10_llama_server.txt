@@ -1,0 +1,5 @@
+naredba: llama/llama-b12110/llama-server -m gemma/gemma-4-E2B-it-Q4_K_M.gguf --port 8090 --reasoning off
+spreman za 7.0 s
+{"i": 0, "s": 2.8, "tokena": 5, "gen_tok_s": 3.88, "prompt_tok_s": 11.7, "odgovor": "Dobar dan!"}
+{"i": 1, "s": 2.6, "tokena": 5, "gen_tok_s": 2.67, "prompt_tok_s": 4.6, "odgovor": "Dobar dan!"}
+{"i": 2, "s": 2.2, "tokena": 5, "gen_tok_s": 3.62, "prompt_tok_s": 4.6, "odgovor": "Dobar dan!"}

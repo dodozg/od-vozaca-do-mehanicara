@@ -250,9 +250,15 @@ Možeš ih i dalje koristiti za razgovor. Za vježbe u knjizi ostani na llama.cp
 ollama run gemma4:e2b
 ```
 
-::: {.neprovjereno}
-Autor Ollamu nije pokrenuo, pa za nju nema brzine ni ispisa. Ako model u njoj šuti ili dugo razmišlja, provjeri je li razmišljanje uključeno.
+::: {.drugacije}
+Ollamu je autor pokrenuo 6. i 7. 12. 2026. u Google Colabu, na procesoru bez kartice (2 vCPU), a ne na mjernom laptopu. Inačica je 0.40.21, instalirana službenom skriptom. Brojke zato ne uspoređuj s laptopom.
 :::
+
+`ollama pull gemma4:e2b` trajao je 58 s, a `ollama list` pokazuje 4,6 GB. Oznaka nije naša datoteka. Model je Q4_K_M, ali od 3 502 493 472 B (naš GGUF ima 3 106 738 272 B), a uz njega su stigli projektor za slike (987 MB) i mali pomoćni model od 98 MB. Ollama iznutra pokreće vlastiti `llama-server`, s kontekstom 4096, slikama (`--mmproj`) i spekulativnim dekodiranjem (`--spec-type draft-mtp`): pomoćni model predlaže tokene, a pravi ih provjerava. U dugim odgovorima prihvaćeno ih je 40 do 49 %. Zadane postavke iz oznake su temperatura 1, `top_k` 64 i `top_p` 0,95, a razmišljanje je uključeno.
+
+Naredba iz knjige, uz `--verbose`, prvo je ispisala razmišljanje na engleskom („Thinking Process: …”), pa odgovor „Dobar dan! Nadam se da ste dobro.”. Učitavanje je trajalo 21 s, a cijeli odgovor 83 do 101 s, uz 211 do 217 tokena i 2,8 do 3,5 tokena u sekundi. Preko API-ja na portu 11434 polje `"think": false` daje „Dobar dan!” u 5 tokena, za 2,9 do 5,1 s. Bez tog polja odgovor treba 70 do 80 s i 225 tokena, a prvi od tri zahtjeva u oba je prolaza potrošio svih 256 tokena na razmišljanje i vratio prazan odgovor. I `/v1/chat/completions` po zadanom razmišlja (polje `reasoning`) i treba 71 do 83 s.
+
+Naš `llama-server` b12110 s našim GGUF-om (SHA256 provjeren) i `--reasoning off` na istom je stroju odgovorio „Dobar dan!” za 1,5 do 2,8 s. Odgovori od 5 tokena prekratki su da bi se iz njih usporedila brzina generiranja.
 
 ::: {.drugacije}
 LM Studio autor je pokrenuo 6. 12. 2026. na mjernom laptopu (i5-10210U, 16 GB, bez zasebne kartice), inačica 0.4.30. Model nije tražio u programu: našu datoteku Q4_K_M uvezao je naredbom `lms import --copy`, a poslužitelj i model pokrenuo naredbama `lms server start` i `lms load`.
