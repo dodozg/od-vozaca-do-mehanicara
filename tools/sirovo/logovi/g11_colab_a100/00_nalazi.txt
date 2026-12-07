@@ -1,0 +1,7 @@
+### okruženje vllm: izlazni kod 0, trajanje 38 s
+### vllm serve iz knjige (NVFP4): spreman=1 nakon 270 s
+### najveći VRAM (nvidia-smi -l 5) 74478 MiB
+### 05_zlatni_NVFP4: izlazni kod 0, trajanje 123 s, najveći VRAM (nvidia-smi -l 5) 72848 MiB
+### 05_opterecenje_NVFP4: izlazni kod 0, trajanje 258 s, najveći VRAM (nvidia-smi -l 5) 73532 MiB
+### 05_zlatni_BF16: izlazni kod 0, trajanje 131 s, najveći VRAM (nvidia-smi -l 5) 72450 MiB
+### 05_opterecenje_BF16: izlazni kod 0, trajanje 231 s, najveći VRAM (nvidia-smi -l 5) 73482 MiB

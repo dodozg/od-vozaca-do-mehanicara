@@ -339,9 +339,27 @@ vllm serve ORG/MODEL-NVFP4 --quantization modelopt_fp4 \
 grep -iE "warn|fallback|marlin|backend" vllm.log
 ```
 
-::: {.neprovjereno}
-Autor primjer s NVFP4 nije pokrenuo jer traži karticu Blackwell, pa ni tekst tog upozorenja nije viđen. Isti obrazac izmjeren je s FP8 modelom, niže.
+::: {.drugacije}
+Autor je naredbu pokrenuo 7. 12. 2026. u Google Colabu na kartici A100 80 GB (Ampere, `compute_cap` 8.0, dakle bez izvorne FP4 jezgre), s vLLM-om 0.33.0 i modelom `nvidia/Qwen3-8B-NVFP4` iz ModelOpta (commit `ccd10a8`), umjesto `ORG/MODEL-NVFP4`. Kartice Blackwell u tom pokretanju nije bilo, pa izvorna FP4 jezgra nije viđena.
 :::
+
+Model se učitao, a log je točno ono što dokumentacija opisuje. Prvo redak o jezgri, zatim upozorenje:
+
+```text
+Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+WARNING [marlin.py:34] Your GPU does not have native support for FP4
+computation but FP4 quantization is being used. Weight-only FP4
+compression will be used leveraging the Marlin kernel. This may
+degrade performance for compute-heavy workloads.
+```
+
+Oba retka nalazi već prvi `grep`, preko riječi `marlin`. Redak o jezgri ovdje počinje s `Using`, ne sa `Selected` kao kod FP8, pa ga riječ `selected` iz drugog `grep`a ne bi uhvatila. Težine su zauzele 6,01 GiB, a isti model u BF16 15,27 GiB.
+
+Usput se dogodilo nešto što naredba ne traži. Model u `hf_quant_config.json` nosi `"kv_cache_quant_algo": "FP8"`, pa je vLLM bez ikakve zastavice spremio KV cache u FP8, uz upozorenje `Using KV cache scaling factor 1.0 for fp8_e4m3`. Ista promjena u odjeljku o FP8 za KV cache sama je rušila zlatni skup. Zato provjeri i taj ključ prije nego što pripišeš rezultat samim težinama.
+
+Na istoj kartici, s istim skriptama, NVFP4 je izgubio 9 polja zlatnog skupa prema BF16: uz shemu 120 od 160 prema 129, a cijelih zapisnika 12 prema 17. Najviše je pao `dio` (27 prema 34). Valjan JSON uz shemu bio je 40 od 40 u oba. Ovdje nisu razdvojeni udio 4-bitnih težina i udio FP8 KV cachea.
+
+Brzina u ovom testu nije pala, nego porasla. Po klijentu NVFP4 generira 155 do 164 tokena u sekundi, a BF16 89 do 90. S osam klijenata ukupno je 1082,8 prema 655,1 tok/s, oko 1,65 puta više (izračun). Test traži kratke odgovore od 48 tokena, a tu brzinu vjerojatno najviše određuje čitanje težina iz memorije, koje su u NVFP4 manje (pretpostavka, nije mjereno). Upozorenje govori o poslovima s mnogo računanja, poput dugih promptova i velikih skupina, a oni ovdje nisu mjereni. U prva dva od četiri pokretanja NVFP4 prvi su zahtjevi na prvi token čekali 5 do 10 s, a BF16 nikad dulje od 0,11 s. Uzrok nije u logu.
 
 FP8 model iz ovog poglavlja pokrenut je naredbom iz odjeljka „Naredba” na tri kartice, s vLLM-om 0.33.0, 5. i 6. 12. 2026. Izvorne FP8 jezgre ima samo L4:
 
@@ -396,7 +414,8 @@ Cilj prati kroz `vllm:e2e_request_latency_seconds`, cijelo trajanje zahtjeva. Me
 - Nakon povećanja `-np` poruke prelaze kontekst → `-c` se dijeli. Povećaj `-c` razmjerno slotovima.
 - Odmah nakon pokretanja vLLM drži gotovo cijelu karticu → to je zadano ponašanje, ostatak je KV cache (na A100 36 512 MiB uz model od 3,16 GiB). Smanji `--gpu-memory-utilization`.
 - Prvo pokretanje vLLM-a stane s `FileNotFoundError` za `ninja` → FlashInfer prevodi jezgre. Stavi `ninja` na putanju i postavi `CUDA_HOME`.
-- NVFP4 model radi, a sporiji je od očekivanog → pad na W4A16. Provjeri upozorenja u logu i `--linear-backend`.
+- NVFP4 model radi, a sporiji je od očekivanog → pad na W4A16 kroz Marlin (u logu `MarlinNvFp4LinearKernel` i upozorenje `does not have native support for FP4`). Na kartici bez FP4 jezgre to je očekivano; provjeri `--linear-backend`.
+- KV cache je u FP8, a to nisi tražio → model to propisuje u `hf_quant_config.json` (`kv_cache_quant_algo`). Ponovi zlatni skup.
 - Kvantizirani model odgovara besmislicom ili ruši poslužitelj, a log ne javlja grešku → kartica nema podršku za format, kao FP8 na T4. Traži redak `Selected … LinearKernel` i pusti zlatni skup.
 - Kvantizirani model troši memoriju kao nekvantizirani → nedostaje opis kvantizacije. Provjeri `config.json` i `--quantization`.
 - Nakon `--kv-cache-dtype fp8` točnost pada → nema kalibracije ili su osjetljivi slojevi s kliznim prozorom. Kalibriraj, izuzmi ih i ponovi zlatni skup.

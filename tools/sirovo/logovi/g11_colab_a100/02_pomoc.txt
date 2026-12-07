@@ -1,0 +1,37 @@
+### vllm serve --help: --quantization i --linear-backend
+576:  --quantization, -q QUANTIZATION
+577-                        Method used to quantize the weights. If `None`, we
+578-                        first check the `quantization_config` attribute in the
+579-                        model config file. If that is `None`, we assume the
+580-                        model weights are not quantized and use `dtype` to
+581-                        determine the data type of the weights. (default:
+582-                        None)
+583:  --quantization-config QUANTIZATION_CONFIG
+584-                        User-facing quantization configuration. Carries per-
+585-                        layer-kind specs (linear, moe) and ignore patterns;
+586-                        see :class:`QuantizationConfigArgs`. Auto-populated
+587-                        from the matching online shorthand when `quantization`
+588-                        is one of the values in
+589-                        `ONLINE_QUANT_SHORTHAND_NAMES`.
+590-                        Should either be a valid JSON string or JSON keys
+591-                        passed individually. (default: None)
+592-  --renderer-num-workers RENDERER_NUM_WORKERS
+593-                        Number of worker threads in the renderer thread pool.
+594-                        The pool is consumed by the async renderer path (e.g.
+595-                        the OpenAI-compatible API server started by `vllm
+--
+2097:  --linear-backend {aiter,auto,b12x,conch,cutlass,deep_gemm,emulation,exllama,fbgemm,flashinfer_b12x,flashinfer_cudnn,flashinfer_cutedsl,flashinfer_cutlass,flashinfer_trtllm,humming,machete,marlin,torch,triton,xpu,xpu_woq}
+2098-                        Backend for linear layer GEMM kernels. Available
+2099-                        options:
+2100-                        Layer types without an implementation from the
+2101-                        requested backend use automatic selection.
+2102-                        - "auto": Automatically select the best backend based
+2103-                        on model and hardware
+2104-                        - "cutlass": Use CUTLASS-based kernels
+2105-                        - "flashinfer_cutlass": Use FlashInfer with CUTLASS
+2106-                        kernels
+2107-                        - "flashinfer_cutedsl": Use FlashInfer with CuTe-DSL
+2108-                        kernels (BF16, NVFP4, MXFP8, W4A16_NVFP4)
+2109-                        - "flashinfer_trtllm": Use FlashInfer with TensorRT-
+
+modelopt_fp4 u pomoći: 0 redaka; --linear-backend: 1 redaka

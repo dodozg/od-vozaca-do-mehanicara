@@ -1,0 +1,63 @@
+### nvidia/Qwen3-8B-NVFP4 @ ccd10a893cbca613259517c3efe08e151ddf2b8e: preuzimanje 24 s, 6.0G, mapa /root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e
+### Qwen/Qwen3-8B @ b968826d9c46dd6066d109eabc6255188de91218: preuzimanje 53 s, 16G, mapa /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218
+
+### hf_quant_config.json (NVFP4)
+{
+    "producer": {
+        "name": "modelopt",
+        "version": "0.35.0"
+    },
+    "quantization": {
+        "quant_algo": "NVFP4",
+        "kv_cache_quant_algo": "FP8",
+        "group_size": 16,
+        "exclude_modules": [
+            "lm_head"
+        ]
+    }
+}
+### quantization_config iz config.json (NVFP4)
+{
+ "config_groups": {
+  "group_0": {
+   "input_activations": {
+    "dynamic": false,
+    "num_bits": 4,
+    "type": "float",
+    "group_size": 16
+   },
+   "weights": {
+    "dynamic": false,
+    "num_bits": 4,
+    "type": "float",
+    "group_size": 16
+   },
+   "targets": [
+    "Linear"
+   ]
+  }
+ },
+ "ignore": [
+  "lm_head"
+ ],
+ "quant_algo": "NVFP4",
+ "kv_cache_scheme": {
+  "dynamic": false,
+  "num_bits": 8,
+  "type": "float"
+ },
+ "producer": {
+  "name": "modelopt",
+  "version": "0.35.0"
+ },
+ "quant_method": "modelopt"
+}
+
+### datoteke težina
+-r--r--r-- 1 root root 4987209424 Dec  7 08:15 /root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e/model-00001-of-00002.safetensors
+-r--r--r-- 1 root root 1409856960 Dec  7 08:15 /root/.cache/huggingface/hub/models--nvidia--Qwen3-8B-NVFP4/snapshots/ccd10a893cbca613259517c3efe08e151ddf2b8e/model-00002-of-00002.safetensors
+-r--r--r-- 1 root root 3996250744 Dec  7 08:16 /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/model-00001-of-00005.safetensors
+-r--r--r-- 1 root root 3993160032 Dec  7 08:16 /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/model-00002-of-00005.safetensors
+-r--r--r-- 1 root root 3959604768 Dec  7 08:16 /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/model-00003-of-00005.safetensors
+-r--r--r-- 1 root root 3187841392 Dec  7 08:16 /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/model-00004-of-00005.safetensors
+-r--r--r-- 1 root root 1244659840 Dec  7 08:15 /root/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/model-00005-of-00005.safetensors

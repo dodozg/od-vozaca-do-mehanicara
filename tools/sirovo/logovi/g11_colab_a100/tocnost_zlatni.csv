@@ -1,0 +1,5 @@
+model,nacin,n,valjan_json,tocnost_polje,uredaj,kvar,dio,hitnost,cijeli,p50_s,p95_s
+Qwen3-8B-NVFP4-vLLM,shema,40,40,0.75,36,29,27,28,12,0.3,0.3
+Qwen3-8B-NVFP4-vLLM,prompt,40,40,0.719,35,28,24,28,10,0.3,0.3
+Qwen3-8B-BF16-vLLM,shema,40,40,0.806,36,33,34,26,17,0.5,0.6
+Qwen3-8B-BF16-vLLM,prompt,40,39,0.744,35,28,30,26,14,0.5,0.6
